@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Award, Briefcase, Compass, Handshake, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
 import {
   CERTIFICATIONS,
@@ -22,39 +22,60 @@ export default function KemahasiswaanPage() {
       <PageBanner
         crumb="Kemahasiswaan & Karier"
         eyebrow="Kriteria 2, 3 & 9 LAM INFOKOM"
-        title="Kemahasiswaan, MBKM, Prospek Karier & Kerja Sama"
-        description="Ekosistem pengembangan karakter, kepemimpinan HMSI, pembelajaran di luar program studi (MBKM), prospek karier global, jejaring mitra industri BSD, serta pelacakan lulusan (Tracer Study)."
+        title="Kemahasiswaan, MBKM, Karier & Kerja Sama"
+        description="Ekosistem pembinaan karakter, kepemimpinan HMSI, pembelajaran di luar program studi (MBKM), prospek karier global, jejaring mitra industri BSD, serta pelacakan lulusan (Tracer Study)."
         actions={
           <>
-            <Link href="/layanan#survei" className="btn btn-primary">
-              Isi Tracer Study / Survei Alumni
+            <Link href="/layanan#survei" className="btn btn-primary btn-sm">
+              <span>Isi Tracer Study</span>
+              <ArrowRight size={14} aria-hidden="true" />
             </Link>
-            <Link href="/kurikulum" className="btn btn-secondary">
-              Lihat Kurikulum &amp; Kerja Praktik (SI250)
+            <Link href="/kurikulum" className="btn btn-outline btn-sm">
+              Kerja Praktik (SI250)
             </Link>
           </>
         }
       />
 
-      {/* Ekosistem Kemahasiswaan */}
+      {/* Ekosistem Kemahasiswaan + Campus Commons Photo */}
       <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Kehidupan Kampus &amp; Organisasi</span>
-            <h2>HMSI, Kelompok Studi &amp; Inkubator Technopreneur</h2>
-            <p className="text-secondary">
-              Mahasiswa didorong aktif mengembangkan kepemimpinan, portofolio proyek nyata, serta partisipasi
-              kompetisi nasional seperti GEMASTIK dan komunitas teknologi terbuka.
-            </p>
+        <div className="container stack-lg">
+          <div className="editorial-split">
+            <figure className="editorial-figure">
+              <div className="editorial-photo-wrap">
+                <img
+                  src="/images/campus-commons.jpg"
+                  alt="Ilustrasi ruang kolaborasi dan perpustakaan akademik mahasiswa"
+                  width={1408}
+                  height={768}
+                  className="editorial-photo"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="editorial-caption">
+                <span>KOMUNITAS &amp; RUANG BELAJAR MAHASISWA</span>
+                <span>ILUSTRASI EDITORIAL</span>
+              </figcaption>
+            </figure>
+
+            <div className="stack-sm">
+              <span className="kicker">Kehidupan Kampus &amp; Organisasi</span>
+              <h2>HMSI, Kelompok Studi &amp; Inkubator Technopreneur</h2>
+              <p className="text-secondary">
+                Mahasiswa Sistem Informasi ITTS dibina melalui organisasi kemahasiswaan, kelompok studi
+                berbasis proyek, kompetisi ilmiah nasional (seperti GEMASTIK), serta kolaborasi komunitas
+                teknologi terbuka di Tangerang Selatan.
+              </p>
+            </div>
           </div>
 
-          <div className="card-grid-2">
-            {STUDENT_ECOSYSTEM.map((org) => (
-              <article key={org.name} className="card card-accent stack-sm">
-                <span className="badge badge-brand" style={{ justifySelf: 'start' }}>
-                  <Users size={13} aria-hidden="true" />
-                  {org.type}
-                </span>
+          <div className="hairline-grid-2">
+            {STUDENT_ECOSYSTEM.map((org, idx) => (
+              <article key={org.name} className="stack-xs">
+                <div className="flex-wrap-gap justify-between">
+                  <span className="index-num">0{idx + 1}</span>
+                  <span className="mono text-xs text-muted">{org.type.toUpperCase()}</span>
+                </div>
                 <h3>{org.name}</h3>
                 <p className="text-sm text-secondary">{org.desc}</p>
               </article>
@@ -63,32 +84,26 @@ export default function KemahasiswaanPage() {
         </div>
       </section>
 
-      {/* MBKM & Pembelajaran di Luar Prodi */}
-      <section className="section section-tinted defer-section" id="mbkm">
+      {/* MBKM (Deep Navy Monumental Band) */}
+      <section className="section band-ink defer-section" id="mbkm">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Bab 11 Buku Kurikulum · Pembelajaran di Luar Prodi</span>
-            <h2>Skema MBKM, Kerja Praktik &amp; Konversi SKS OBE</h2>
-            <p className="text-secondary">
-              Seluruh kegiatan pembelajaran di luar program studi diekuivalensikan secara transparan terhadap CPL/CPMK
-              dengan pendampingan dosen pembimbing dan monitoring mutu.
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Bab 11 Buku Kurikulum · Pembelajaran di Luar Prodi</span>
+              <h2>Skema MBKM, Kerja Praktik &amp; Rekognisi SKS OBE</h2>
+            </div>
+            <p className="text-sm lead-muted">
+              Seluruh kegiatan pembelajaran luar prodi diekuivalensikan secara transparan terhadap CPL
+              dan CPMK dengan pendampingan dosen pembimbing serta evaluasi mutu prodi.
             </p>
           </div>
 
-          <div className="subgrid-list">
-            {MBKM_PATHWAYS.map((m) => (
-              <article key={m.program} className="card subgrid-card">
-                <div className="stack-sm">
-                  <span className="badge badge-gold" style={{ justifySelf: 'start' }}>
-                    <Compass size={13} aria-hidden="true" />
-                    {m.sks}
-                  </span>
-                  <h3>{m.program}</h3>
-                </div>
-                <p className="text-sm text-secondary">{m.desc}</p>
-                <p className="text-xs text-muted" style={{ paddingBlockStart: '0.5rem', borderBlockStart: '1px solid var(--color-border)' }}>
-                  Rekognisi &amp; konversi ditetapkan oleh Program Studi Sistem Informasi ITTS.
-                </p>
+          <div className="hairline-grid-4">
+            {MBKM_PATHWAYS.map((m, i) => (
+              <article key={m.program} className="stack-sm">
+                <span className="index-num">JALUR 0{i + 1} · {m.sks}</span>
+                <h3 style={{ fontSize: '1.15rem' }}>{m.program}</h3>
+                <p className="text-sm lead-muted">{m.desc}</p>
               </article>
             ))}
           </div>
@@ -98,68 +113,63 @@ export default function KemahasiswaanPage() {
       {/* Prospek Karier & Sertifikasi */}
       <section className="section defer-section" id="karier">
         <div className="container stack-lg">
-          <div className="section-header" style={{ marginBlockEnd: 0 }}>
-            <span className="eyebrow">Arah Profesi &amp; Daya Saing Global</span>
-            <h2>Prospek Karier Lulusan &amp; Sertifikasi Profesional</h2>
-            <p className="text-secondary">
-              Kurikulum 2024 mempersiapkan lulusan bergelar <strong>Sarjana Komputer (S.Kom.)</strong> untuk memasuki
-              jalur profesi strategis serta mendukung perolehan sertifikasi internasional maupun BNSP.
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Arah Profesi &amp; Sertifikasi</span>
+              <h2>Prospek Karier Lulusan (S.Kom.) &amp; Micro-Credential</h2>
+            </div>
+            <p className="text-sm text-secondary">
+              Kurikulum 2024 menyiapkan lulusan untuk jalur profesi strategis dan selaras dengan
+              sertifikasi kompetensi internasional maupun BNSP.
             </p>
           </div>
 
-          <div className="card-grid">
+          <div className="hairline-grid-3">
             {PROFIL_LULUSAN.map((pl) => (
-              <article key={pl.code} className="card stack-sm">
-                <div className="flex-wrap-gap justify-between">
-                  <span className="code-chip">{pl.code}</span>
-                  <Briefcase size={16} aria-hidden="true" style={{ color: 'var(--color-brand)' }} />
-                </div>
-                <h3>{pl.title}</h3>
-                <div className="flex-wrap-gap">
-                  {pl.roles.map((r) => (
-                    <span key={r} className="badge badge-brand">
-                      {r}
-                    </span>
-                  ))}
-                </div>
+              <article key={pl.code} className="stack-xs">
+                <span className="index-num">{pl.code}</span>
+                <h3 style={{ fontSize: '1.12rem' }}>{pl.title}</h3>
+                <p className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
+                  {pl.roles.join(' / ')}
+                </p>
               </article>
             ))}
           </div>
 
-          <div className="card stack-md" style={{ background: 'var(--color-surface-tint)' }}>
-            <div className="flex-wrap-gap">
-              <Award size={20} aria-hidden="true" style={{ color: 'var(--color-brand-strong)' }} />
-              <h3>Rekomendasi Sertifikasi &amp; Micro-Credential Pendukung</h3>
-            </div>
-            <div className="card-grid">
+          <div className="dossier-panel dossier-panel-brass">
+            <span className="kicker">Penguatan Daya Saing Lulusan</span>
+            <h3>Rekomendasi Sertifikasi Profesional Pendukung</h3>
+            <dl className="ledger-dl">
               {CERTIFICATIONS.map((cert) => (
-                <div key={cert.name} className="card" style={{ padding: '0.85rem 1rem' }}>
-                  <strong style={{ display: 'block', fontSize: '0.9rem', color: 'var(--color-navy)' }}>
-                    {cert.name}
-                  </strong>
-                  <span className="text-xs text-muted">{cert.track}</span>
+                <div key={cert.name} className="ledger-dl-row">
+                  <dt>{cert.track}</dt>
+                  <dd>{cert.name}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* Kerja Sama & Mitra */}
-      <section className="section section-tinted defer-section" id="kerja-sama">
+      {/* Kerja Sama */}
+      <section className="section section-paper-alt defer-section" id="kerja-sama">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Kriteria 2 · Kolaborasi Eksternal</span>
-            <h2>Jejaring Kerja Sama Industri, Komunitas &amp; Asosiasi</h2>
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Kriteria 2 · Kolaborasi Eksternal</span>
+              <h2>Jejaring Kerja Sama Industri, Komunitas &amp; Asosiasi</h2>
+            </div>
+            <p className="text-sm text-secondary">
+              Mendukung pembelajaran berbasis praktik nyata, narasumber industri, penempatan magang, dan
+              hilirisasi pengabdian masyarakat.
+            </p>
           </div>
 
-          <div className="card-grid">
-            {PARTNERS.map((p) => (
-              <article key={p.name} className="card stack-sm">
-                <span className="icon-box">
-                  <Handshake size={20} aria-hidden="true" />
-                </span>
-                <h3>{p.name}</h3>
+          <div className="hairline-grid-3">
+            {PARTNERS.map((p, i) => (
+              <article key={p.name} className="stack-xs">
+                <span className="index-num">M0{i + 1}</span>
+                <h3 style={{ fontSize: '1.12rem' }}>{p.name}</h3>
                 <p className="text-sm text-secondary">{p.role}</p>
               </article>
             ))}
@@ -167,28 +177,32 @@ export default function KemahasiswaanPage() {
         </div>
       </section>
 
-      {/* Tracer Study */}
+      {/* 9 Indikator Tracer Study */}
       <section className="section defer-section" id="tracer-study">
-        <div className="container stack-md">
-          <div className="section-header-row">
-            <div className="section-header">
-              <span className="eyebrow">Kriteria 9 · Luaran &amp; Pelacakan Lulusan</span>
-              <h2>9 Indikator Resmi Tracer Study &amp; Umpan Balik Pengguna</h2>
-              <p className="text-secondary">
-                Digunakan sebagai dasar evaluasi kurikulum berbasis data untuk menjaga relevansi kompetensi lulusan
-                (Tabel 2.8 Buku Kurikulum 2024).
-              </p>
+        <div className="container">
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Kriteria 9 · Tabel 2.8 Buku Kurikulum</span>
+              <h2>Sembilan Indikator Resmi Tracer Study</h2>
             </div>
-            <Link href="/layanan#survei" className="btn btn-primary">
-              Buka Formulir Tracer Study →
-            </Link>
+            <div className="stack-xs">
+              <p className="text-sm text-secondary">
+                Digunakan sebagai dasar evaluasi kurikulum berbasis data dari alumni dan pengguna lulusan.
+              </p>
+              <div>
+                <Link href="/layanan#survei" className="editorial-link">
+                  <span>Buka Formulir Tracer Study Daring</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <div className="card-grid">
+          <div className="hairline-grid-3">
             {TRACER_INDICATORS.map((t) => (
-              <article key={t.no} className="card stack-sm">
-                <span className="code-chip" style={{ justifySelf: 'start' }}>IND-{t.no}</span>
-                <h3>{t.indikator}</h3>
+              <article key={t.no} className="stack-xs">
+                <span className="index-num">IND-{t.no}</span>
+                <h3 style={{ fontSize: '1.1rem' }}>{t.indikator}</h3>
                 <p className="text-sm text-secondary">{t.uraian}</p>
               </article>
             ))}

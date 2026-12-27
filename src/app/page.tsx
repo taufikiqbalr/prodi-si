@@ -1,18 +1,5 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  Building2,
-  CheckCircle2,
-  ClipboardCheck,
-  ExternalLink,
-  FileText,
-  FlaskConical,
-  GraduationCap,
-  ShieldCheck,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   DRIVE_LINKS,
   FASE_KURIKULUM,
@@ -23,407 +10,380 @@ import { RESEARCH_AND_PKM } from '@/data/research';
 import { LAM_INFOKOM_CRITERIA } from '@/data/accreditation';
 
 export default function HomePage() {
-  const featuredWorks = RESEARCH_AND_PKM.slice(0, 3);
+  const featuredWorks = RESEARCH_AND_PKM.slice(0, 4);
 
   return (
     <>
-      {/* Above-the-fold Institutional Hero (NO content-visibility: auto here) */}
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="stack-md">
-            <div className="flex-wrap-gap">
-              <span className="badge badge-brand">
-                <ShieldCheck size={14} aria-hidden="true" />
-                Terakreditasi LAM INFOKOM · Menuju Unggul
-              </span>
-              <span className="badge badge-gold">Kurikulum OBE 2024 (Penyesuaian 2026)</span>
-            </div>
+      {/* Full-Bleed Architectural Editorial Hero (Above the fold — NO content-visibility: auto) */}
+      <section className="hero-editorial">
+        <img
+          src="/images/hero-campus.jpg"
+          alt="Ilustrasi arsitektur kampus modern berorientasi teknologi di kawasan Tangerang Selatan"
+          width={1600}
+          height={900}
+          className="hero-bg-media"
+          fetchPriority="high"
+          loading="eager"
+        />
+        <div className="hero-scrim" aria-hidden="true" />
+
+        <div className="container hero-content">
+          <div className="hero-inner">
+            <span className="kicker" style={{ color: 'oklch(0.82 0.095 80)' }}>
+              Fakultas Ilmu Komputer · Kode Prodi {SITE_INFO.kodeProdi} · Akreditasi LAM INFOKOM
+            </span>
 
             <h1 id="main-content" tabIndex={-1}>
-              Program Studi S1 Sistem Informasi — Institut Teknologi Tangerang Selatan
+              Ilmu Sistem Informasi untuk <em>Transformasi Organisasi</em> &amp; Masyarakat Digital.
             </h1>
 
             <p className="hero-lead">
-              Memadukan rekayasa teknologi informasi, analitik data, arsitektur enterprise, dan tata kelola TI
-              berwawasan technopreneur. Seluruh <strong>53 RPKPS mata kuliah</strong>, Buku Kurikulum OBE 2024,
-              serta bukti kinerja <strong>9 Kriteria LAM INFOKOM</strong> dipublikasikan terbuka untuk mahasiswa,
-              mitra industri, dan asesor.
+              Program Studi Sarjana (S1) Sistem Informasi Institut Teknologi Tangerang Selatan memadukan
+              rekayasa perangkat lunak, analitika data, arsitektur enterprise, dan tata kelola TI dalam
+              kerangka <strong>Kurikulum OBE 2024 (Penyesuaian 2026)</strong> yang terbuka dan akuntabel
+              menuju <strong>Akreditasi Unggul</strong>.
             </p>
 
             <div className="hero-actions">
-              <Link href="/kurikulum" className="btn btn-primary">
-                <BookOpen size={17} aria-hidden="true" />
-                <span>Eksplorasi Kurikulum &amp; 53 RPKPS</span>
-              </Link>
-              <Link href="/akreditasi" className="btn btn-secondary">
-                <Award size={17} aria-hidden="true" />
-                <span>Portal Akreditasi &amp; SPMI</span>
-              </Link>
-              <Link href="/layanan" className="btn btn-ghost">
-                <span>PMB &amp; Tracer Study</span>
+              <Link href="/kurikulum" className="btn btn-ivory">
+                <span>Kurikulum 2024 &amp; 53 RPKPS</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-            </div>
-          </div>
-
-          <aside className="hero-panel" aria-label="Ringkasan Identitas dan Kinerja Program Studi">
-            <div className="hero-crest-row">
-              <img
-                src="/images/logo-itts.png"
-                alt="Lambang Resmi Institut Teknologi Tangerang Selatan"
-                width={68}
-                height={68}
-                fetchPriority="high"
-                loading="eager"
-              />
-              <div>
-                <p className="eyebrow">Fakultas Ilmu Komputer</p>
-                <h2 style={{ fontSize: '1.15rem', marginBlockStart: '0.15rem' }}>
-                  S1 Sistem Informasi ({SITE_INFO.kodeProdi})
-                </h2>
-                <p className="text-xs text-muted">
-                  SK Akreditasi: <span className="mono">{SITE_INFO.akreditasiSK}</span>
-                </p>
-              </div>
-            </div>
-
-            <div className="hero-metrics">
-              <div className="metric-tile">
-                <span className="metric-value">147 SKS</span>
-                <span className="metric-label">53 Mata Kuliah (123T / 24P)</span>
-              </div>
-              <div className="metric-tile">
-                <span className="metric-value">100%</span>
-                <span className="metric-label">53 RPKPS 16 Pekan Publik</span>
-              </div>
-              <div className="metric-tile">
-                <span className="metric-value">6 PL · 12 CPL</span>
-                <span className="metric-label">Standar IS2020 &amp; KKNI Lv. 6</span>
-              </div>
-              <div className="metric-tile">
-                <span className="metric-value">≤ 20 SKS</span>
-                <span className="metric-label">Patuh Permendiktisaintek 39/2025</span>
-              </div>
-            </div>
-
-            <div className="flex-wrap-gap justify-between text-xs text-muted">
-              <span>Kampus BSD Kav. 9, Serpong Utara</span>
+              <Link href="/akreditasi" className="btn btn-outline-ivory">
+                <span>Portal Akreditasi LAM INFOKOM</span>
+              </Link>
               <a
                 href={DRIVE_LINKS.bukuKurikulumPdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--color-brand-strong)', fontWeight: 700, textDecoration: 'none' }}
+                className="btn btn-outline-ivory"
               >
-                Unduh Buku Kurikulum PDF →
+                <span>Buku Kurikulum PDF</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
-          </aside>
+          </div>
         </div>
-      </section>
 
-      {/* Quick Access Strip */}
-      <section className="section" style={{ paddingBlock: '1.75rem' }} aria-label="Akses Cepat Layanan Program Studi">
-        <div className="container">
-          <div className="quick-strip">
-            <Link href="/kurikulum#katalog-mk" className="quick-link">
-              <span className="icon-box"><BookOpen size={20} aria-hidden="true" /></span>
-              <span>
-                <strong style={{ display: 'block', fontSize: '0.9rem' }}>53 RPKPS Terbuka</strong>
-                <span className="text-xs text-muted">Silabus 16 pekan &amp; PDF</span>
-              </span>
-            </Link>
-            <Link href="/akreditasi" className="quick-link">
-              <span className="icon-box"><ClipboardCheck size={20} aria-hidden="true" /></span>
-              <span>
-                <strong style={{ display: 'block', fontSize: '0.9rem' }}>9 Kriteria LAM INFOKOM</strong>
-                <span className="text-xs text-muted">Matriks bukti LED/LKPS</span>
-              </span>
-            </Link>
-            <Link href="/dosen" className="quick-link">
-              <span className="icon-box"><Users size={20} aria-hidden="true" /></span>
-              <span>
-                <strong style={{ display: 'block', fontSize: '0.9rem' }}>Direktori Dosen</strong>
-                <span className="text-xs text-muted">NUPTK &amp; 4 Kelompok Keahlian</span>
-              </span>
-            </Link>
-            <Link href="/riset-pkm" className="quick-link">
-              <span className="icon-box"><FlaskConical size={20} aria-hidden="true" /></span>
-              <span>
-                <strong style={{ display: 'block', fontSize: '0.9rem' }}>Riset &amp; PkM 2026</strong>
-                <span className="text-xs text-muted">Publikasi SINTA &amp; Hilirisasi</span>
-              </span>
-            </Link>
-            <Link href="/layanan#survei" className="quick-link">
-              <span className="icon-box"><GraduationCap size={20} aria-hidden="true" /></span>
-              <span>
-                <strong style={{ display: 'block', fontSize: '0.9rem' }}>Tracer Study</strong>
-                <span className="text-xs text-muted">Alumni &amp; Pengguna Lulusan</span>
-              </span>
-            </Link>
+        {/* Architectural Bottom Ledger Strip */}
+        <div className="hero-ledger" aria-label="Ringkasan Data Resmi Program Studi">
+          <div className="container hero-ledger-grid">
+            <div className="hero-ledger-cell">
+              <span className="ledger-fig">147 SKS</span>
+              <span className="ledger-label">53 Mata Kuliah · 123T / 24P</span>
+            </div>
+            <div className="hero-ledger-cell">
+              <span className="ledger-fig">53 / 53</span>
+              <span className="ledger-label">RPKPS 16 Pekan Terpublikasi</span>
+            </div>
+            <div className="hero-ledger-cell">
+              <span className="ledger-fig">027 / 2023</span>
+              <span className="ledger-label">SK LAM INFOKOM · s.d. 2028</span>
+            </div>
+            <div className="hero-ledger-cell">
+              <span className="ledger-fig">≤ 20 SKS</span>
+              <span className="ledger-label">Patuh Permendiktisaintek 39/2025</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Visi & Sambutan Kaprodi */}
-      <section className="section section-tinted">
+      {/* Editorial Monograph: Visi & Sambutan Kaprodi + Studio Photography */}
+      <section className="section">
         <div className="container stack-lg">
-          <figure className="quote-panel reveal-on-scroll">
-            <span className="eyebrow">Visi Program Studi Sistem Informasi ITTS</span>
-            <blockquote className="quote-serif">
-              “{SITE_INFO.visi}”
-            </blockquote>
-            <figcaption className="text-sm text-secondary">
-              Acuan resmi Buku Kurikulum 2024 (Penyesuaian 2026) — Fakultas Ilmu Komputer, Institut Teknologi Tangerang Selatan
+          <figure className="visi-monograph reveal-on-scroll">
+            <span className="kicker">Visi Program Studi Sistem Informasi ITTS</span>
+            <blockquote className="visi-quote">“{SITE_INFO.visi}”</blockquote>
+            <figcaption className="mono text-xs text-muted">
+              DISAHKAN DALAM BUKU KURIKULUM 2024 (PENYESUAIAN 2026) · FAKULTAS ILMU KOMPUTER ITTS
             </figcaption>
           </figure>
 
-          <div className="card-grid-2">
-            <article className="card card-accent stack-sm reveal-on-scroll">
-              <span className="eyebrow">Sambutan Ketua Program Studi</span>
-              <h2>Menyiapkan Pemimpin Transformasi Digital yang Berintegritas</h2>
+          <div className="editorial-split">
+            <div className="stack-md reveal-on-scroll">
+              <span className="kicker">Pengantar Ketua Program Studi</span>
+              <h2>Pendidikan Berbasis Capaian yang Transparan dan Relevan dengan Industri</h2>
               <p className="text-secondary">
-                Di tengah percepatan kecerdasan buatan dan transformasi organisasi, Program Studi S1 Sistem Informasi
-                ITTS berkomitmen menyelenggarakan pendidikan berbasis <em>Outcome-Based Education (OBE)</em> yang
-                transparan, terukur, dan relevan dengan kebutuhan industri BSD maupun nasional. Publikasi terbuka Buku
-                Kurikulum 2024 Penyesuaian 2026 beserta 53 dokumen RPKPS adalah wujud budaya mutu kami menuju
-                Akreditasi Unggul LAM INFOKOM.
+                Sistem Informasi berada di persimpangan strategis antara teknologi komputasi dan
+                kebutuhan nyata organisasi. Di Institut Teknologi Tangerang Selatan — dipimpin Rektor{' '}
+                <strong>{SITE_INFO.rektor}</strong> — mahasiswa dilatih merancang solusi digital yang
+                terukur, etis, dan berdampak ekonomi melalui pendekatan <em>Outcome-Based Education (OBE)</em>.
               </p>
-              <div className="flex-wrap-gap justify-between mt-sm">
+              <p className="text-secondary">
+                Keterbukaan seluruh 53 RPKPS mata kuliah, matriks pemetaan 12 CPL, direktori dosen, dan
+                bukti kinerja 9 Kriteria LAM INFOKOM di portal ini merupakan komitmen tata kelola prodi
+                yang kredibel menuju peringkat Akreditasi Unggul.
+              </p>
+
+              <div
+                style={{
+                  paddingBlockStart: '1.15rem',
+                  borderBlockStart: '1px solid var(--color-rule)',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '1rem',
+                }}
+              >
                 <div>
-                  <strong style={{ display: 'block', color: 'var(--color-navy)' }}>{SITE_INFO.kaprodi}</strong>
-                  <span className="text-xs text-muted">Ketua Program Studi Sistem Informasi · NUPTK 8740767668130322</span>
+                  <strong style={{ display: 'block', fontFamily: 'var(--font-serif)', fontSize: '1.1rem' }}>
+                    {SITE_INFO.kaprodi}
+                  </strong>
+                  <span className="mono text-xs text-muted">
+                    KETUA PROGRAM STUDI S1 SISTEM INFORMASI · NUPTK 8740767668130322
+                  </span>
                 </div>
-                <Link href="/profil" className="btn btn-ghost btn-sm">
-                  Profil &amp; VMTS →
+                <Link href="/profil" className="editorial-link">
+                  <span>Baca Profil &amp; VMTS</span>
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
-            </article>
+            </div>
 
-            <article className="card stack-sm reveal-on-scroll">
-              <span className="eyebrow">Ekosistem Teknologi ITTS</span>
-              <h2>Dipimpin Praktisi &amp; Pakar Teknologi Nasional</h2>
-              <p className="text-secondary">
-                Bernaung di bawah Fakultas Ilmu Komputer Institut Teknologi Tangerang Selatan yang dipimpin Rektor{' '}
-                <strong>{SITE_INFO.rektor}</strong>, mahasiswa Sistem Informasi belajar dalam ekosistem terbuka yang
-                memadukan ketajaman bisnis, analitika data, sistem enterprise, open-source, keamanan informasi, dan
-                kolaborasi komunitas teknologi seperti <em>WordPress Campus Connect</em> dan riset terapan LPPM.
-              </p>
-              <div className="flex-wrap-gap mt-sm">
-                <span className="badge badge-brand">Kelas Reguler &amp; Eksekutif</span>
-                <span className="badge">Kampus BSD City</span>
-                <span className="badge">Open-Science &amp; OBE</span>
+            <figure className="editorial-figure reveal-on-scroll">
+              <div className="editorial-photo-wrap">
+                <img
+                  src="/images/lab-analytics.jpg"
+                  alt="Ilustrasi kolaborasi mahasiswa dan dosen mendiskusikan arsitektur sistem informasi di studio"
+                  width={1408}
+                  height={768}
+                  className="editorial-photo"
+                  loading="lazy"
+                />
               </div>
-            </article>
+              <figcaption className="editorial-caption">
+                <span>01 / STUDIO ANALISIS SISTEM &amp; DATA</span>
+                <span>ILUSTRASI EDITORIAL · BSD SERPONG UTARA</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      {/* 6 Profil Lulusan (CSS Subgrid aligned cards) */}
-      <section className="section defer-section">
+      {/* Swiss Editorial Index: 6 Profil Lulusan (NO card soup!) */}
+      <section className="section section-paper-alt defer-section">
         <div className="container">
-          <div className="section-header-row">
-            <div className="section-header">
-              <span className="eyebrow">Kompetensi &amp; Arah Karier</span>
-              <h2>6 Profil Lulusan S1 Sistem Informasi (S.Kom.)</h2>
-              <p className="text-secondary">
-                Dirumuskan berdasarkan standar internasional IS2020, CC2020, KKNI Level 6, COBIT/ITIL, serta kebutuhan
-                talenta digital kawasan industri Tangerang Selatan dan nasional.
-              </p>
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Standar IS2020 · KKNI Level 6</span>
+              <h2>Enam Profil Lulusan Sarjana Sistem Informasi</h2>
             </div>
-            <Link href="/kemahasiswaan#karier" className="btn btn-secondary">
-              Lihat Arah Profesi &amp; Sertifikasi →
-            </Link>
+            <div className="stack-xs">
+              <p className="text-sm text-secondary">
+                Setiap profil lulusan diturunkan secara terukur ke 12 Capaian Pembelajaran Lulusan (CPL)
+                dan 20 Bahan Kajian inti bidang Sistem Informasi.
+              </p>
+              <div>
+                <Link href="/kemahasiswaan#karier" className="editorial-link">
+                  <span>Arah Profesi &amp; Sertifikasi Profesi</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <div className="subgrid-list">
+          <div className="editorial-list">
             {PROFIL_LULUSAN.map((pl) => (
-              <article key={pl.code} className="card subgrid-card reveal-on-scroll">
-                <div className="stack-sm">
-                  <div className="flex-wrap-gap justify-between">
-                    <span className="code-chip">{pl.code}</span>
-                    <span className="text-xs text-muted">{pl.acuan}</span>
-                  </div>
+              <article key={pl.code} className="editorial-row reveal-on-scroll">
+                <span className="index-num">{pl.code}</span>
+                <div className="stack-xs">
                   <h3>{pl.title}</h3>
+                  <span className="mono text-xs text-muted">
+                    {pl.cplDominan} · {pl.acuan}
+                  </span>
                 </div>
-
-                <p className="text-sm text-secondary">{pl.description}</p>
-
-                <div className="flex-wrap-gap" style={{ paddingBlockStart: '0.5rem', borderBlockStart: '1px solid var(--color-border)' }}>
-                  {pl.roles.map((r) => (
-                    <span key={r} className="badge">
-                      {r}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Arsitektur Kurikulum OBE 4 Fase */}
-      <section className="section section-tinted defer-section">
-        <div className="container">
-          <div className="section-header-row">
-            <div className="section-header">
-              <span className="eyebrow">Kurikulum 2024 · Penyesuaian 2026</span>
-              <h2>Struktur 4 Fase Pembelajaran Berbasis Capaian (147 SKS)</h2>
-              <p className="text-secondary">
-                Telah diselaraskan dengan <strong>Permendiktisaintek No. 39 Tahun 2025</strong> (Semester 1 = 19 SKS,
-                Semester 2 = 20 SKS) tanpa menambah beban studi dan lengkap dengan 53 dokumen RPKPS 16 pekan.
-              </p>
-            </div>
-            <Link href="/kurikulum" className="btn btn-primary">
-              Buka Katalog 53 MK &amp; RPKPS
-            </Link>
-          </div>
-
-          <div className="card-grid-4">
-            {FASE_KURIKULUM.map((f, idx) => (
-              <article key={f.fase} className="card stack-sm reveal-on-scroll">
-                <div className="flex-wrap-gap justify-between">
-                  <span className="code-chip">Fase 0{idx + 1}</span>
-                  <span className="badge badge-brand">{f.semester}</span>
-                </div>
-                <h3>{f.fase}</h3>
-                <p className="metric-value" style={{ fontSize: '1.15rem', color: 'var(--color-brand-strong)' }}>
-                  {f.sks}
-                </p>
-                <p className="text-sm text-secondary">{f.fokus}</p>
-                <p className="text-xs text-muted" style={{ marginBlockStart: 'auto', paddingBlockStart: '0.5rem', borderBlockStart: '1px solid var(--color-border)' }}>
-                  <CheckCircle2 size={13} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px', marginInlineEnd: '0.3rem', color: 'var(--color-success)' }} />
-                  {f.compliance}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Sorotan Riset, PkM & Agenda 2026 */}
-      <section className="section defer-section">
-        <div className="container">
-          <div className="section-header-row">
-            <div className="section-header">
-              <span className="eyebrow">Tridharma Perguruan Tinggi</span>
-              <h2>Sorotan Riset, Publikasi &amp; Pengabdian Masyarakat 2026</h2>
-              <p className="text-secondary">
-                Karya penelitian dosen dan mahasiswa di bidang Explainable AI, analitika akademik, literasi data
-                masyarakat, dan kolaborasi ekosistem web terbuka.
-              </p>
-            </div>
-            <Link href="/riset-pkm" className="btn btn-secondary">
-              Lihat Semua Riset &amp; PkM →
-            </Link>
-          </div>
-
-          <div className="subgrid-list">
-            {featuredWorks.map((item) => (
-              <article key={item.id} className="card subgrid-card reveal-on-scroll">
-                <div className="stack-sm">
-                  <div className="flex-wrap-gap justify-between">
-                    <span className="badge badge-brand">{item.category}</span>
-                    <span className="mono text-xs text-muted">{item.year}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                </div>
-
-                <div className="stack-sm">
-                  <p className="text-sm text-secondary">{item.summary}</p>
-                  <p className="text-xs text-muted">
-                    <strong>Venue / Skema:</strong> {item.venue}
+                <div className="stack-xs">
+                  <p className="text-sm text-secondary">{pl.description}</p>
+                  <p className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
+                    {pl.roles.join('  /  ')}
                   </p>
                 </div>
-
-                <div className="flex-wrap-gap justify-between" style={{ paddingBlockStart: '0.5rem', borderBlockStart: '1px solid var(--color-border)' }}>
-                  <span className="text-xs text-muted">{item.cluster}</span>
-                  {item.link && (
-                    <a
-                      href={item.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs"
-                      style={{ color: 'var(--color-brand-strong)', fontWeight: 700, textDecoration: 'none' }}
-                    >
-                      {item.link.label} <ExternalLink size={12} aria-hidden="true" style={{ display: 'inline' }} />
-                    </a>
-                  )}
-                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Transparansi 9 Kriteria LAM INFOKOM & Ajakan PMB */}
-      <section className="section section-tinted defer-section">
+      {/* Monumental Deep-Navy Band: 4 Fase Kurikulum OBE 2024 */}
+      <section className="section band-ink defer-section">
         <div className="container">
-          <div className="card-grid-2">
-            <div className="card stack-md">
-              <span className="eyebrow">Keterbukaan Informasi Akreditasi</span>
-              <h2>Portal Bukti Publik 9 Kriteria LAM INFOKOM</h2>
-              <p className="text-secondary">
-                Menunjang asesmen berbasis bukti (<em>evidence-based assessment</em>) Instrumen Akreditasi LAM INFOKOM
-                Versi 2.1, seluruh tautan indikator utama dari Kriteria 1 hingga Kriteria 9 tersedia terstruktur pada
-                portal ini.
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Kurikulum 2024 · Penyesuaian 2026</span>
+              <h2>Empat Fase Pembelajaran Menuju Kompetensi Profesional</h2>
+            </div>
+            <div className="stack-sm">
+              <p className="text-sm lead-muted">
+                Disesuaikan penuh terhadap Permendiktisaintek No. 39 Tahun 2025 (Semester 1 = 19 SKS,
+                Semester 2 = 20 SKS) dengan seluruh 53 RPKPS 16 pekan tersedia untuk inspeksi publik.
               </p>
-              <div className="flex-wrap-gap">
-                {LAM_INFOKOM_CRITERIA.map((c) => (
-                  <span key={c.code} className="badge badge-success">
-                    <CheckCircle2 size={12} aria-hidden="true" />
-                    K{c.number}
-                  </span>
-                ))}
-              </div>
-              <div className="hero-actions">
-                <Link href="/akreditasi" className="btn btn-primary">
-                  <FileText size={16} aria-hidden="true" />
-                  <span>Buka Matriks 9 Kriteria</span>
+              <div>
+                <Link href="/kurikulum" className="editorial-link">
+                  <span>Buka Katalog Interaktif 53 Mata Kuliah</span>
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
-                <a
-                  href={DRIVE_LINKS.rpkpsRootFolder}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary"
-                >
-                  <span>Repositori 53 RPKPS Drive</span>
-                  <ExternalLink size={15} aria-hidden="true" />
-                </a>
               </div>
             </div>
+          </div>
 
-            <div className="card stack-md" style={{ background: 'var(--color-surface-tint)' }}>
-              <span className="eyebrow">Penerimaan Mahasiswa Baru (PMB)</span>
-              <h2>Bergabung Menjadi Generasi Inovator Sistem Informasi ITTS</h2>
-              <p className="text-secondary">
-                Tersedia jalur <strong>Kelas Reguler</strong> dan <strong>Kelas Eksekutif / Karyawan</strong> di lokasi
-                strategis Komplek Komersial BSD Kav. 9, Serpong Utara, Tangerang Selatan dengan kurikulum OBE mutakhir
-                dan dukungan bimbingan karier.
-              </p>
-              <div className="stack-sm text-sm">
-                <div className="flex-wrap-gap">
-                  <Building2 size={16} aria-hidden="true" />
-                  <span>Komplek Komersial BSD Kav. 9, Serpong Utara, Tangerang Selatan</span>
+          <div className="hairline-grid-4">
+            {FASE_KURIKULUM.map((f, idx) => (
+              <article key={f.fase} className="stack-sm">
+                <div className="flex-wrap-gap justify-between">
+                  <span className="index-num">FASE 0{idx + 1}</span>
+                  <span className="mono text-xs lead-muted">{f.semester}</span>
                 </div>
-                <div className="flex-wrap-gap">
-                  <Award size={16} aria-hidden="true" />
-                  <span>Gelar Lulusan: Sarjana Komputer (S.Kom.) · Akreditasi LAM INFOKOM</span>
-                </div>
-              </div>
-              <div className="hero-actions">
-                <a
-                  href={SITE_INFO.pmbUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
+                <p
+                  className="serif"
+                  style={{ fontSize: 'clamp(1.75rem, 1.3rem + 1vw, 2.35rem)', color: 'var(--band-ivory)', lineHeight: 1.1 }}
                 >
-                  <span>Daftar Online di pmb.itts.ac.id</span>
-                  <ExternalLink size={15} aria-hidden="true" />
-                </a>
-                <Link href="/layanan" className="btn btn-secondary">
-                  Info Biaya, FAQ &amp; Konsultasi
+                  {f.sks.split(' ')[0]} <span style={{ fontSize: '1rem', opacity: 0.72 }}>SKS</span>
+                </p>
+                <h3 style={{ fontSize: '1.15rem' }}>{f.fase}</h3>
+                <p className="text-sm lead-muted">{f.fokus}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Magazine Spotlight: Riset, Publikasi & Pengabdian 2026 */}
+      <section className="section defer-section">
+        <div className="container">
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Tridharma Perguruan Tinggi · 2026</span>
+              <h2>Penelitian, Publikasi Ilmiah &amp; Pengabdian Masyarakat</h2>
+            </div>
+            <div className="stack-xs">
+              <p className="text-sm text-secondary">
+                Riset terapan di bidang Explainable AI, analitika akademik, literasi sains data masyarakat,
+                dan kolaborasi ekosistem web terbuka bersama LPPM ITTS.
+              </p>
+              <div>
+                <Link href="/riset-pkm" className="editorial-link">
+                  <span>Telusuri Repositori Riset &amp; PkM</span>
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
+            </div>
+          </div>
+
+          <div className="editorial-split-wide">
+            <div className="editorial-list">
+              {featuredWorks.map((item, idx) => (
+                <article
+                  key={item.id}
+                  style={{
+                    paddingBlock: '1.45rem',
+                    borderBlockEnd: '1px solid var(--color-rule)',
+                    display: 'grid',
+                    gap: '0.45rem',
+                  }}
+                >
+                  <div className="flex-wrap-gap justify-between">
+                    <span className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
+                      0{idx + 1} · {item.category.toUpperCase()}
+                    </span>
+                    <span className="mono text-xs text-muted">{item.year}</span>
+                  </div>
+                  <h3 style={{ fontSize: '1.2rem' }}>{item.title}</h3>
+                  <p className="text-sm text-secondary">{item.summary}</p>
+                  <div className="flex-wrap-gap justify-between text-xs text-muted" style={{ marginBlockStart: '0.2rem' }}>
+                    <span>{item.venue}</span>
+                    {item.link && (
+                      <a
+                        href={item.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="editorial-link text-xs"
+                      >
+                        <span>{item.link.label}</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="stack-md">
+              <figure className="editorial-figure">
+                <div className="editorial-photo-wrap">
+                  <img
+                    src="/images/academic-colloquium.jpg"
+                    alt="Ilustrasi ruang kolokium dan seminar penelitian akademik"
+                    width={1408}
+                    height={768}
+                    className="editorial-photo"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="editorial-caption">
+                  <span>02 / KOLOKIUM &amp; SEMINAR ILMIAH</span>
+                  <span>LPPM ITTS · 2026</span>
+                </figcaption>
+              </figure>
+
+              <div className="dossier-panel dossier-panel-brass">
+                <span className="kicker">Keterbukaan Bukti Akreditasi</span>
+                <h3>9 Kriteria LAM INFOKOM Terdokumentasi Publik</h3>
+                <p className="text-sm text-secondary">
+                  Asesor dan pemangku kepentingan dapat menelusuri tautan bukti LED/LKPS mulai dari VMTS,
+                  SPMI PPEPP, 53 RPKPS, direktori dosen ber-NUPTK, hingga instrumen Tracer Study.
+                </p>
+                <div className="mono text-xs text-muted">
+                  {LAM_INFOKOM_CRITERIA.map((c) => `K0${c.number}`).join(' · ')}
+                </div>
+                <div>
+                  <Link href="/akreditasi" className="btn btn-ink btn-sm">
+                    <span>Buka Portal Akreditasi</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quiet Editorial Closing Band: PMB & Layanan */}
+      <section className="section section-warm defer-section">
+        <div className="container editorial-split">
+          <div className="stack-sm">
+            <span className="kicker">Penerimaan Mahasiswa Baru · BSD Serpong Utara</span>
+            <h2>Mulai Perjalanan Akademik S1 Sistem Informasi di ITTS</h2>
+            <p className="text-secondary">
+              Tersedia jalur <strong>Kelas Reguler</strong> bagi lulusan SMA/SMK/MA serta{' '}
+              <strong>Kelas Eksekutif / Karyawan</strong> bagi profesional industri yang ingin meraih
+              gelar Sarjana Komputer (S.Kom.) dengan jadwal adaptif dan kurikulum OBE mutakhir.
+            </p>
+          </div>
+          <div className="stack-md" style={{ justifyItems: 'start' }}>
+            <div className="ledger-dl" style={{ inlineSize: '100%' }}>
+              <div className="ledger-dl-row">
+                <dt>Lokasi Kampus</dt>
+                <dd>Komplek Komersial BSD Kav. 9, Serpong Utara, Tangerang Selatan</dd>
+              </div>
+              <div className="ledger-dl-row">
+                <dt>Kontak Resmi PMB</dt>
+                <dd>{SITE_INFO.telepon} · {SITE_INFO.pmbEmail}</dd>
+              </div>
+            </div>
+            <div className="hero-actions">
+              <a
+                href={SITE_INFO.pmbUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                <span>Daftar di pmb.itts.ac.id</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <Link href="/layanan" className="btn btn-outline">
+                <span>Tracer Study, FAQ &amp; Kontak</span>
+              </Link>
             </div>
           </div>
         </div>

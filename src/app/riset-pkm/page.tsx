@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
 import { ResearchRepository } from '@/components/ResearchRepository';
 import { RESEARCH_ROADMAP } from '@/data/research';
@@ -17,33 +18,54 @@ export default function RisetPkmPage() {
         crumb="Riset & PkM"
         eyebrow="Kriteria 7 & 8 LAM INFOKOM · Tridharma Perguruan Tinggi"
         title="Penelitian, Publikasi Ilmiah & Pengabdian Masyarakat"
-        description="Peta jalan riset berorientasi hilir untuk kemanfaatan masyarakat dan industri, melibatkan kolaborasi dosen dan mahasiswa melalui LPPM Institut Teknologi Tangerang Selatan."
+        description="Peta jalan penelitian berorientasi hilir untuk kemanfaatan masyarakat dan industri, melibatkan kolaborasi dosen dan mahasiswa bersama LPPM Institut Teknologi Tangerang Selatan."
         actions={
-          <Link href="/dosen" className="btn btn-secondary">
-            Lihat Direktori Peneliti &amp; Dosen →
+          <Link href="/dosen" className="btn btn-outline btn-sm">
+            <span>Direktori Peneliti &amp; Dosen</span>
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
         }
       />
 
-      {/* Peta Jalan Penelitian */}
-      <section className="section section-tinted">
-        <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Roadmap Riset &amp; Hilirisasi</span>
-            <h2>4 Klaster Peta Jalan Penelitian &amp; PkM Prodi SI</h2>
-            <p className="text-secondary">
-              Seluruh topik Tugas Akhir mahasiswa (SI253), proyek penelitian dosen, dan kegiatan PkM diarahkan
-              mendukung empat klaster strategis berikut.
-            </p>
+      {/* Editorial Feature + 4 Klaster Peta Jalan */}
+      <section className="section section-paper-alt">
+        <div className="container stack-lg">
+          <div className="editorial-split">
+            <div className="stack-sm">
+              <span className="kicker">Roadmap Riset &amp; Hilirisasi</span>
+              <h2>Empat Klaster Unggulan Riset &amp; Pengabdian Prodi SI</h2>
+              <p className="text-secondary">
+                Seluruh riset dosen, hibah pengabdian kepada masyarakat LPPM, serta topik Tugas Akhir
+                mahasiswa (SI253) diarahkan mendukung empat klaster tematik dengan prinsip sains terbuka
+                (<em>open reproducible research</em>) dan kebermanfaatan langsung bagi masyarakat.
+              </p>
+            </div>
+            <figure className="editorial-figure">
+              <div className="editorial-photo-wrap">
+                <img
+                  src="/images/academic-colloquium.jpg"
+                  alt="Ilustrasi ruang kolokium penelitian dan seminar ilmiah"
+                  width={1408}
+                  height={768}
+                  className="editorial-photo"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="editorial-caption">
+                <span>KOLOKIUM RISET &amp; SEMINAR ILMIAH</span>
+                <span>LPPM ITTS · 2026</span>
+              </figcaption>
+            </figure>
           </div>
 
-          <div className="subgrid-list">
-            {RESEARCH_ROADMAP.map((r) => (
-              <article key={r.cluster} className="card subgrid-card">
-                <h3>{r.cluster}</h3>
+          <div className="hairline-grid-4">
+            {RESEARCH_ROADMAP.map((r, i) => (
+              <article key={r.cluster} className="stack-xs">
+                <span className="index-num">KLASTER 0{i + 1}</span>
+                <h3 style={{ fontSize: '1.1rem' }}>{r.cluster.replace(/^Klaster \d+ · /, '')}</h3>
                 <p className="text-sm text-secondary">{r.focus}</p>
-                <p className="text-xs text-muted" style={{ paddingBlockStart: '0.5rem', borderBlockStart: '1px solid var(--color-border)' }}>
-                  <strong>Target Luaran:</strong> {r.targetOutputs}
+                <p className="mono text-xs text-muted" style={{ marginBlockStart: 'auto', paddingBlockStart: '0.4rem' }}>
+                  Luaran: {r.targetOutputs}
                 </p>
               </article>
             ))}
@@ -54,12 +76,14 @@ export default function RisetPkmPage() {
       {/* Repositori Interaktif */}
       <section className="section defer-section" id="pkm">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Portofolio Terpublikasi 2026</span>
-            <h2>Repositori Penelitian, Publikasi, PkM &amp; Agenda Ilmiah</h2>
-            <p className="text-secondary">
-              Telusuri karya ilmiah, hibah penelitian &amp; PkM LPPM ITTS 2026, serta kolaborasi seminar/workshop
-              teknologi terbuka.
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Portofolio Terpublikasi · 2026</span>
+              <h2>Indeks Penelitian, Publikasi, PkM &amp; Agenda Ilmiah</h2>
+            </div>
+            <p className="text-sm text-secondary">
+              Telusuri karya ilmiah dosen &amp; mahasiswa, hibah penelitian &amp; PkM berbasis teknologi
+              LPPM ITTS 2026, serta kolaborasi komunitas teknologi terbuka.
             </p>
           </div>
           <ResearchRepository />

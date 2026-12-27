@@ -20,7 +20,6 @@ export function StakeholderForm() {
   const announcerRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
-  // Accessible Error Announcement pattern (Modern Web Guidance accessible-error-announcement)
   useEffect(() => {
     const form = formRef.current;
     const announcer = announcerRef.current;
@@ -158,7 +157,7 @@ export function StakeholderForm() {
     });
 
     if (announcerRef.current) {
-      announcerRef.current.textContent = `Data ${modeLabels[mode]} berhasil divalidasi dan disiapkan untuk dikirim ke Program Studi Sistem Informasi ITTS.`;
+      announcerRef.current.textContent = `Data ${modeLabels[mode]} berhasil divalidasi dan siap dikirimkan ke Program Studi Sistem Informasi ITTS.`;
     }
     requestAnimationFrame(() => statusRef.current?.focus());
   };
@@ -173,28 +172,28 @@ export function StakeholderForm() {
 
   return (
     <div className="stack-md">
-      {/* Centralized polite live region for accessible validation & submit status */}
       <div ref={announcerRef} aria-live="polite" className="visually-hidden" />
 
       <form
         ref={formRef}
         onSubmit={handleSubmit}
-        className="card form-grid"
+        className="dossier-panel form-grid"
         aria-labelledby="stakeholder-form-heading"
         noValidate
       >
-        <div className="stack-sm">
+        <div className="stack-xs">
+          <span className="kicker">Formulir Daring Pemangku Kepentingan</span>
           <h3 id="stakeholder-form-heading">
-            Formulir Daring Tracer Study, Survei Kepuasan &amp; Layanan Prodi
+            Tracer Study, Survei Kepuasan &amp; Konsultasi PMB
           </h3>
           <p className="text-sm text-secondary">
-            Mendukung Kriteria 3 &amp; 9 LAM INFOKOM untuk pelacakan lulusan, umpan balik pengguna lulusan/mahasiswa,
-            serta layanan informasi calon mahasiswa baru.
+            Mendukung Kriteria 3 &amp; 9 LAM INFOKOM untuk pelacakan alumni, umpan balik pengguna lulusan,
+            dan informasi calon mahasiswa baru.
           </p>
         </div>
 
         <fieldset className="radio-group">
-          <legend>Pilih Jenis Formulir</legend>
+          <legend>Pilih Kategori Formulir</legend>
           {(Object.keys(modeLabels) as FormMode[]).map((k) => (
             <label key={k} className="radio-option">
               <input
@@ -207,7 +206,7 @@ export function StakeholderForm() {
                   setSubmitted(null);
                 }}
               />
-              <span className="text-sm" style={{ fontWeight: 600 }}>
+              <span className="text-sm" style={{ fontWeight: 500 }}>
                 {modeLabels[k]}
               </span>
             </label>
@@ -318,12 +317,12 @@ export function StakeholderForm() {
 
         <div className="flex-wrap-gap">
           <button type="submit" className="btn btn-primary">
-            <Send size={16} aria-hidden="true" />
+            <Send size={15} aria-hidden="true" />
             <span>Validasi &amp; Siapkan Pengiriman</span>
           </button>
           <button
             type="reset"
-            className="btn btn-secondary"
+            className="btn btn-outline"
             onClick={() => setSubmitted(null)}
           >
             Atur Ulang
@@ -336,23 +335,20 @@ export function StakeholderForm() {
           ref={statusRef}
           tabIndex={-1}
           role="status"
-          className="card stack-sm"
-          style={{
-            borderColor: 'var(--color-success)',
-            backgroundColor: 'color-mix(in oklab, var(--color-success) 8%, var(--color-surface))',
-          }}
+          className="dossier-panel"
+          style={{ borderBlockStartColor: 'var(--color-success)' }}
         >
           <div className="flex-wrap-gap">
-            <CheckCircle2 size={20} aria-hidden="true" style={{ color: 'var(--color-success)' }} />
-            <strong>Data Berhasil Divalidasi — {submitted.modeLabel}</strong>
+            <CheckCircle2 size={18} aria-hidden="true" style={{ color: 'var(--color-success)' }} />
+            <strong>Data Tervalidasi — {submitted.modeLabel}</strong>
           </div>
           <p className="text-sm text-secondary">
-            Terima kasih, <strong>{submitted.name}</strong> ({submitted.org}). Klik tombol di bawah untuk meneruskan
-            ringkasan terformat langsung ke email resmi Ketua Program Studi Sistem Informasi ITTS ({SITE_INFO.kaprodiEmail}).
+            Terima kasih, <strong>{submitted.name}</strong> ({submitted.org}). Klik tombol di bawah untuk
+            meneruskan ringkasan terformat langsung ke email resmi Ketua Prodi SI ITTS ({SITE_INFO.kaprodiEmail}).
           </p>
-          <div className="flex-wrap-gap">
+          <div>
             <a href={mailtoHref} className="btn btn-primary btn-sm">
-              <Mail size={15} aria-hidden="true" />
+              <Mail size={14} aria-hidden="true" />
               <span>Kirim via Email ke Prodi SI ITTS</span>
             </a>
           </div>

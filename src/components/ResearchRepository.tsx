@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ExternalLink, Search } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { RESEARCH_AND_PKM } from '@/data/research';
 
 const CATEGORIES = [
@@ -52,12 +52,12 @@ export function ResearchRepository() {
             </div>
           </div>
 
-          <div className="pill-group" role="group" aria-label="Filter Kategori Tridharma">
+          <div className="tab-strip" role="group" aria-label="Filter Kategori Tridharma">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
-                className="pill-btn"
+                className="tab-btn"
                 aria-pressed={category === cat}
                 onClick={() => setCategory(cat)}
               >
@@ -66,54 +66,46 @@ export function ResearchRepository() {
             ))}
           </div>
 
-          <div className="flex-wrap-gap text-sm text-muted" role="status" aria-live="polite">
-            <Search size={15} aria-hidden="true" />
-            <span>
-              Menampilkan <strong>{filtered.length}</strong> publikasi &amp; kegiatan Tridharma 2026.
-            </span>
+          <div className="mono text-xs text-muted" role="status" aria-live="polite">
+            MENAMPILKAN {filtered.length} DARI {RESEARCH_AND_PKM.length} PUBLIKASI &amp; KEGIATAN TRIDHARMA 2026
           </div>
         </div>
       </search>
 
-      <div className="stack-md">
-        {filtered.map((item) => (
-          <article key={item.id} className="card card-accent stack-sm">
-            <div className="flex-wrap-gap justify-between">
-              <div className="flex-wrap-gap">
-                <span className="badge badge-brand">{item.category}</span>
-                <span className="badge">{item.cluster}</span>
-              </div>
-              <span className="code-chip">{item.year}</span>
+      <div className="editorial-list">
+        {filtered.map((item, idx) => (
+          <article key={item.id} className="editorial-row">
+            <div className="stack-xs">
+              <span className="index-num">0{idx + 1}</span>
+              <span className="mono text-xs text-muted">{item.year}</span>
             </div>
 
-            <h3>{item.title}</h3>
-            <p className="text-sm" style={{ fontWeight: 600, color: 'var(--color-navy)' }}>
-              {item.authors}
-            </p>
-            <p className="text-xs text-muted">{item.venue}</p>
-            <p className="text-sm text-secondary">{item.summary}</p>
+            <div className="stack-xs">
+              <span className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
+                {item.category.toUpperCase()}
+              </span>
+              <h3>{item.title}</h3>
+              <p className="text-sm" style={{ fontWeight: 500 }}>
+                {item.authors}
+              </p>
+              <p className="text-xs text-muted">{item.venue}</p>
+            </div>
 
-            <div
-              className="flex-wrap-gap justify-between"
-              style={{ paddingBlockStart: '0.6rem', borderBlockStart: '1px solid var(--color-border)' }}
-            >
-              <div className="flex-wrap-gap">
-                {item.keywords.map((kw) => (
-                  <span key={kw} className="badge">
-                    {kw}
-                  </span>
-                ))}
-              </div>
+            <div className="stack-sm">
+              <p className="text-sm text-secondary">{item.summary}</p>
+              <p className="mono text-xs text-muted">{item.keywords.join(' · ')}</p>
               {item.link && (
-                <a
-                  href={item.link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary btn-sm"
-                >
-                  <span>{item.link.label}</span>
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
+                <div>
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-link text-xs"
+                  >
+                    <span>{item.link.label}</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
               )}
             </div>
           </article>

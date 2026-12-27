@@ -57,12 +57,12 @@ export function AccordionGroup({
     <div>
       {showToggleAll && (
         <div className="accordion-toolbar">
-          <span className="text-sm text-muted">
-            Menampilkan {items.length} {toggleLabelPrefix} (dapat dibuka bersamaan untuk perbandingan).
+          <span className="mono text-xs text-muted">
+            {items.length} {toggleLabelPrefix.toUpperCase()} · DAPAT DIBUKA BERSAMAAN
           </span>
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-outline btn-sm"
             aria-expanded={allExpanded}
             aria-controls={containerId}
             onClick={handleToggleAll}

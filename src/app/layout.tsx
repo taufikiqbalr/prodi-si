@@ -1,29 +1,29 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
+import { IBM_Plex_Mono, Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
 import '@/styles/globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SITE_INFO } from '@/data/site';
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
 const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['400', '600'],
+  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
   variable: '--font-newsreader',
   display: 'swap',
 });
 
-const jetbrains = JetBrains_Mono({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-jetbrains',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-mono',
   display: 'swap',
 });
 
@@ -35,10 +35,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     default: 'Program Studi S1 Sistem Informasi — Institut Teknologi Tangerang Selatan (ITTS)',
-    template: '%s | S1 Sistem Informasi ITTS',
+    template: '%s · S1 Sistem Informasi ITTS',
   },
   description:
-    'Portal resmi Program Studi S1 Sistem Informasi, Fakultas Ilmu Komputer, Institut Teknologi Tangerang Selatan (ITTS). Kurikulum OBE 2024 (Penyesuaian 2026 — 53 MK / 147 SKS), Repositori 53 RPKPS, Akreditasi LAM INFOKOM, Dosen, Riset & PkM, dan Layanan Akademik.',
+    'Portal resmi Program Studi S1 Sistem Informasi, Fakultas Ilmu Komputer, Institut Teknologi Tangerang Selatan (ITTS). Kurikulum OBE 2024 (Penyesuaian 2026 — 53 MK / 147 SKS), Repositori 53 RPKPS, Akreditasi LAM INFOKOM, Dosen, Riset & PkM, serta Layanan Akademik.',
   keywords: [
     'Sistem Informasi ITTS',
     'Institut Teknologi Tangerang Selatan',
@@ -63,7 +63,7 @@ const jsonLd = {
   '@type': 'EducationalOrganization',
   name: `${SITE_INFO.prodiName} — ${SITE_INFO.universitas}`,
   alternateName: 'S1 Sistem Informasi ITTS',
-  url: 'https://prodi-si.vercel.app',
+  url: 'https://prodi-si-blush.vercel.app',
   email: SITE_INFO.email,
   telephone: SITE_INFO.telepon,
   address: {
@@ -91,7 +91,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${jakarta.variable} ${newsreader.variable} ${jetbrains.variable}`}
+      className={`${newsreader.variable} ${jakarta.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

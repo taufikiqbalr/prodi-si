@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CheckCircle2, ExternalLink, FileDown } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
 import { CurriculumExplorer } from '@/components/CurriculumExplorer';
 import {
@@ -22,97 +22,78 @@ export default function KurikulumPage() {
       <PageBanner
         crumb="Kurikulum & RPKPS"
         eyebrow="Kriteria 6 LAM INFOKOM · Outcome-Based Education (OBE)"
-        title="Kurikulum 2024 (Penyesuaian 2026) & Portal 53 RPKPS"
-        description="Struktur kurikulum 147 SKS (53 mata kuliah: 123 SKS Teori & 24 SKS Praktikum) yang dirancang mengacu IS2020, CC2020, KKNI Level 6, serta telah disesuaikan penuh terhadap Permendiktisaintek No. 39 Tahun 2025 (maksimal 20 SKS/semester pada tahun pertama)."
+        title="Kurikulum 2024 (Penyesuaian 2026) & Katalog 53 RPKPS"
+        description="Struktur 147 SKS (53 mata kuliah: 123 SKS Teori & 24 SKS Praktikum) berbasis IS2020, CC2020, dan KKNI Level 6 yang diselaraskan penuh dengan Permendiktisaintek No. 39 Tahun 2025 (Semester 1 = 19 SKS, Semester 2 = 20 SKS)."
         actions={
           <>
             <a
               href={DRIVE_LINKS.bukuKurikulumPdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-primary btn-sm"
             >
-              <FileDown size={16} aria-hidden="true" />
-              <span>Unduh Buku Kurikulum PDF</span>
-              <ExternalLink size={14} aria-hidden="true" />
+              <span>Buku Kurikulum PDF</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <a
               href={DRIVE_LINKS.rpkpsRootFolder}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-secondary"
+              className="btn btn-outline btn-sm"
             >
-              <span>Repositori 53 RPKPS (DOCX/PDF)</span>
-              <ExternalLink size={14} aria-hidden="true" />
+              <span>Repositori 53 RPKPS Drive</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </>
         }
       />
 
-      {/* Ringkasan Kepatuhan SKS & 4 Fase */}
-      <section className="section section-tinted">
+      {/* Ringkasan 4 Fase & Distribusi SKS */}
+      <section className="section band-ink">
         <div className="container stack-lg">
-          <div className="card-grid-4">
-            <div className="metric-tile" style={{ backgroundColor: 'var(--color-surface)' }}>
-              <span className="metric-value">53 MK</span>
-              <span className="metric-label">100% RPKPS 16 Pekan Terpublikasi</span>
-            </div>
-            <div className="metric-tile" style={{ backgroundColor: 'var(--color-surface)' }}>
-              <span className="metric-value">147 SKS</span>
-              <span className="metric-label">123 SKS Teori · 24 SKS Praktikum</span>
-            </div>
-            <div className="metric-tile" style={{ backgroundColor: 'var(--color-surface)' }}>
-              <span className="metric-value">19 &amp; 20 SKS</span>
-              <span className="metric-label">Smt 1 &amp; Smt 2 (Permendiktisaintek 39/2025)</span>
-            </div>
-            <div className="metric-tile" style={{ backgroundColor: 'var(--color-surface)' }}>
-              <span className="metric-value">55% / 85%</span>
-              <span className="metric-label">Ambang Batas Kelulusan Mhs / Kelas</span>
-            </div>
-          </div>
-
-          <div className="card-grid-4">
+          <div className="hairline-grid-4">
             {FASE_KURIKULUM.map((f, i) => (
-              <article key={f.fase} className="card stack-sm">
+              <article key={f.fase} className="stack-xs">
                 <div className="flex-wrap-gap justify-between">
-                  <span className="code-chip">Fase 0{i + 1}</span>
-                  <span className="badge badge-brand">{f.semester}</span>
+                  <span className="index-num">FASE 0{i + 1}</span>
+                  <span className="mono text-xs lead-muted">{f.semester}</span>
                 </div>
-                <h3>{f.fase}</h3>
-                <p className="mono text-sm" style={{ fontWeight: 750, color: 'var(--color-brand-strong)' }}>
-                  {f.sks}
+                <p
+                  className="serif"
+                  style={{ fontSize: 'clamp(1.6rem, 1.25rem + 0.9vw, 2.2rem)', color: 'var(--band-ivory)', lineHeight: 1.15 }}
+                >
+                  {f.sks.split(' ')[0]} <span style={{ fontSize: '0.95rem', opacity: 0.72 }}>SKS</span>
                 </p>
-                <p className="text-sm text-secondary">{f.fokus}</p>
+                <h2 style={{ fontSize: '1.15rem' }}>{f.fase}</h2>
+                <p className="text-xs lead-muted">{f.fokus}</p>
               </article>
             ))}
           </div>
 
-          {/* Tautan Cepat Folder RPKPS per Semester */}
-          <div className="card stack-sm">
-            <div className="flex-wrap-gap justify-between">
-              <div>
-                <h3>Tautan Langsung Folder RPKPS Resmi per Semester (Google Drive)</h3>
-                <p className="text-sm text-secondary">
-                  Setiap folder memuat berkas RPKPS format <code>.docx</code> (editable) dan subfolder <code>PDF/</code>{' '}
-                  siap cetak yang telah diaudit otomatis.
-                </p>
-              </div>
-              <span className="badge badge-success">
-                <CheckCircle2 size={13} aria-hidden="true" />
-                53 DOCX + 53 PDF Terverifikasi
-              </span>
-            </div>
-            <div className="pill-group mt-sm">
+          <div
+            style={{
+              paddingBlockStart: '1.25rem',
+              borderBlockStart: '1px solid var(--band-rule)',
+              display: 'grid',
+              gap: '0.85rem',
+            }}
+          >
+            <span className="mono text-xs" style={{ color: 'oklch(0.8 0.095 80)' }}>
+              UNDUHAN LANGSUNG FOLDER RPKPS PDF PER SEMESTER (GOOGLE DRIVE RESMI · 53 DOCX + 53 PDF TERVERIFIKASI)
+            </span>
+            <div className="flex-wrap-gap">
               {SEMESTER_SUMMARY.map((s) => (
                 <a
                   key={s.semester}
                   href={DRIVE_LINKS.semesterFolders[s.semester].pdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-outline-ivory btn-sm"
                 >
-                  <span>Semester {s.semester} ({s.count} MK · {s.sksTotal} SKS)</span>
-                  <ExternalLink size={13} aria-hidden="true" />
+                  <span>
+                    Smt {s.semester} ({s.count} MK · {s.sksTotal} SKS)
+                  </span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -123,12 +104,14 @@ export default function KurikulumPage() {
       {/* Katalog Interaktif 53 MK + Modal RPKPS */}
       <section className="section" id="katalog-mk">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Katalog Interaktif Mata Kuliah &amp; Silabus</span>
-            <h2>Sebaran 53 Mata Kuliah &amp; Inspektor RPKPS 16 Pekan</h2>
-            <p className="text-secondary">
-              Saring berdasarkan semester, CPL, atau kata kunci topik. Klik tombol <strong>Detail RPKPS</strong> pada
-              mata kuliah mana pun untuk membuka silabus lengkap 16 pekan, CPMK, bobot asesmen OBE, dan referensi APA 7th.
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Registrar Katalog · 53 Mata Kuliah</span>
+              <h2>Sebaran Mata Kuliah &amp; Inspektor RPKPS 16 Pekan</h2>
+            </div>
+            <p className="text-sm text-secondary">
+              Saring berdasarkan semester, capaian pembelajaran (CPL), praktikum, atau topik materi. Klik{' '}
+              <strong>Detail RPKPS</strong> untuk membuka lembar silabus 16 pekan lengkap.
             </p>
           </div>
           <CurriculumExplorer />
@@ -136,27 +119,29 @@ export default function KurikulumPage() {
       </section>
 
       {/* 12 CPL */}
-      <section className="section section-tinted defer-section" id="cpl">
+      <section className="section section-paper-alt defer-section" id="cpl">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Capaian Pembelajaran Lulusan (Tabel 5.7)</span>
-            <h2>12 Capaian Pembelajaran Lulusan (CPL) Program Studi</h2>
-            <p className="text-secondary">
-              Rumusan kompetensi lulusan mencakup aspek Sikap, Pengetahuan, Keterampilan Umum, dan Keterampilan Khusus
-              berbasis SN-Dikti, IS2020, CC2020, COBIT/ITIL, serta University Value PRIMA.
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Capaian Pembelajaran Lulusan · Tabel 5.7</span>
+              <h2>Dua Belas Capaian Pembelajaran Lulusan (CPL)</h2>
+            </div>
+            <p className="text-sm text-secondary">
+              Mencakup dimensi Sikap, Pengetahuan, Keterampilan Umum, dan Keterampilan Khusus berbasis
+              SN-Dikti, IS2020, CC2020, COBIT/ITIL, serta University Value PRIMA.
             </p>
           </div>
 
-          <div className="subgrid-list">
+          <div className="hairline-grid-3">
             {CPL_LIST.map((item) => (
-              <article key={item.code} className="card subgrid-card">
+              <article key={item.code} className="stack-xs">
                 <div className="flex-wrap-gap justify-between">
-                  <span className="code-chip">{item.code}</span>
-                  <span className="badge badge-brand">{item.aspek}</span>
+                  <span className="index-num">{item.code}</span>
+                  <span className="mono text-xs text-muted">{item.aspek}</span>
                 </div>
                 <p className="text-sm text-secondary">{item.description}</p>
-                <p className="text-xs text-muted" style={{ paddingBlockStart: '0.45rem', borderBlockStart: '1px solid var(--color-border)' }}>
-                  <strong>Acuan:</strong> {item.referensi}
+                <p className="mono text-xs text-muted" style={{ marginBlockStart: 'auto', paddingBlockStart: '0.4rem' }}>
+                  Acuan: {item.referensi}
                 </p>
               </article>
             ))}
@@ -167,12 +152,13 @@ export default function KurikulumPage() {
       {/* 20 Bahan Kajian */}
       <section className="section defer-section" id="bahan-kajian">
         <div className="container stack-md">
-          <div className="section-header" style={{ marginBlockEnd: 0 }}>
-            <span className="eyebrow">Body of Knowledge (Tabel 6.1)</span>
-            <h2>20 Bahan Kajian Keilmuan Sistem Informasi</h2>
-            <p className="text-secondary">
-              Fondasi materi keilmuan yang dipetakan ke seluruh 53 mata kuliah untuk menjamin kedalaman teoretis dan
-              keterampilan praktis.
+          <div className="editorial-head" style={{ marginBlockEnd: '0.75rem' }}>
+            <div className="stack-xs">
+              <span className="kicker">Body of Knowledge · Tabel 6.1</span>
+              <h2>Dua Puluh Bahan Kajian Sistem Informasi</h2>
+            </div>
+            <p className="text-sm text-secondary">
+              Fondasi keilmuan utama dan pendukung yang dipetakan merata pada seluruh 53 mata kuliah.
             </p>
           </div>
 
@@ -191,26 +177,26 @@ export default function KurikulumPage() {
                   <th scope="col">Kode</th>
                   <th scope="col">Bahan Kajian</th>
                   <th scope="col">Kategori</th>
-                  <th scope="col">Deskripsi Singkat</th>
+                  <th scope="col">Deskripsi</th>
                   <th scope="col">Acuan</th>
                 </tr>
               </thead>
               <tbody>
                 {BAHAN_KAJIAN.map((bk) => (
                   <tr key={bk.code}>
-                    <th scope="row" className="mono">
-                      <span className="code-chip">{bk.code}</span>
+                    <th scope="row" className="mono" style={{ color: 'var(--color-teal-strong)' }}>
+                      {bk.code}
                     </th>
                     <td data-label="Bahan Kajian">
-                      <strong style={{ color: 'var(--color-navy)' }}>{bk.name}</strong>
+                      <strong className="serif" style={{ fontSize: '1rem' }}>{bk.name}</strong>
                     </td>
-                    <td data-label="Kategori">
-                      <span className="badge">{bk.kategori}</span>
+                    <td data-label="Kategori" className="mono text-xs">
+                      {bk.kategori}
                     </td>
                     <td data-label="Deskripsi" className="text-sm text-secondary">
                       {bk.description}
                     </td>
-                    <td data-label="Acuan" className="text-xs text-muted">
+                    <td data-label="Acuan" className="mono text-xs text-muted">
                       {bk.acuan}
                     </td>
                   </tr>

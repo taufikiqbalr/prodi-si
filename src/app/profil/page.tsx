@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Building2, CheckCircle2, ExternalLink, ShieldCheck, Target } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
 import {
   CAMPUS_FACILITIES,
@@ -17,35 +17,40 @@ import {
 export const metadata: Metadata = {
   title: 'Profil, VMTS, Tata Pamong & Fasilitas',
   description:
-    'Identitas resmi, sejarah, visi, misi, tujuan, strategi SWOT, tata pamong, dan fasilitas laboratorium Program Studi S1 Sistem Informasi ITTS (Kode Prodi 57201).',
+    'Identitas resmi, sejarah, visi, misi, tujuan, analisis SWOT, tata pamong, dan fasilitas laboratorium Program Studi S1 Sistem Informasi ITTS (Kode Prodi 57201).',
 };
 
 const GOVERNANCE_LEADERS = [
   {
+    no: '01',
     jabatan: 'Rektor Institut Teknologi Tangerang Selatan',
     nama: SITE_INFO.rektor,
     nuptk: '9149740641130153',
     peran: 'Pimpinan tertinggi institusi dan penetap kebijakan strategis pengembangan akademik serta transformasi digital ITTS.',
   },
   {
+    no: '02',
     jabatan: 'Pimpinan Fakultas Ilmu Komputer (UPPS)',
     nama: 'Aolia Ikhwanudin, S.Kom., M.Kom.',
     nuptk: '8152765666130313',
     peran: 'Penanggung jawab penyelenggaraan tridharma dan tata kelola unit pengelola program studi (SI, IF, TI).',
   },
   {
+    no: '03',
     jabatan: 'Ketua Program Studi S1 Sistem Informasi',
     nama: SITE_INFO.kaprodi,
     nuptk: '8740767668130322',
-    peran: 'Koordinator operasional kurikulum OBE 2024, penjaminan mutu pembelajaran, pembimbingan mahasiswa, dan kerja sama prodi.',
+    peran: 'Koordinator operasional Kurikulum OBE 2024, penjaminan mutu pembelajaran, pembimbingan mahasiswa, dan kerja sama prodi.',
   },
   {
+    no: '04',
     jabatan: 'Kepala Penjaminan Mutu Internal (PMI) ITTS',
     nama: SITE_INFO.kepalaPMI,
     nuptk: '1245762663131123',
     peran: 'Penyelenggara SPMI siklus PPEPP, Audit Mutu Internal (AMI), verifikasi RPKPS, dan pendampingan akreditasi LAM INFOKOM.',
   },
   {
+    no: '05',
     jabatan: 'Kepala Lembaga Penelitian & Pengabdian Masyarakat (LPPM)',
     nama: 'Anas Nasrulloh, S.Kom., M.Kom.',
     nuptk: '7163766667130263',
@@ -59,21 +64,21 @@ export default function ProfilPage() {
       <PageBanner
         crumb="Profil & VMTS"
         eyebrow="Kriteria 1 & 2 LAM INFOKOM"
-        title="Profil, Visi–Misi, Tata Pamong & Fasilitas"
-        description="Identitas administratif resmi, landasan keilmuan Sistem Informasi, Visi–Misi–Tujuan–Strategi (VMTS), struktur tata pamong Fakultas Ilmu Komputer, serta fasilitas pembelajaran Kampus ITTS BSD."
+        title="Profil Institusi, VMTS, Tata Pamong & Fasilitas"
+        description="Identitas administratif resmi, landasan keilmuan Sistem Informasi, Visi–Misi–Tujuan–Strategi (VMTS), struktur tata pamong Fakultas Ilmu Komputer, serta sarana pembelajaran Kampus ITTS BSD."
         actions={
           <>
             <a
               href={DRIVE_LINKS.bukuKurikulumPdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-primary btn-sm"
             >
-              <span>Unduh Buku Kurikulum (Bab 1 VMTS)</span>
-              <ExternalLink size={15} aria-hidden="true" />
+              <span>Buku Kurikulum (Bab 1)</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
-            <Link href="/akreditasi" className="btn btn-secondary">
-              Lihat Bukti Akreditasi LAM INFOKOM
+            <Link href="/akreditasi" className="btn btn-outline btn-sm">
+              Portal Akreditasi
             </Link>
           </>
         }
@@ -81,66 +86,99 @@ export default function ProfilPage() {
 
       {/* Identitas Resmi */}
       <section className="section">
-        <div className="container stack-lg">
-          <div className="section-header" style={{ marginBlockEnd: 0 }}>
-            <span className="eyebrow">Identitas Program Studi</span>
-            <h2>Data Administratif &amp; Legalitas Penyelenggaraan</h2>
-            <p className="text-secondary">
-              Program Studi S1 Sistem Informasi berdiri berdasarkan SK Menteri Riset, Teknologi, dan Pendidikan Tinggi
-              No. <span className="mono">798/KPT/I/2019</span> dan mulai menerima mahasiswa pada tahun 2020 di bawah
-              naungan Fakultas Ilmu Komputer ITTS.
-            </p>
+        <div className="container editorial-split-wide">
+          <div className="stack-md">
+            <div className="stack-xs">
+              <span className="kicker">Identitas Resmi · Tabel 1.1</span>
+              <h2>Legalitas &amp; Data Administratif Program Studi</h2>
+              <p className="text-sm text-secondary">
+                Program Studi S1 Sistem Informasi berdiri berdasarkan Keputusan Menteri Riset, Teknologi,
+                dan Pendidikan Tinggi No. <span className="mono">798/KPT/I/2019</span> dan mulai menerima
+                mahasiswa baru pada tahun 2020 di bawah Fakultas Ilmu Komputer ITTS.
+              </p>
+            </div>
+
+            <div
+              tabIndex={0}
+              role="region"
+              aria-labelledby="identitas-table-caption"
+              className="table-wrapper"
+            >
+              <table className="data-table stack-mobile">
+                <caption id="identitas-table-caption">
+                  Identitas Resmi Program Studi S1 Sistem Informasi ITTS
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" style={{ inlineSize: '36%' }}>Komponen</th>
+                    <th scope="col">Uraian Resmi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {IDENTITAS_RESMI.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row">{row.label}</th>
+                      <td data-label="Uraian">{row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div
-            tabIndex={0}
-            role="region"
-            aria-labelledby="identitas-table-caption"
-            className="table-wrapper"
-          >
-            <table className="data-table stack-mobile">
-              <caption id="identitas-table-caption">
-                Tabel Identitas Resmi Program Studi S1 Sistem Informasi ITTS (Acuan Tabel 1.1 Buku Kurikulum 2024)
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" style={{ inlineSize: '34%' }}>Komponen</th>
-                  <th scope="col">Uraian Resmi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {IDENTITAS_RESMI.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td data-label="Uraian">{row.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <aside className="stack-md" aria-label="Ringkasan Sejarah Singkat">
+            <figure className="editorial-figure">
+              <div className="editorial-photo-wrap">
+                <img
+                  src="/images/hero-campus.jpg"
+                  alt="Ilustrasi eksterior gedung kampus teknologi modern BSD"
+                  width={1600}
+                  height={900}
+                  className="editorial-photo"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="editorial-caption">
+                <span>KAWASAN BSD SERPONG UTARA</span>
+                <span>KODE PT 042015</span>
+              </figcaption>
+            </figure>
+
+            <div className="dossier-panel">
+              <span className="kicker">Unit Pengelola (UPPS)</span>
+              <h3>Fakultas Ilmu Komputer ITTS</h3>
+              <p className="text-sm text-secondary">
+                Menaungi tiga program studi serumpun komputasi: <strong>Sistem Informasi</strong>,{' '}
+                <strong>Informatika</strong>, dan <strong>Teknologi Informasi</strong>, untuk memenuhi
+                kebutuhan sumber daya manusia digital di Tangerang Selatan dan nasional.
+              </p>
+              <Link href="/dosen" className="editorial-link">
+                <span>Lihat Direktori Dosen &amp; Pimpinan</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* VMTS */}
-      <section className="section section-tinted defer-section" id="vmts">
+      {/* Visi, Misi & Tujuan */}
+      <section className="section section-paper-alt defer-section" id="vmts">
         <div className="container stack-lg">
-          <figure className="quote-panel">
-            <span className="eyebrow">Visi Program Studi</span>
-            <blockquote className="quote-serif">“{SITE_INFO.visi}”</blockquote>
-            <figcaption className="text-sm text-secondary">
-              Disahkan dalam Buku Kurikulum 2024 Program Studi S1 Sistem Informasi ITTS (Penyesuaian 2026).
+          <figure className="visi-monograph">
+            <span className="kicker">Visi Program Studi</span>
+            <blockquote className="visi-quote">“{SITE_INFO.visi}”</blockquote>
+            <figcaption className="mono text-xs text-muted">
+              LANDASAN PENYELENGGARAAN TRIDHARMA &amp; KURIKULUM OBE 2024
             </figcaption>
           </figure>
 
           <div>
-            <h2 style={{ marginBlockEnd: '1rem' }}>4 Unsur Pokok Visi dalam Kurikulum</h2>
-            <div className="card-grid-4">
-              {UNSUR_VISI.map((u) => (
-                <article key={u.unsur} className="card stack-sm">
-                  <span className="badge badge-brand" style={{ justifySelf: 'start' }}>
-                    <Target size={13} aria-hidden="true" />
-                    Unsur Visi
-                  </span>
+            <span className="kicker">Penjabaran Visi</span>
+            <h2 style={{ marginBlock: '0.5rem 1.5rem' }}>Empat Unsur Pokok Visi dalam Kurikulum</h2>
+            <div className="hairline-grid-4">
+              {UNSUR_VISI.map((u, idx) => (
+                <article key={u.unsur} className="stack-xs">
+                  <span className="index-num">0{idx + 1}</span>
                   <h3>{u.unsur}</h3>
                   <p className="text-sm text-secondary">{u.makna}</p>
                 </article>
@@ -149,31 +187,40 @@ export default function ProfilPage() {
           </div>
 
           <div>
-            <h2 style={{ marginBlockEnd: '1rem' }}>Misi Program Studi &amp; Implikasi Kurikulum 2024</h2>
-            <div className="stack-sm">
+            <span className="kicker">Misi Program Studi · Tabel 1.5</span>
+            <h2 style={{ marginBlock: '0.5rem 1.5rem' }}>Lima Misi &amp; Implikasi Kurikulum 2024</h2>
+            <div className="editorial-list">
               {MISI_PRODI.map((m) => (
-                <article key={m.no} className="card card-accent">
-                  <div className="flex-wrap-gap justify-between" style={{ marginBlockEnd: '0.45rem' }}>
-                    <span className="code-chip">MISI {m.no}</span>
-                  </div>
-                  <p style={{ fontWeight: 700, color: 'var(--color-navy)', marginBlockEnd: '0.45rem' }}>
-                    {m.misi}
-                  </p>
+                <article key={m.no} className="editorial-row">
+                  <span className="index-num">MISI {m.no}</span>
+                  <h3 style={{ fontSize: '1.15rem' }}>{m.misi}</h3>
                   <p className="text-sm text-secondary">
-                    <strong>Implikasi Kurikulum OBE:</strong> {m.implikasi}
+                    <strong style={{ color: 'var(--color-ink)' }}>Implikasi Kurikulum:</strong> {m.implikasi}
                   </p>
                 </article>
               ))}
             </div>
           </div>
 
-          <div className="card stack-md">
-            <span className="eyebrow">Tujuan Penyelenggaraan</span>
-            <h2>5 Tujuan Strategis Program Studi</h2>
-            <ol className="stack-sm" style={{ paddingInlineStart: '1.25rem' }}>
-              {TUJUAN_PRODI.map((t) => (
-                <li key={t} className="text-secondary">
-                  {t}
+          <div className="editorial-split-wide">
+            <div className="stack-xs">
+              <span className="kicker">Tujuan Penyelenggaraan · Tabel 1.6</span>
+              <h2>Lima Tujuan Strategis Program Studi</h2>
+            </div>
+            <ol className="editorial-list" style={{ listStyle: 'none', padding: 0 }}>
+              {TUJUAN_PRODI.map((t, i) => (
+                <li
+                  key={t}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '2.75rem 1fr',
+                    gap: '0.75rem',
+                    paddingBlock: '1rem',
+                    borderBlockEnd: '1px solid var(--color-rule)',
+                  }}
+                >
+                  <span className="index-num">T0{i + 1}</span>
+                  <span className="text-sm text-secondary">{t}</span>
                 </li>
               ))}
             </ol>
@@ -184,40 +231,52 @@ export default function ProfilPage() {
       {/* Karakteristik Keilmuan & SWOT */}
       <section className="section defer-section">
         <div className="container stack-lg">
-          <div className="section-header" style={{ marginBlockEnd: 0 }}>
-            <span className="eyebrow">Karakteristik Keilmuan</span>
-            <h2>6 Penciri Keilmuan Sistem Informasi ITTS</h2>
-            <p className="text-secondary">
-              Disiplin sosio-teknis yang menyatukan ilmu komputer, proses bisnis, tata kelola organisasi, dan
-              kewirausahaan digital.
-            </p>
-          </div>
-
-          <div className="subgrid-list">
-            {PENCIRI_KEILMUAN.map((p) => (
-              <article key={p.title} className="card subgrid-card">
-                <h3>{p.title}</h3>
-                <p className="text-sm text-secondary">{p.desc}</p>
-                <p className="text-xs text-muted" style={{ paddingBlockStart: '0.5rem', borderBlockStart: '1px solid var(--color-border)' }}>
-                  <strong>MK Pendukung:</strong> {p.courses}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-md">
-            <div className="section-header" style={{ marginBlockEnd: '1.25rem' }}>
-              <span className="eyebrow">Evaluasi Diri Strategis</span>
-              <h2>Analisis SWOT Pengembangan Program Studi</h2>
+          <div>
+            <div className="editorial-head">
+              <div className="stack-xs">
+                <span className="kicker">Karakteristik Keilmuan</span>
+                <h2>Enam Penciri Keilmuan Sistem Informasi</h2>
+              </div>
+              <p className="text-sm text-secondary">
+                Disiplin sosio-teknis yang menyatukan penguasaan rekayasa teknologi informasi dengan proses
+                bisnis, tata kelola, dan nilai strategis organisasi.
+              </p>
             </div>
-            <div className="card-grid-2">
+
+            <div className="hairline-grid-3">
+              {PENCIRI_KEILMUAN.map((p, idx) => (
+                <article key={p.title} className="stack-xs">
+                  <span className="index-num">0{idx + 1}</span>
+                  <h3>{p.title}</h3>
+                  <p className="text-sm text-secondary">{p.desc}</p>
+                  <p className="mono text-xs text-muted" style={{ marginBlockStart: '0.4rem' }}>
+                    {p.courses}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="editorial-head">
+              <div className="stack-xs">
+                <span className="kicker">Evaluasi Diri Strategis · Bab 2</span>
+                <h2>Matriks SWOT Pengembangan Program Studi</h2>
+              </div>
+              <p className="text-sm text-secondary">
+                Dasar perumusan strategi S-O, W-O, S-T, dan W-T untuk akselerasi mutu menuju peringkat
+                Akreditasi Unggul LAM INFOKOM.
+              </p>
+            </div>
+
+            <div className="hairline-grid-2">
               {SWOT_ANALISIS.map((s) => (
-                <article key={s.quadrant} className="card stack-sm">
+                <article key={s.quadrant} className="stack-sm">
                   <div className="flex-wrap-gap justify-between">
                     <h3>{s.quadrant}</h3>
-                    <span className="badge badge-brand">{s.tag}</span>
+                    <span className="meta-tag">{s.tag}</span>
                   </div>
-                  <ul className="stack-sm text-sm text-secondary" style={{ paddingInlineStart: '1.15rem' }}>
+                  <ul className="stack-xs text-sm text-secondary" style={{ paddingInlineStart: '1.1rem' }}>
                     {s.points.map((pt) => (
                       <li key={pt}>{pt}</li>
                     ))}
@@ -230,26 +289,30 @@ export default function ProfilPage() {
       </section>
 
       {/* Tata Pamong */}
-      <section className="section section-tinted defer-section" id="tata-pamong">
-        <div className="container stack-lg">
-          <div className="section-header" style={{ marginBlockEnd: 0 }}>
-            <span className="eyebrow">Tata Pamong &amp; Kepemimpinan</span>
-            <h2>Struktur Pengelola &amp; Unit Penunjang Mutu</h2>
-            <p className="text-secondary">
-              Dikelola dengan prinsip kredibel, transparan, akuntabel, bertanggung jawab, dan adil serta berlandaskan
+      <section className="section section-warm defer-section" id="tata-pamong">
+        <div className="container">
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Kriteria 2 · Tata Pamong &amp; Kepemimpinan</span>
+              <h2>Struktur Pengelola &amp; Unit Penunjang Mutu</h2>
+            </div>
+            <p className="text-sm text-secondary">
+              Menerapkan prinsip kredibel, transparan, akuntabel, bertanggung jawab, dan adil berlandaskan
               University Value <strong>PRIMA</strong>.
             </p>
           </div>
 
-          <div className="card-grid">
+          <div className="editorial-list">
             {GOVERNANCE_LEADERS.map((g) => (
-              <article key={g.nama} className="card stack-sm">
-                <span className="badge badge-gold" style={{ justifySelf: 'start' }}>
-                  <ShieldCheck size={13} aria-hidden="true" />
-                  {g.jabatan}
-                </span>
-                <h3>{g.nama}</h3>
-                <p className="mono text-xs text-muted">NUPTK: {g.nuptk}</p>
+              <article key={g.nama} className="editorial-row">
+                <span className="index-num">{g.no}</span>
+                <div className="stack-xs">
+                  <span className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
+                    {g.jabatan.toUpperCase()}
+                  </span>
+                  <h3>{g.nama}</h3>
+                  <span className="mono text-xs text-muted">NUPTK {g.nuptk}</span>
+                </div>
                 <p className="text-sm text-secondary">{g.peran}</p>
               </article>
             ))}
@@ -260,35 +323,67 @@ export default function ProfilPage() {
       {/* Fasilitas */}
       <section className="section defer-section" id="fasilitas">
         <div className="container stack-lg">
-          <div className="section-header-row">
-            <div className="section-header">
-              <span className="eyebrow">Kriteria 5 · Sarana &amp; Prasarana</span>
-              <h2>Laboratorium &amp; Fasilitas Kampus BSD Serpong Utara</h2>
-              <p className="text-secondary">
-                Menunjang 24 SKS praktikum, proyek kolaboratif perangkat lunak, pembelajaran hibrida, serta ekosistem
-                digital kampus di {SITE_INFO.alamat}.
-              </p>
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Kriteria 5 · Sarana &amp; Prasarana</span>
+              <h2>Laboratorium &amp; Ekosistem Pembelajaran BSD</h2>
             </div>
-            <Link href="/layanan" className="btn btn-secondary">
-              Lokasi &amp; Jadwal Kunjungan →
-            </Link>
+            <p className="text-sm text-secondary">
+              Menunjang 24 SKS praktikum terintegrasi, proyek perangkat lunak, kolaborasi riset, serta
+              pembelajaran kelas reguler dan eksekutif di Komplek Komersial BSD Kav. 9.
+            </p>
           </div>
 
-          <div className="subgrid-list">
-            {CAMPUS_FACILITIES.map((fac) => (
-              <article key={fac.name} className="card subgrid-card">
-                <div className="stack-sm">
-                  <span className="badge badge-brand" style={{ justifySelf: 'start' }}>
-                    <Building2 size={13} aria-hidden="true" />
-                    {fac.category}
-                  </span>
+          <div className="editorial-split">
+            <figure className="editorial-figure">
+              <div className="editorial-photo-wrap">
+                <img
+                  src="/images/lab-analytics.jpg"
+                  alt="Ilustrasi studio komputasi dan analitik data mahasiswa Sistem Informasi"
+                  width={1408}
+                  height={768}
+                  className="editorial-photo"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="editorial-caption">
+                <span>STUDIO KOMPUTASI &amp; ANALITIKA DATA</span>
+                <span>ILUSTRASI EDITORIAL</span>
+              </figcaption>
+            </figure>
+
+            <figure className="editorial-figure">
+              <div className="editorial-photo-wrap">
+                <img
+                  src="/images/campus-commons.jpg"
+                  alt="Ilustrasi ruang baca dan area kolaborasi akademik mahasiswa"
+                  width={1408}
+                  height={768}
+                  className="editorial-photo"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="editorial-caption">
+                <span>RUANG KOLABORASI &amp; LITERASI DIGITAL</span>
+                <span>ILUSTRASI EDITORIAL</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="editorial-list">
+            {CAMPUS_FACILITIES.map((fac, idx) => (
+              <article key={fac.name} className="editorial-row">
+                <span className="index-num">F0{idx + 1}</span>
+                <div className="stack-xs">
+                  <span className="mono text-xs text-muted">{fac.category.toUpperCase()}</span>
                   <h3>{fac.name}</h3>
                 </div>
-                <p className="text-sm text-secondary">{fac.description}</p>
-                <p className="text-xs text-muted" style={{ paddingBlockStart: '0.5rem', borderBlockStart: '1px solid var(--color-border)' }}>
-                  <CheckCircle2 size={13} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px', marginInlineEnd: '0.3rem', color: 'var(--color-success)' }} />
-                  {fac.capacity}
-                </p>
+                <div className="stack-xs">
+                  <p className="text-sm text-secondary">{fac.description}</p>
+                  <span className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
+                    {fac.capacity}
+                  </span>
+                </div>
               </article>
             ))}
           </div>

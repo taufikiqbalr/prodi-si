@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ExternalLink, Menu } from 'lucide-react';
+import { ArrowUpRight, Menu } from 'lucide-react';
 import { DRIVE_LINKS, SITE_INFO } from '@/data/site';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -55,7 +55,7 @@ export function SiteHeader() {
           try {
             menu.showPopover();
           } catch {
-            // ignore if already open
+            // ignore
           }
         }
       }
@@ -84,28 +84,27 @@ export function SiteHeader() {
       try {
         menu.hidePopover();
       } catch {
-        // ignore if already closed
+        // ignore
       }
     }
   };
 
   return (
     <>
-      <div className="top-ribbon">
-        <div className="container top-ribbon-inner">
-          <div className="top-ribbon-meta">
-            <span className="ribbon-badge">Kode Prodi 57201 · Akreditasi LAM INFOKOM</span>
-            <span>Fakultas Ilmu Komputer — Institut Teknologi Tangerang Selatan (BSD Serpong Utara)</span>
-          </div>
-          <div className="top-ribbon-links">
+      <div className="masthead-strip">
+        <div className="container masthead-strip-inner">
+          <span className="mono">
+            INSTITUT TEKNOLOGI TANGERANG SELATAN · FAKULTAS ILMU KOMPUTER · KODE PRODI 57201
+          </span>
+          <div className="masthead-strip-links">
             <a href={DRIVE_LINKS.rpkpsRootFolder} target="_blank" rel="noopener noreferrer">
               Repositori 53 RPKPS
             </a>
             <a href={DRIVE_LINKS.bukuKurikulumPdf} target="_blank" rel="noopener noreferrer">
-              Buku Kurikulum PDF
+              Buku Kurikulum 2024
             </a>
             <a href={SITE_INFO.websiteInstitusi} target="_blank" rel="noopener noreferrer">
-              itts.ac.id
+              Portal ITTS
             </a>
           </div>
         </div>
@@ -117,13 +116,13 @@ export function SiteHeader() {
             <img
               src="/images/logo-itts.png"
               alt="Lambang Institut Teknologi Tangerang Selatan"
-              width={44}
-              height={44}
+              width={42}
+              height={42}
               className="site-brand-logo"
               fetchPriority="high"
             />
             <span className="site-brand-text">
-              <span className="site-brand-title">S1 Sistem Informasi</span>
+              <span className="site-brand-title">Sistem Informasi</span>
               <span className="site-brand-sub">Fakultas Ilmu Komputer · ITTS</span>
             </span>
           </Link>
@@ -137,7 +136,7 @@ export function SiteHeader() {
                 popoverTargetAction="toggle"
                 aria-controls="site-menu"
               >
-                <Menu size={18} aria-hidden="true" />
+                <Menu size={16} aria-hidden="true" />
                 <span>Menu</span>
               </button>
 
@@ -169,8 +168,8 @@ export function SiteHeader() {
                     className="btn btn-primary btn-sm"
                     onClick={handleLinkClick}
                   >
-                    <span>Daftar PMB ITTS</span>
-                    <ExternalLink size={14} aria-hidden="true" />
+                    <span>Pendaftaran PMB ITTS</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </li>
               </ul>
@@ -182,10 +181,10 @@ export function SiteHeader() {
                 href={SITE_INFO.pmbUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary btn-sm header-pmb-cta"
+                className="btn btn-ink btn-sm header-pmb-cta"
               >
-                <span>Daftar PMB</span>
-                <ExternalLink size={14} aria-hidden="true" />
+                <span>PMB</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const BASE_URL = 'https://prodi-si.vercel.app';
+const BASE_URL = 'https://prodi-si-blush.vercel.app';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ['', '/profil', '/kurikulum', '/dosen', '/akreditasi', '/riset-pkm', '/kemahasiswaan', '/layanan'];

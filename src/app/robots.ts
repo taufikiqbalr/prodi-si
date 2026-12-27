@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://prodi-si.vercel.app/sitemap.xml',
+    sitemap: 'https://prodi-si-blush.vercel.app/sitemap.xml',
   };
 }

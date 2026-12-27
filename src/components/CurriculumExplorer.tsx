@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ExternalLink, FileText, Search, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { COURSES, SEMESTER_SUMMARY, type Course } from '@/data/courses';
 import { CPL_LIST, DRIVE_LINKS } from '@/data/site';
 
 const WEIGHT_COLORS = [
-  'oklch(0.50 0.10 186)',
-  'oklch(0.58 0.12 225)',
-  'oklch(0.64 0.13 80)',
-  'oklch(0.52 0.12 152)',
-  'oklch(0.45 0.08 255)',
+  'oklch(0.41 0.082 186)',
+  'oklch(0.28 0.055 252)',
+  'oklch(0.58 0.095 76)',
+  'oklch(0.48 0.08 158)',
+  'oklch(0.54 0.05 235)',
 ];
 
 export function CurriculumExplorer() {
@@ -45,7 +45,6 @@ export function CurriculumExplorer() {
     [filtered]
   );
 
-  // Open native modal dialog when selectedCourse changes
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -54,7 +53,6 @@ export function CurriculumExplorer() {
     }
   }, [selectedCourse]);
 
-  // Sync close state + Safari closedby="any" light-dismiss fallback (Modern Web Guidance)
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -96,27 +94,26 @@ export function CurriculumExplorer() {
 
   return (
     <div className="stack-lg">
-      {/* Semester Quick Selector Bar */}
       <search>
         <div className="filter-bar">
-          <div className="stack-sm">
-            <span className="text-xs text-muted" style={{ fontWeight: 750 }}>
-              Pilih Semester (Total 53 MK · 147 SKS — Penyesuaian 2026):
+          <div className="stack-xs">
+            <span className="mono text-xs text-muted">
+              FILTER SEMESTER (KURIKULUM 2024 PENYESUAIAN 2026 · 53 MK / 147 SKS)
             </span>
-            <div className="pill-group" role="group" aria-label="Filter Semester">
+            <div className="tab-strip" role="group" aria-label="Filter Semester">
               <button
                 type="button"
-                className="pill-btn"
+                className="tab-btn"
                 aria-pressed={semester === 'ALL'}
                 onClick={() => setSemester('ALL')}
               >
-                Semua (53 MK · 147 SKS)
+                Semua (147 SKS)
               </button>
               {SEMESTER_SUMMARY.map((s) => (
                 <button
                   key={s.semester}
                   type="button"
-                  className="pill-btn"
+                  className="tab-btn"
                   aria-pressed={semester === s.semester}
                   onClick={() => setSemester(s.semester)}
                 >
@@ -127,9 +124,9 @@ export function CurriculumExplorer() {
           </div>
 
           <div className="filter-row">
-            <div className="form-field" style={{ flex: '1 1 18rem' }}>
+            <div className="form-field" style={{ flex: '1 1 20rem' }}>
               <label htmlFor="course-search" className="form-label">
-                Cari Kode MK, Nama Mata Kuliah, atau Topik RPKPS
+                Cari Kode MK, Nama Mata Kuliah, atau Topik Silabus 16 Pekan
               </label>
               <input
                 id="course-search"
@@ -143,9 +140,9 @@ export function CurriculumExplorer() {
               />
             </div>
 
-            <div className="form-field" style={{ flex: '0 1 14rem' }}>
+            <div className="form-field" style={{ flex: '0 1 15rem' }}>
               <label htmlFor="cpl-filter" className="form-label">
-                Filter Capaian (CPL)
+                Capaian Pembelajaran (CPL)
               </label>
               <select
                 id="cpl-filter"
@@ -156,36 +153,34 @@ export function CurriculumExplorer() {
                 <option value="ALL">Semua 12 CPL</option>
                 {CPL_LIST.map((item) => (
                   <option key={item.code} value={item.code}>
-                    {item.code} ({item.aspek})
+                    {item.code} — {item.aspek}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="form-field" style={{ flex: '0 0 auto' }}>
-              <label className="radio-option" style={{ paddingInline: '0.5rem' }}>
+              <label className="radio-option" style={{ paddingInline: '0.25rem' }}>
                 <input
                   type="checkbox"
                   checked={onlyPrak}
                   onChange={(e) => setOnlyPrak(e.target.checked)}
                 />
-                <span className="text-sm" style={{ fontWeight: 650 }}>
+                <span className="text-sm" style={{ fontWeight: 600 }}>
                   Hanya MK Berpraktikum
                 </span>
               </label>
             </div>
           </div>
 
-          <div className="flex-wrap-gap justify-between text-sm text-muted" role="status" aria-live="polite">
-            <span className="flex-wrap-gap">
-              <Search size={15} aria-hidden="true" />
-              Menampilkan <strong>{filtered.length} mata kuliah</strong> ({totalFilteredSks} SKS). Klik baris atau tombol{' '}
-              <strong>Detail RPKPS</strong> untuk melihat silabus lengkap 16 pekan.
+          <div className="flex-wrap-gap justify-between mono text-xs text-muted" role="status" aria-live="polite">
+            <span>
+              MENAMPILKAN {filtered.length} MATA KULIAH ({totalFilteredSks} SKS) · KLIK DETAIL RPKPS UNTUK SILABUS 16 PEKAN
             </span>
             {(semester !== 'ALL' || cpl !== 'ALL' || onlyPrak || query) && (
               <button
                 type="button"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-outline btn-sm"
                 onClick={() => {
                   setSemester('ALL');
                   setCpl('ALL');
@@ -200,7 +195,6 @@ export function CurriculumExplorer() {
         </div>
       </search>
 
-      {/* Responsive Data Table */}
       <div
         tabIndex={0}
         role="region"
@@ -209,52 +203,48 @@ export function CurriculumExplorer() {
       >
         <table className="data-table stack-mobile">
           <caption id="katalog-mk-caption">
-            Daftar Mata Kuliah Kurikulum 2024 (Penyesuaian 2026) — S1 Sistem Informasi ITTS
+            Katalog Mata Kuliah Kurikulum 2024 (Penyesuaian 2026) — S1 Sistem Informasi ITTS
           </caption>
           <thead>
             <tr>
               <th scope="col">Kode</th>
-              <th scope="col">Mata Kuliah</th>
+              <th scope="col">Mata Kuliah &amp; CPMK</th>
               <th scope="col">Smt</th>
               <th scope="col">SKS (T/P)</th>
               <th scope="col">CPL</th>
               <th scope="col">Prasyarat</th>
-              <th scope="col">RPKPS 16 Pekan</th>
+              <th scope="col">Silabus</th>
             </tr>
           </thead>
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={7} style={{ textAlign: 'center', paddingBlock: '2rem' }}>
-                  Tidak ada mata kuliah yang sesuai dengan filter pencarian.
+                <td colSpan={7} style={{ textAlign: 'center', paddingBlock: '2.5rem' }}>
+                  Tidak ada mata kuliah yang sesuai dengan kriteria pencarian.
                 </td>
               </tr>
             ) : (
               filtered.map((c) => (
                 <tr key={c.kode}>
-                  <th scope="row" className="mono" style={{ whiteSpace: 'nowrap' }}>
-                    <span className="code-chip">{c.kode}</span>
+                  <th scope="row" className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--color-teal-strong)' }}>
+                    {c.kode}
                   </th>
                   <td data-label="Mata Kuliah">
-                    <strong style={{ color: 'var(--color-navy)', display: 'block' }}>{c.nama}</strong>
-                    <span className="text-xs text-muted">
-                      {c.cpmks.map((x) => x.kode).join(', ')}
+                    <strong style={{ display: 'block', fontFamily: 'var(--font-serif)', fontSize: '1.05rem', fontWeight: 600 }}>
+                      {c.nama}
+                    </strong>
+                    <span className="mono text-xs text-muted">
+                      {c.cpmks.map((x) => x.kode).join(' · ')}
                     </span>
                   </td>
                   <td data-label="Semester" className="mono" style={{ whiteSpace: 'nowrap' }}>
-                    Smt {c.semester}
+                    {c.semester}
                   </td>
                   <td data-label="SKS (T/P)" className="mono" style={{ whiteSpace: 'nowrap' }}>
                     {c.sksTotal} ({c.sksTeori}/{c.sksPraktikum})
                   </td>
-                  <td data-label="CPL">
-                    <div className="flex-wrap-gap">
-                      {c.cpls.map((code) => (
-                        <span key={code} className="badge badge-brand">
-                          {code}
-                        </span>
-                      ))}
-                    </div>
+                  <td data-label="CPL" className="mono text-xs" style={{ whiteSpace: 'nowrap' }}>
+                    {c.cpls.join(', ')}
                   </td>
                   <td data-label="Prasyarat" className="text-sm text-secondary" style={{ maxInlineSize: '15rem' }}>
                     {c.prasyarat}
@@ -262,13 +252,10 @@ export function CurriculumExplorer() {
                   <td data-label="RPKPS">
                     <button
                       type="button"
-                      className="btn btn-secondary btn-sm"
+                      className="btn btn-outline btn-sm"
                       onClick={() => setSelectedCourse(c)}
                     >
-                      <BookOpen size={14} aria-hidden="true" />
-                      <span>
-                        Detail RPKPS <span className="visually-hidden">{c.kode} {c.nama}</span>
-                      </span>
+                      Detail RPKPS <span className="visually-hidden">{c.kode} {c.nama}</span>
                     </button>
                   </td>
                 </tr>
@@ -278,7 +265,7 @@ export function CurriculumExplorer() {
         </table>
       </div>
 
-      {/* Native <dialog closedby="any"> Modal for Full 16-Week RPKPS Inspection */}
+      {/* Official Syllabus Sheet Native <dialog closedby="any"> */}
       <dialog
         ref={dialogRef}
         className="rpkps-dialog"
@@ -288,41 +275,32 @@ export function CurriculumExplorer() {
         {selectedCourse && (
           <>
             <div className="dialog-head">
-              <div className="stack-sm" style={{ gap: '0.35rem' }}>
-                <div className="flex-wrap-gap">
-                  <span className="code-chip">{selectedCourse.kode}</span>
-                  <span className="badge badge-brand">Semester {selectedCourse.semester}</span>
-                  <span className="badge">
-                    {selectedCourse.sksTotal} SKS ({selectedCourse.sksTeori} Teori / {selectedCourse.sksPraktikum} Praktikum)
-                  </span>
-                  {selectedCourse.cpls.map((code) => (
-                    <span key={code} className="badge badge-gold">
-                      {code}
-                    </span>
-                  ))}
-                </div>
+              <div className="stack-xs">
+                <span className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
+                  FORM RPKPS ITTS · {selectedCourse.kode} · SEMESTER {selectedCourse.semester} · {selectedCourse.sksTotal} SKS ({selectedCourse.sksTeori}T/{selectedCourse.sksPraktikum}P)
+                </span>
                 <h1 id="rpkps-dialog-title">{selectedCourse.nama}</h1>
                 <p className="text-xs text-muted">
-                  Prasyarat: <strong>{selectedCourse.prasyarat}</strong> · Ambang Batas Lulus: 55,00% Mahasiswa / 85,00% Kelas
+                  CPL: <span className="mono">{selectedCourse.cpls.join(', ')}</span> · Prasyarat:{' '}
+                  <strong>{selectedCourse.prasyarat}</strong> · Ambang Batas: 55% Mhs / 85% Kelas
                 </p>
               </div>
 
               <form method="dialog">
                 <button
                   type="submit"
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-outline btn-sm"
                   aria-label="Tutup detail RPKPS"
                   autoFocus
                 >
-                  <X size={16} aria-hidden="true" />
+                  <X size={15} aria-hidden="true" />
                   <span>Tutup</span>
                 </button>
               </form>
             </div>
 
             <div className="dialog-body">
-              {/* Deskripsi */}
-              <section className="stack-sm">
+              <section className="stack-xs">
                 <h2>A. Deskripsi Mata Kuliah</h2>
                 {selectedCourse.deskripsi.map((para, idx) => (
                   <p key={idx} className="text-sm text-secondary">
@@ -331,23 +309,29 @@ export function CurriculumExplorer() {
                 ))}
               </section>
 
-              {/* CPMK */}
               <section className="stack-sm">
                 <h2>B. Capaian Pembelajaran Mata Kuliah (CPMK)</h2>
-                <div className="stack-sm">
+                <div className="editorial-list">
                   {selectedCourse.cpmks.map((m) => (
-                    <div key={m.kode} className="card" style={{ padding: '0.8rem 1rem' }}>
-                      <div className="flex-wrap-gap" style={{ marginBlockEnd: '0.25rem' }}>
-                        <span className="code-chip">{m.kode}</span>
-                        <span className="badge badge-brand">{m.cpl}</span>
-                      </div>
+                    <div
+                      key={m.kode}
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: '7.5rem 1fr',
+                        gap: '0.5rem 1.25rem',
+                        paddingBlock: '0.75rem',
+                        borderBlockEnd: '1px solid var(--color-rule)',
+                      }}
+                    >
+                      <span className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
+                        {m.kode} ({m.cpl})
+                      </span>
                       <p className="text-sm text-secondary">{m.deskripsi}</p>
                     </div>
                   ))}
                 </div>
               </section>
 
-              {/* Bobot Penilaian Bab 10 */}
               <section className="stack-sm">
                 <h2>C. Komposisi Bobot Penilaian OBE (Total 100%)</h2>
                 <div className="weight-bar" aria-hidden="true">
@@ -364,23 +348,23 @@ export function CurriculumExplorer() {
                 </div>
                 <div className="flex-wrap-gap">
                   {selectedCourse.bobot.map((w, i) => (
-                    <span key={w.key} className="badge">
+                    <span key={w.key} className="meta-tag">
                       <span
                         aria-hidden="true"
                         style={{
-                          inlineSize: '0.6rem',
-                          blockSize: '0.6rem',
-                          borderRadius: '99px',
+                          display: 'inline-block',
+                          inlineSize: '0.5rem',
+                          blockSize: '0.5rem',
+                          marginInlineEnd: '0.4rem',
                           backgroundColor: WEIGHT_COLORS[i % WEIGHT_COLORS.length],
                         }}
                       />
-                      {w.label}: <strong className="mono">{w.bobot}%</strong>
+                      {w.label}: <strong>{w.bobot}%</strong>
                     </span>
                   ))}
                 </div>
               </section>
 
-              {/* Rencana Pembelajaran 16 Pekan */}
               <section className="stack-sm">
                 <h2>D. Rencana Pembelajaran 16 Pekan</h2>
                 <div
@@ -393,8 +377,8 @@ export function CurriculumExplorer() {
                     <thead>
                       <tr>
                         <th scope="col">Mg</th>
-                        <th scope="col">Bahan Kajian / Topik Utama</th>
-                        <th scope="col">Metode Pembelajaran</th>
+                        <th scope="col">Bahan Kajian &amp; Sub-CPMK</th>
+                        <th scope="col">Metode</th>
                         <th scope="col">Bobot</th>
                       </tr>
                     </thead>
@@ -406,9 +390,7 @@ export function CurriculumExplorer() {
                           </th>
                           <td>
                             <strong style={{ display: 'block', fontSize: '0.86rem' }}>{wk.topik}</strong>
-                            {wk.subCpmk && (
-                              <span className="text-xs text-muted">{wk.subCpmk}</span>
-                            )}
+                            {wk.subCpmk && <span className="text-xs text-muted">{wk.subCpmk}</span>}
                           </td>
                           <td className="text-xs text-secondary">{wk.metode}</td>
                           <td className="mono text-xs" style={{ whiteSpace: 'nowrap' }}>
@@ -421,10 +403,9 @@ export function CurriculumExplorer() {
                 </div>
               </section>
 
-              {/* Referensi */}
-              <section className="stack-sm">
+              <section className="stack-xs">
                 <h2>E. Referensi Utama &amp; Pendukung (APA 7th)</h2>
-                <ul className="stack-sm text-sm text-secondary" style={{ paddingInlineStart: '1.15rem' }}>
+                <ul className="stack-xs text-sm text-secondary" style={{ paddingInlineStart: '1.15rem' }}>
                   {selectedCourse.referensiUtama.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
@@ -445,24 +426,23 @@ export function CurriculumExplorer() {
                       rel="noopener noreferrer"
                       className="btn btn-primary btn-sm"
                     >
-                      <FileText size={14} aria-hidden="true" />
                       <span>Unduh RPKPS PDF (Semester {selectedCourse.semester})</span>
-                      <ExternalLink size={13} aria-hidden="true" />
+                      <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                     <a
                       href={driveSem.docx}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-secondary btn-sm"
+                      className="btn btn-outline btn-sm"
                     >
                       <span>Folder DOCX Semester {selectedCourse.semester}</span>
-                      <ExternalLink size={13} aria-hidden="true" />
+                      <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   </>
                 )}
               </div>
               <form method="dialog">
-                <button type="submit" className="btn btn-ghost btn-sm">
+                <button type="submit" className="btn btn-outline btn-sm">
                   Tutup (Esc)
                 </button>
               </form>
