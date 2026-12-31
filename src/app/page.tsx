@@ -76,7 +76,7 @@ export default function HomePage() {
       <nav className={styles.facts} aria-label="Ringkasan program studi">
         <div className="container">
           {facts.map(({ icon: Icon, value, label, href }) => (
-            <Link href={href} key={href}>
+            <Link href={href} key={href} data-reveal="">
               <Icon size={39} strokeWidth={1.45} aria-hidden="true" />
               <span><strong>{value}</strong>{label}</span>
             </Link>
@@ -88,7 +88,7 @@ export default function HomePage() {
 
       <section className="section section-paper-alt">
         <div className="container">
-          <div className={styles.heading}>
+          <div className={styles.heading} data-reveal="">
             <div className="stack-sm">
               <h2>Cerita dari kampus</h2>
             </div>
@@ -98,8 +98,10 @@ export default function HomePage() {
           </div>
           <div className={styles.stories}>
             {stories.map(({ id, category, title, image }) => (
-              <Link href={'/riset-pkm?q=' + id + '#pkm'} key={id} prefetch={false}>
-                <img alt="" src={'/images/' + image + '.webp'} width="750" height="500" loading="lazy" />
+              <Link href={'/riset-pkm?q=' + id + '#pkm'} key={id} prefetch={false} data-reveal="">
+                <div className={styles.cover}>
+                  <img alt="" src={'/images/' + image + '.webp'} width="750" height="500" loading="lazy" />
+                </div>
                 <span>{category} · {RESEARCH_AND_PKM.find(r => r.id === id)?.year}</span>
                 <h3>{title} <ArrowUpRight size={20} aria-hidden="true" /></h3>
               </Link>
@@ -109,7 +111,7 @@ export default function HomePage() {
       </section>
 
       <section className={'section section-warm ' + styles.admissions}>
-        <div className="container">
+        <div className="container" data-reveal="">
           <div className="stack-sm">
             <span className="kicker">Penerimaan mahasiswa baru</span>
             <h2>Kuliah pagi atau sore?</h2>

@@ -36,10 +36,12 @@ const highlights = [
 ];
 
 export function ProgramHighlights() {
-  const [slide, setSlide] = useState(0);
+  // Keep the first paint still. Only animate copy after a deliberate slide change.
+  const [selection, setSelection] = useState<number | null>(null);
+  const slide = selection ?? 0;
   const start = useRef<[number, number] | null>(null);
   const current = highlights[slide];
-  const move = (delta: number) => setSlide(s => (s + delta + highlights.length) % highlights.length);
+  const move = (delta: number) => setSelection(s => ((s ?? 0) + delta + highlights.length) % highlights.length);
 
   return (
     <section className={styles.hero} aria-label="Sorotan program studi" aria-roledescription="karusel"
@@ -63,18 +65,22 @@ export function ProgramHighlights() {
       </div>
       <div className={'container ' + styles.frame}>
         <div className={styles.copy} aria-live="polite" aria-atomic="true">
-          <span className={styles.label}>{current.label}</span>
-          <h1 id="main-content" tabIndex={-1}>
+          <div key={slide} className={selection === null ? undefined : styles.changed}>
+            <span className={styles.label}>{current.label}</span>
+            <h1 id="main-content" tabIndex={-1}>
               <span>{current.title}
                 {slide === 0 && (
                   <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round">
-                    <path d="M7 36 13 9M24 42Q34 29 50 17M32 56 58 52" />
+                    <path pathLength="1" d="M7 36 13 9" />
+                    <path pathLength="1" d="M24 42Q34 29 50 17" />
+                    <path pathLength="1" d="M32 56 58 52" />
                   </svg>
                 )}
               </span>{' '}
               <em>{current.emphasis}</em>
             </h1>
-          <p>{current.summary}</p>
+            <p>{current.summary}</p>
+          </div>
           <div className={styles.actions}>
             <Link href={current.primary[1]} className="btn">
               {current.primary[0]} <ArrowRight size={18} aria-hidden="true" />
@@ -86,7 +92,7 @@ export function ProgramHighlights() {
           <div className={styles.indicator}>
             <span>0{slide + 1}</span>
             {highlights.map((item, i) => (
-              <button type="button" key={item.photo} onClick={() => setSlide(i)}
+              <button type="button" key={item.photo} onClick={() => { if (i !== slide) setSelection(i); }}
                 aria-label={'Tampilkan ' + item.label} aria-pressed={slide === i} />
             ))}
             <span>0{highlights.length}</span>

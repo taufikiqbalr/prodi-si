@@ -85,12 +85,18 @@
   #main-nav :is(a:hover, [aria-current], .nav-group:hover, [data-active=true], [aria-expanded=true]) {
     color: var(--color-teal);
   }
-  #main-nav > [aria-current]::after, .nav-group[data-active=true]::after {
+  #main-nav > a::after, .nav-group::after {
     content: '';
     position: absolute;
     inset: auto 0 20% 0;
     height: 2px;
     background: currentColor;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  #main-nav > a:is([aria-current], :focus-visible)::after,
+  .nav-group:is([data-active=true], [aria-expanded=true], :focus-visible)::after {
+    transform: scaleX(1);
   }
   .nav-links {
     position: absolute;
@@ -136,7 +142,7 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--color-rule);
     }
-    #main-nav > [aria-current]::after, .nav-group[data-active=true]::after { display: none; }
+    #main-nav > a::after, .nav-group::after { display: none; }
     #main-nav [aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: .35rem; }
     .nav-links { position: static; border: 0; box-shadow: none; padding: .35rem 0; font-size: 1rem; }
     .nav-links a { white-space: normal; }

@@ -102,10 +102,16 @@
 .indicator { gap: 4px; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .indicator span:first-child { margin-right: .65rem; }
 .indicator span:last-child { margin-left: .65rem; color: #c9d6e1; }
-.indicator button { width: 2.75rem; height: 44px; }
-.indicator button::before { content: ''; width: 100%; height: 3px; background: #ffffff57; }
-.indicator button[aria-pressed=true]::before { background: var(--itts-aqua); }
-.indicator button:hover::before { background: white; }
+.indicator button { position: relative; width: 2.75rem; height: 44px; }
+.indicator button::before, .indicator button::after { content: ''; width: 100%; height: 3px; }
+.indicator button::before { background: #ffffff57; }
+.indicator button::after {
+  position: absolute;
+  background: var(--itts-aqua);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.indicator button[aria-pressed=true]::after { transform: scaleX(1); }
 .arrows { gap: .8rem; }
 .arrows button {
   width: 46px;
@@ -114,12 +120,35 @@
   background: #032565bb;
   border-radius: 50%;
 }
-.arrows button:hover { color: var(--itts-navy); background: white; }
 .hero :focus-visible { outline-color: white; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .visual img { transition: opacity .45s ease-in-out; }
-  .controls button { transition: background-color .2s, color .2s; }
+  .visual img { transition: opacity .3s ease-in-out; }
+  .changed { animation: changeSlide .26s var(--ease-out); }
+  @keyframes changeSlide { from { opacity: .45; transform: translateY(8px); } }
+
+  .hero h1 path {
+    stroke-dasharray: 1;
+    animation: drawRay .22s var(--ease-out) .08s backwards;
+  }
+  .hero h1 path:nth-child(2) { animation-delay: .14s; }
+  .hero h1 path:nth-child(3) { animation-delay: .2s; }
+  @keyframes drawRay { from { stroke-dashoffset: 1; } }
+
+  .indicator button::before { transition: background-color .16s; }
+  .indicator button::after { transition: transform .24s var(--ease-out); }
+  .arrows button { transition: background-color .16s, color .16s, transform .14s var(--ease-out); }
+  .arrows button:active { transform: scale(.93); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .indicator button:hover::before { background: white; }
+  .arrows button:hover { color: var(--itts-navy); background: white; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .arrows button svg { transition: transform .18s var(--ease-out); }
+  .arrows button:first-child:hover svg { transform: translateX(-2px); }
+  .arrows button:last-child:hover svg { transform: translateX(2px); }
 }
 
 /* Limit the crop on ultra-wide displays so both faces stay in frame. */

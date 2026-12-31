@@ -67,11 +67,11 @@ export function ProjectPicker({ projects }: { projects: Project[] }) {
   return (
     <section id="karier" className={'section ' + styles.picker} aria-labelledby="project-heading">
       <div className="container">
-        <div className={styles.intro}>
+        <div className={styles.intro} data-reveal="">
           <h2 id="project-heading">Kamu mau coba yang mana?</h2>
           <p>Pilih aktivitas yang kamu suka. Lihat contoh proyek, mata kuliah, dan pilihan kariernya.</p>
         </div>
-        <div role="group" aria-label="Pilihan aktivitas" className={styles.options}>
+        <div role="group" aria-label="Pilihan aktivitas" className={styles.options} data-reveal="">
           {projects.map(({ id, label }) => {
             const Icon = icons[id];
             return (
@@ -82,22 +82,24 @@ export function ProjectPicker({ projects }: { projects: Project[] }) {
             );
           })}
         </div>
-        <div id="contoh-proyek" className={styles.example}>
-          <div className={styles.visual}>
+        <div id="contoh-proyek" className={styles.example} data-selected={selected || undefined}>
+          <div className={styles.visual} data-reveal="">
             <img key={project.image} src={'/images/' + project.image + '.webp'} alt="" loading="lazy" width="750" height="500" />
           </div>
           <div className={styles.content}>
             <div className={styles.top}>
               <span>Contoh proyek</span>
               <button type="button" onClick={copyProject} aria-live="polite">
-                {copied === project.id ? <><Check size={16} />Tersalin</> : <><Link2 size={16} />Salin tautan</>}
+                {copied === project.id ? <><Check className={styles.check} size={16} />Tersalin</> : <><Link2 size={16} />Salin tautan</>}
               </button>
             </div>
             {manual && <input aria-label="Salin tautan proyek" readOnly className="form-control"
               value={manual} onFocus={e => e.currentTarget.select()} autoFocus />}
             <div aria-live="polite" aria-atomic="true">
-              <h3>{project.title}</h3>
-              <p>{project.brief}</p>
+              <div key={project.id} className={styles.brief}>
+                <h3>{project.title}</h3>
+                <p>{project.brief}</p>
+              </div>
             </div>
             <h4>Mata kuliah terkait</h4>
             {project.courses.map(({ kode, nama, semester }) => (

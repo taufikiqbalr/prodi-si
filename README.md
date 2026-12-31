@@ -45,4 +45,6 @@ Lanjutkan pemeriksaan di peramban.
 3. Uji tautan direktori `/dosen?q=taufik-iqbal-ramdhani#direktori` dan arsip `/riset-pkm?kategori=pkm#pkm`, lalu muat ulang dan hapus filter.
 4. Periksa draf terpisah pada tiga topik layanan, validasi pesan kosong, dan penyalinan teks tanpa mengirim pesan.
 5. Uji mode terang dan gelap, gambar, tautan dokumen, serta delapan halaman utama pada layar sempit dan lebar.
-6. Setelah push ke `main`, periksa status Vercel untuk SHA commit tersebut dan cek kembali domain publik.
+6. Gulir melewati bagian “Cerita dari kampus” dua kali. Setiap artikel muncul dengan animasi satu kali. Buka kurikulum dari menu, lalu ganti filter dan buka silabus. Animasi masuk halaman hanya berjalan saat berpindah halaman.
+7. Ulangi dengan pengurangan gerakan diaktifkan. Konten, fokus keyboard, dan penanda pilihan tetap tersedia tanpa animasi. Pada layar sentuh, periksa geser karusel dan ketuk Filter.
+8. Setelah push ke `main`, periksa status Vercel untuk SHA commit tersebut dan cek kembali domain publik.

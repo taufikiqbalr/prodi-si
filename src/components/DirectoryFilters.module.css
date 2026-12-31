@@ -354,3 +354,14 @@
     margin-block-start: .65rem;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .person, .person h3 { transition: color .16s, background-color .16s; }
+  .toggle svg, .courses svg { transition: transform .22s var(--ease-out); }
+  .person:active .toggle { scale: .96; }
+  .profile details[open] .profileBody { animation: expandProfile .2s var(--ease-out); }
+  @keyframes expandProfile { from { opacity: .4; transform: translateY(-5px); } }
+  @media (hover: hover) and (pointer: fine) {
+    .courses a:hover svg { transform: translate(2px, -2px); }
+  }
+}

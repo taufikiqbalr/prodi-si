@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import '@/styles/globals.css';
 import '@/styles/navigation.css';
+import '@/styles/motion.css';
+import { PageMotion } from '@/components/PageMotion';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { searchIndex } from '@/data/search';
@@ -118,7 +120,7 @@ export default function RootLayout({
           Lewati ke konten utama
         </a>
         <SiteHeader index={searchIndex} />
-        <main>{children}</main>
+        <PageMotion>{children}</PageMotion>
         <SiteFooter />
       </body>
     </html>

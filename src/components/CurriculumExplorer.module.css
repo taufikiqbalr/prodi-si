@@ -338,3 +338,18 @@
   .dialog :global(.dialog-body) { overflow: visible; gap: 1.5rem; }
   .dialog h3 { scroll-margin-block-start: 10rem; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pagination button, .toggle, .action button {
+    transition: scale .14s var(--ease-out), background-color .16s, color .16s;
+  }
+  .pagination button:enabled:active, .toggle:active, .action button:active { scale: .95; }
+  .action svg { transition: transform .18s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .action button:hover svg { transform: translateX(3px); }
+  }
+  @media (max-width: 38rem) {
+    .additional[data-expanded=true] { animation: showFilters .18s var(--ease-out); }
+    @keyframes showFilters { from { opacity: .4; transform: translateY(-5px); } }
+  }
+}

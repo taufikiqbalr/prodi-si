@@ -1,0 +1,95 @@
+/* The header stays in place while the new title and campus drawing arrive. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-arrival {
+    from { opacity: .35; transform: translateY(8px); }
+  }
+
+  @keyframes facade-arrival {
+    from { opacity: .25; transform: translateX(18px); }
+  }
+
+  @keyframes reveal-block {
+    from { opacity: .32; translate: 0 var(--reveal-distance); }
+  }
+
+  @keyframes open-panel {
+    from { opacity: .25; translate: 0 -.4rem; }
+  }
+
+  main[data-arrive] > section:first-of-type > .container {
+    animation: page-arrival .28s var(--ease-out);
+  }
+  main[data-arrive] .page-banner::after {
+    animation: facade-arrival .42s var(--ease-out);
+  }
+
+  [data-entered] {
+    --reveal-distance: 16px;
+    animation: reveal-block .42s var(--ease-out) var(--reveal-delay, 0s) backwards;
+  }
+
+  @media (max-width: 48rem) {
+    [data-entered] { --reveal-distance: 9px; animation-duration: .28s; }
+    main[data-arrive] > section:first-of-type > .container { animation-duration: .2s; }
+  }
+
+  /* Supported browsers drive this two-pixel reading indicator directly from scroll. */
+  @supports (animation-timeline: scroll(root)) {
+    @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .site-header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -2px;
+      height: 2px;
+      pointer-events: none;
+      background: var(--itts-teal);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  .btn {
+    transition: background-color .16s, color .16s, border-color .16s,
+      translate .2s var(--ease-out), scale .16s var(--ease-out);
+  }
+  .btn svg, .editorial-link svg, .search-results svg {
+    transition: translate .2s var(--ease-out);
+  }
+  .btn:active:not(:disabled) { scale: .975; translate: 0; }
+  .editorial-link:active svg { translate: 2px; }
+
+  .form-control { transition: border-color .16s, outline-color .16s; }
+  .data-table tbody tr { transition: background-color .15s; }
+  .nav-links a, .nav-icon, .theme-toggle, .search-results a {
+    transition: background-color .16s, color .16s, scale .16s var(--ease-out);
+  }
+  .nav-icon:active, .theme-toggle:active { scale: .9; }
+  .nav-group svg, .theme-toggle svg { transition: transform .2s var(--ease-out); }
+
+  .nav-links:not([hidden]), .site-search[open], #main-nav.expanded {
+    animation: open-panel .19s var(--ease-out);
+  }
+
+  @media (min-width: 1021px) {
+    #main-nav > a, .nav-group { transition: color .18s; }
+    #main-nav > a::after, .nav-group::after { transition: transform .22s var(--ease-out); }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #main-nav > a:hover::after, .nav-group:hover::after { transform: scaleX(1); }
+    .theme-toggle:hover svg { transform: rotate(20deg); }
+    .btn:hover:not(:active, :disabled) { translate: 0 -2px; }
+    .btn:hover .lucide-arrow-right, .editorial-link:hover .lucide-arrow-right { translate: 3px 0; }
+    .btn:hover .lucide-arrow-down { translate: 0 2px; }
+    :is(.btn, .editorial-link, .search-results a):hover .lucide-arrow-up-right { translate: 2px -2px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, *::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

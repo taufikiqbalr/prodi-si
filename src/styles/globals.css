@@ -176,6 +176,7 @@
     --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
 
+    --ease-out: cubic-bezier(.2, .75, .25, 1);
     --radius-none: 0px;
     --radius-xs: 6px;
     --radius-sm: 4px;
@@ -1137,9 +1138,12 @@
     overscroll-behavior: contain;
   }
 
+  @media (min-width: 64rem) and (pointer: fine) {
+    dialog.rpkps-dialog::backdrop { backdrop-filter: blur(4px); }
+  }
+
   dialog.rpkps-dialog::backdrop {
     background-color: oklch(0.12 0.025 252 / 0.68);
-    backdrop-filter: blur(4px);
     overflow: hidden;
     overscroll-behavior: contain;
   }

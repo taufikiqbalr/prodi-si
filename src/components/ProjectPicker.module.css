@@ -28,7 +28,6 @@
   line-height: 1.2;
 }
 .options button svg { color: var(--color-teal); }
-.options button:hover { border-color: var(--color-teal); }
 .options button[aria-pressed=true] { border-color: var(--itts-navy); background: var(--itts-navy); color: white; }
 .options button[aria-pressed=true] svg { color: var(--itts-gold); }
 
@@ -53,12 +52,29 @@
 .course, .career { color: var(--color-teal-strong); }
 .course small { color: var(--color-ink-muted); margin-left: auto; font-weight: 450; white-space: nowrap; }
 .career { width: fit-content; }
-.course:hover span, .career:hover, .top button:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .options button { transition: color .16s, border-color .16s, background .16s; }
-  .visual img { animation: reveal .26s ease-out; }
-  @keyframes reveal { from { opacity: .6; transform: scale(1.025); } }
+  .options button {
+    transition: color .16s, border-color .16s, background-color .16s, transform .14s var(--ease-out);
+  }
+  .options button svg { transition: color .16s, transform .18s var(--ease-out); }
+  .options button:active { transform: scale(.97); }
+  .example[data-selected] .visual img { animation: reveal .24s var(--ease-out); }
+  .example[data-selected] .brief { animation: changeBrief .24s var(--ease-out); }
+  .check { animation: confirmCopy .19s var(--ease-out); }
+  @keyframes reveal { from { opacity: .55; } }
+  @keyframes changeBrief { from { opacity: .5; transform: translateY(6px); } }
+  @keyframes confirmCopy { from { opacity: .3; transform: scale(.6); } }
+}
+@media (hover: hover) and (pointer: fine) {
+  .options button:hover { border-color: var(--color-teal); }
+  .course:hover span, .career:hover, .top button:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .options button:hover svg { transform: translateY(-2px); }
+  .course svg, .career svg { transition: transform .18s var(--ease-out); }
+  .course:hover svg { transform: translate(2px, -2px); }
+  .career:hover svg { transform: translateX(3px); }
 }
 @media (max-width: 68rem) {
   .options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
