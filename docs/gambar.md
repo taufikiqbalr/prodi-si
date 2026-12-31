@@ -1,22 +1,36 @@
-# Gambar beranda
+# Aset visual Sistem Informasi ITTS
 
-Enam gambar ini dibuat dengan ImageGen bawaan dan disimpan sebagai WebP di `public/images`. Gambar mahasiswa, kelas, dan ruang kampus adalah ilustrasi. Jangan gunakan gambar ini sebagai bukti kegiatan, fasilitas, atau identitas seseorang.
+## Sumber dan penggunaan
 
-Gambar utama memakai komposisi lebar dengan subjek di kanan agar teks tetap terbaca. Jika mengganti gambar dengan dokumentasi kampus, periksa pemotongan pada layar sempit dan perbarui teks alternatif. Ukuran ilustrasi kegiatan adalah 750 × 500 piksel. Lambang ITTS berasal dari berkas asli `logo-itts.png`.
+| Berkas di `public/images` | Sumber | Penggunaan |
+| --- | --- | --- |
+| `itts-pmb.webp` | [Poster penerimaan mahasiswa baru @ittstangsel](https://www.instagram.com/ittstangsel/p/DfL1J1AS8KA/) | Mahasiswa berjaket biru toska dan putih dengan latar gedung. Unggahan Instagram berlabel “Konten AI”. |
+| `itts-gedung.webp` | [Poster ICAICST @ittstangsel](https://www.instagram.com/ittstangsel/p/DhPbCFoy7D7/) | Detail fasad kampus untuk halaman profil. |
+| `itts-kelas.webp` | [Ruang kelas ITTS](https://itts.ac.id/cloud/pmb/fasilitas/uhapfvBgUl5ZZDzBVz8acnKYCnbUrCoh3fertBuC.jpg) | Beranda dan fasilitas. |
+| `itts-laboratorium.webp` | [Laboratorium ITTS](https://itts.ac.id/cloud/pmb/fasilitas/qtfURG9rhErDTJIbF00SLIBuZedQjWwtcGlFaV9A.jpg) | Sorotan praktikum dan fasilitas. |
+| `itts-komunitas.webp` | [WordPress Campus Connect di ITTS](https://itts.ac.id/cloud/pmb/berita/WhbpuglWBwWwRnLq7p65kf9kDcaiizZR7a7z5Oac.jpg) | Beranda, kegiatan mahasiswa, dan pratinjau tautan. |
+| `itts-seminar.webp` | [Dokumentasi Prodi SI](https://si.itts.ac.id/wp-content/uploads/2026/07/DSC00865-1.jpg) | Riset dan pengabdian. |
+| `lambang-itts.webp` | `logo-itts.png` | Lambang kampus di header dan footer. |
 
-# Prompt pembuatan gambar
+Simpan gambar lokal agar laman tetap tampil saat alamat media Instagram kedaluwarsa. Kedua poster memakai bingkai CSS untuk menampilkan area foto tanpa teks jadwal. Periksa kembali proporsi gambar bila berkas sumber diganti. Jadwal penerimaan mengikuti [portal registrasi](https://registrasi.itts.ac.id/).
 
-## diskusi.webp
+## Warna
 
-Use case: photorealistic-natural. Make ONE cinematic, horizontal, very wide 2.4:1 landscape editorial photograph, edge-to-edge, a hero banner for a real Indonesian undergraduate Information Systems programme. The layout will put large white HTML type over the LEFT side later, so reserve the LEFT 42% as soft dark naturally out-of-focus negative space, by shooting past a near-camera blurred navy shirt or dark doorway. The RIGHT side must be a richly detailed, luminous and engaging candid campus photo, all key faces and action framed at 58–87% of width, near middle vertically, with some breathing room above. Long horizontal environmental composition, no vertical split, no compositing, no graphics or writing. Art direction like thoughtful university magazine reportage in South Tangerang, warm tropical window light, deep navy shadows, natural greens and subtle teal in the scene, lived-in scuffed materials, realistic Indonesian features, truthful expressions, eyes looking towards the activity, pores, imperfect hair. 35mm film grain, considered composition, restrained contrast. No text overlay, no prominent writing, no logo, no watermark, no invented badges. Avoid stock poses, camera smiles, sci-fi or holograms, heavy retouching, overprocessed plastic skin. A group of Indonesian university students aged 21–23 working closely together over ONE silver open laptop in a sunlit modern campus studio. Primary focus at 68% width: an engaged young Indonesian woman in a softly draped beige taupe hijab and tailored dark marine teal university blazer over white top with a natural open smile as she explains something on screen. To her right, a young Indonesian man with slightly tousled short black hair and slim black glasses, same marine teal blazer over white collar, leaning in listening smiling, looking down at laptop. Their faces clear & large, candid, not posing. The student opposite is just a dark blurry near shoulder on far left. Foreground rim of silver laptop lid at lower right. Sunlight from the high windows behind them with tropical greenery outside, soft highlights on cheekbones and fabric. Medium close-up. Keep both main faces within right half of frame.
+Sampel diambil dari dua poster tersebut serta [materi webinar @ittstangsel](https://www.instagram.com/ittstangsel/p/DgoUZQvT6CA/). Warna merupakan acuan tampilan situs berdasarkan materi publik. Kode ini tidak menggantikan pedoman identitas visual institusi.
 
-## prototipe.webp
+| Warna | Peran |
+| --- | --- |
+| `#032565` | Biru tua untuk judul, bilah atas, dan footer |
+| `#025C9A` | Biru untuk latar dan aksen |
+| `#019FA4` | Toska untuk garis dan ikon |
+| `#49CED5` | Aqua untuk aksen di atas biru tua |
+| `#BDF8FE` | Biru muda untuk teks di atas biru tua |
+| `#FFC442` | Kuning hangat untuk tombol utama beranda |
+| `#00767E` | Varian toska lebih gelap untuk kontras teks putih pada tombol |
 
-Use case: photorealistic-natural. Make ONE cinematic, horizontal, very wide 2.4:1 landscape editorial photograph, edge-to-edge, a hero banner for a real Indonesian undergraduate Information Systems programme. The layout will put large white HTML type over the LEFT side later, so reserve the LEFT 42% as soft dark naturally out-of-focus negative space, by shooting past a near-camera blurred navy shirt or dark doorway. The RIGHT side must be a richly detailed, luminous and engaging candid campus photo, all key faces and action framed at 58–87% of width, near middle vertically, with some breathing room above. Long horizontal environmental composition, no vertical split, no compositing, no graphics or writing. Art direction like thoughtful university magazine reportage in South Tangerang, warm tropical window light, deep navy shadows, natural greens and subtle teal in the scene, lived-in scuffed materials, realistic Indonesian features, truthful expressions, eyes looking towards the activity, pores, imperfect hair. 35mm film grain, considered composition, restrained contrast. No text overlay, no prominent writing, no logo, no watermark, no invented badges. Avoid stock poses, camera smiles, sci-fi or holograms, heavy retouching, overprocessed plastic skin. Close-up of a project critique at a studio desk from a slightly elevated diagonal angle. The hero object in focus on the right half is an open warm-white paper sketchbook with realistic hand-drawn pen wireframes of a mobile app, schematic boxes with dummy lines and no legible writing. One Indonesian student hand holding a black pencil over the design, attached to a deep marine teal blazer sleeve. Beside it, a graphite laptop edge and keyboard, small yellow and cyan sticky tabs and wooden tabletop, crisp shadows from louvered windows. Foreground completely out of focus dark blazer on the left. No faces, a distinctive tactile still life of the process of designing software.
+## Ilustrasi editorial
 
-## presentasi.webp
-
-Use case: photorealistic-natural. Make ONE cinematic, horizontal, very wide 2.4:1 landscape editorial photograph, edge-to-edge, a hero banner for a real Indonesian undergraduate Information Systems programme. The layout will put large white HTML type over the LEFT side later, so reserve the LEFT 42% as soft dark naturally out-of-focus negative space, by shooting past a near-camera blurred navy shirt or dark doorway. The RIGHT side must be a richly detailed, luminous and engaging candid campus photo, all key faces and action framed at 58–87% of width, near middle vertically, with some breathing room above. Long horizontal environmental composition, no vertical split, no compositing, no graphics or writing. Art direction like thoughtful university magazine reportage in South Tangerang, warm tropical window light, deep navy shadows, natural greens and subtle teal in the scene, lived-in scuffed materials, realistic Indonesian features, truthful expressions, eyes looking towards the activity, pores, imperfect hair. 35mm film grain, considered composition, restrained contrast. No text overlay, no prominent writing, no logo, no watermark, no invented badges. Avoid stock poses, camera smiles, sci-fi or holograms, heavy retouching, overprocessed plastic skin. An Indonesian university student in his early twenties, short wavy black hair wearing a dark marine teal college blazer over a white collared shirt, standing at the front of a small campus seminar classroom and explaining his data visualization project to peers. Candid close medium shot, turned three-quarters toward the left, caught mid-sentence with a relaxed expression. Behind the subject on the right a projected off-white screen with a few simple understated navy and teal bar charts and a pie diagram, soft focus, no readable words. Soft side sunlight hits his cheek. Shot from among the audience beyond blurred dark silhouettes on the left, natural cinematic depth.
+Ilustrasi analitik, literasi, dan komunitas dibuat dengan ImageGen bawaan untuk pengantar artikel. Gambar ini bersifat ilustratif, terpisah dari dokumentasi kampus.
 
 ## analitik.webp
 

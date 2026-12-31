@@ -45,17 +45,17 @@ export default function KemahasiswaanPage() {
             <figure className="editorial-figure">
               <div className="editorial-photo-wrap">
                 <img
-                  src="/images/campus-commons.webp"
-                  alt="Ilustrasi ruang kolaborasi dan perpustakaan akademik mahasiswa"
-                  width={1100}
-                  height={619}
+                  src="/images/itts-komunitas.webp"
+                  alt="Peserta WordPress Campus Connect di ITTS"
+                  width={1280}
+                  height={853}
                   className="editorial-photo"
                   loading="lazy"
                 />
               </div>
               <figcaption className="editorial-caption">
-                <span>KOMUNITAS &amp; RUANG BELAJAR MAHASISWA</span>
-                <span>ILUSTRASI EDITORIAL</span>
+                <span>WordPress Campus Connect</span>
+                <span>ITTS</span>
               </figcaption>
             </figure>
 

@@ -7,8 +7,8 @@ import styles from './ProgramHighlights.module.css';
 
 const highlights = [
   {
-    photo: 'diskusi',
-    alt: 'Ilustrasi mahasiswa berdiskusi sambil meninjau layar laptop',
+    photo: 'itts-pmb',
+    alt: 'Dua mahasiswa berjaket biru toska dengan lengan putih di depan gedung ITTS, dari poster PMB @ittstangsel',
     label: 'Program Sarjana (S1)',
     title: 'Sistem', emphasis: 'Informasi',
     summary: 'Pelajari cara merancang aplikasi, mengolah data, dan memahami proses bisnis di Institut Teknologi Tangerang Selatan.',
@@ -16,22 +16,22 @@ const highlights = [
     secondary: ['Profil Prodi', '/profil'],
   },
   {
-    photo: 'prototipe',
-    alt: 'Ilustrasi mahasiswa membuat sketsa antarmuka aplikasi',
-    label: 'Proyek perangkat lunak',
-    title: 'Dari sketsa', emphasis: 'ke aplikasi',
-    summary: 'Kenali kebutuhan pengguna, buat rancangan antarmuka, lalu bangun dan uji aplikasi bersama tim.',
-    primary: ['Lihat Proyek SI238', '/kurikulum?mk=SI238'],
-    secondary: ['Pilihan Karier', '#karier'],
+    photo: 'itts-laboratorium',
+    alt: 'Laboratorium komputer di kampus ITTS',
+    label: 'Fasilitas kampus',
+    title: 'Ruang', emphasis: 'praktikum',
+    summary: 'Di laboratorium komputer, mahasiswa berlatih mengelola basis data, menulis program, dan menguji aplikasi.',
+    primary: ['Lihat Fasilitas', '/profil#fasilitas'],
+    secondary: ['Basis Data', '/kurikulum?mk=SI210'],
   },
   {
-    photo: 'presentasi',
-    alt: 'Ilustrasi mahasiswa mempresentasikan hasil analisis data',
-    label: 'Riset dan pengabdian',
-    title: 'Membaca', emphasis: 'pola data',
-    summary: 'Bagaimana data perkuliahan membantu dosen mengenali mahasiswa yang membutuhkan pendampingan lebih awal?',
-    primary: ['Baca Riset', '/riset-pkm?q=xews-looker-metik-2026#pkm'],
-    secondary: ['Semua Karya', '/riset-pkm'],
+    photo: 'itts-komunitas',
+    alt: 'Peserta WordPress Campus Connect di kampus ITTS',
+    label: 'Kegiatan mahasiswa',
+    title: 'Kelas', emphasis: 'komunitas',
+    summary: 'Di WordPress Campus Connect, mahasiswa bertemu dengan praktisi dan komunitas pengembang web di kampus ITTS.',
+    primary: ['Lihat Kegiatan', '/riset-pkm?q=wpcc-itts-2026#pkm'],
+    secondary: ['Mahasiswa', '/kemahasiswaan'],
   },
 ];
 
@@ -54,11 +54,13 @@ export function ProgramHighlights() {
         if (Math.abs(dx) > Math.max(55, 1.6 * Math.abs(dy))) move(dx > 0 ? -1 : 1);
         start.current = null;
       }}>
-      {highlights.map((item, n) => (
-        <img key={item.photo} src={'/images/' + item.photo + '.webp'}
-          className={styles.photo} alt={item.alt} aria-hidden={slide !== n} fetchPriority={n === 0 ? 'high' : 'low'} />
-      ))}
-      <div className={styles.shade} />
+      <div className={styles.visual}>
+        {highlights.map((item, n) => (
+          <img key={item.photo} src={'/images/' + item.photo + '.webp'}
+            className={n === 0 ? styles.poster : styles.photo}
+            alt={item.alt} aria-hidden={slide !== n} fetchPriority={n === 0 ? 'high' : 'low'} />
+        ))}
+      </div>
       <div className={'container ' + styles.frame}>
         <div className={styles.copy} aria-live="polite" aria-atomic="true">
           <span className={styles.label}>{current.label}</span>

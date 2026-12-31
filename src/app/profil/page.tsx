@@ -129,19 +129,19 @@ export default function ProfilPage() {
 
           <aside className="stack-md" aria-label="Ringkasan Sejarah Singkat">
             <figure className="editorial-figure">
-              <div className="editorial-photo-wrap">
+              <div className="campus-front">
                 <img
-                  src="/images/hero-campus.webp"
-                  alt="Ilustrasi eksterior gedung kampus teknologi modern BSD"
-                  width={1100}
-                  height={619}
-                  className="editorial-photo"
-                  loading="lazy"
+                  src="/images/itts-gedung.webp"
+                  alt="Fasad kaca dan pintu masuk gedung ITTS"
+                  width={1440}
+                  height={1800}
                 />
               </div>
               <figcaption className="editorial-caption">
-                <span>ILUSTRASI KAMPUS</span>
-                <span>KODE PT 042015</span>
+                <span>Gedung ITTS · BSD</span>
+                <a href="https://www.instagram.com/ittstangsel/p/DhPbCFoy7D7/" target="_blank" rel="noopener noreferrer">
+                  @ittstangsel ↗
+                </a>
               </figcaption>
             </figure>
 
@@ -331,7 +331,7 @@ export default function ProfilPage() {
             </div>
             <p className="text-sm text-secondary">
               Menunjang 24 SKS praktikum terintegrasi, proyek perangkat lunak, kolaborasi riset, serta
-              pembelajaran kelas reguler dan eksekutif di Komplek Komersial BSD Kav. 9.
+              pembelajaran kelas Reguler 1 dan Reguler 2 di Komplek Komersial BSD Kav. 9.
             </p>
           </div>
 
@@ -339,34 +339,34 @@ export default function ProfilPage() {
             <figure className="editorial-figure">
               <div className="editorial-photo-wrap">
                 <img
-                  src="/images/lab-analytics.webp"
-                  alt="Ilustrasi studio komputasi dan analitik data mahasiswa Sistem Informasi"
-                  width={1100}
-                  height={619}
+                  src="/images/itts-laboratorium.webp"
+                  alt="Laboratorium komputer ITTS dengan deretan komputer dan proyektor"
+                  width={1280}
+                  height={960}
                   className="editorial-photo"
                   loading="lazy"
                 />
               </div>
               <figcaption className="editorial-caption">
-                <span>STUDIO KOMPUTASI &amp; ANALITIKA DATA</span>
-                <span>ILUSTRASI EDITORIAL</span>
+                <span>Laboratorium komputer</span>
+                <span>ITTS</span>
               </figcaption>
             </figure>
 
             <figure className="editorial-figure">
               <div className="editorial-photo-wrap">
                 <img
-                  src="/images/campus-commons.webp"
-                  alt="Ilustrasi ruang baca dan area kolaborasi akademik mahasiswa"
-                  width={1100}
-                  height={619}
+                  src="/images/itts-kelas.webp"
+                  alt="Perkuliahan di ruang kelas ITTS"
+                  width={1280}
+                  height={960}
                   className="editorial-photo"
                   loading="lazy"
                 />
               </div>
               <figcaption className="editorial-caption">
-                <span>RUANG KOLABORASI &amp; LITERASI DIGITAL</span>
-                <span>ILUSTRASI EDITORIAL</span>
+                <span>Ruang kuliah</span>
+                <span>ITTS</span>
               </figcaption>
             </figure>
           </div>

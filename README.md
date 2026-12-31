@@ -32,7 +32,7 @@ Perintah `lint` menjalankan pemeriksaan tipe TypeScript. Periksa situs di [local
 - `src/app/page.tsx` mengatur daftar bidang dan pilihan kegiatan. Sesuaikan kode mata kuliah dan ID riset di sana jika data sumber berganti.
 - `src/app/layanan/page.tsx` berisi jadwal kelas, lokasi, tautan pendaftaran, dan FAQ. Cocokkan jadwal dengan [informasi ITTS](https://itts.ac.id/faq) sebelum publikasi.
 - `src/components/StakeholderForm.tsx` menyiapkan draf lewat `mailto:` atau salin pesan. Draf berada di memori halaman hingga dimuat ulang. Pengguna mengirim pesan dari aplikasi emailnya. Situs tidak menyimpan tanggapan, mengirim email dari server, ataupun merekam hasil survei.
-- [Panduan gambar](docs/gambar.md) memuat catatan penggunaan ilustrasi. Font lokal Newsreader, Plus Jakarta Sans, dan IBM Plex Mono dari Fontsource beserta lisensinya ada di `src/app/fonts`.
+- [Panduan gambar](docs/gambar.md) mencatat sumber Instagram, dokumentasi kampus, dan palet warna. Font lokal Newsreader, Plus Jakarta Sans, dan IBM Plex Mono dari Fontsource beserta lisensinya ada di `src/app/fonts`.
 
 ## Pemeriksaan sebelum publikasi
 

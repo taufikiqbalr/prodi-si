@@ -54,10 +54,10 @@ export default function RisetPkmPage() {
             <figure className="editorial-figure">
               <div className="editorial-photo-wrap">
                 <img
-                  src="/images/academic-colloquium.webp"
-                  alt="Ilustrasi ruang seminar ilmiah"
-                  width={1100}
-                  height={619}
+                  src="/images/itts-seminar.webp"
+                  alt="Penyerahan sertifikat WordPress Campus Connect di ITTS"
+                  width={1280}
+                  height={853}
                   className="editorial-photo"
                   loading="lazy"
                 />

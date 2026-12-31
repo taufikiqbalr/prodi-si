@@ -1,7 +1,7 @@
 @layer components {
   .utility {
     background: var(--band-navy);
-    color: #eff7ff;
+    color: #fff;
     font-size: .755rem;
     font-weight: 500;
   }
@@ -17,7 +17,7 @@
   .utility span { gap: .55rem; }
   .utility a { text-decoration: none; gap: .25rem; }
   .utility a:hover { text-decoration: underline; }
-  .utility span svg, .utility a svg { color: #77d9d1; }
+  .utility span svg, .utility a svg { color: var(--itts-aqua); }
   .utility :focus-visible, .site-footer :focus-visible { outline-color: white; }
 
   .site-header {

@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'id_ID',
-    images: [{ url: '/images/diskusi.webp', width: 1920, height: 819, alt: 'Ilustrasi diskusi mahasiswa Sistem Informasi' }],
+    images: [{ url: '/images/itts-komunitas.webp', width: 1280, height: 853, alt: 'Peserta WordPress Campus Connect di ITTS' }],
     siteName: 'Program Studi S1 Sistem Informasi ITTS',
     title: 'Program Studi S1 Sistem Informasi — ITTS',
     description:

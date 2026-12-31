@@ -77,8 +77,8 @@ export default function HomePage() {
               Lihat contoh pekerjaan di enam bidang Sistem Informasi. Pilih mata kuliahnya
               untuk membaca materi dan rencana belajar setiap pekan.
             </p>
-            <img src="/images/prototipe.webp" width="1942" height="809" loading="lazy"
-              alt="Ilustrasi tim mahasiswa menyusun rancangan layar aplikasi" />
+            <img src="/images/itts-kelas.webp" width="1280" height="960" loading="lazy"
+              alt="Mahasiswa ITTS belajar menggunakan laptop di ruang kuliah" />
           </div>
           <div>
             {interests.map(({ title, task, codes }, i) => (

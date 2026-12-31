@@ -19,7 +19,7 @@
   text-decoration: none;
 }
 .facts a + a { border-left: 1px solid var(--color-rule); }
-.facts svg { color: var(--color-teal); }
+.facts svg { color: var(--itts-teal); }
 .facts strong {
   display: block;
   font-size: clamp(1.4rem, 2vw, 2rem);

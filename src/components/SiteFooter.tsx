@@ -61,7 +61,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {SITE_INFO.universitas}</span>
-          <span>Gambar kegiatan dan ruang kampus merupakan ilustrasi.</span>
+          <a href={SITE_INFO.instagram} target="_blank" rel="noopener noreferrer">Instagram @ittstangsel ↗</a>
         </div>
       </div>
     </footer>

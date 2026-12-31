@@ -64,16 +64,24 @@
       color-scheme: light;
     }
 
-      --paper-light: #fafbfb;
+    /* ITTS campaign colors. Use the deeper teal on light surfaces for text. */
+    --itts-navy: #032565;
+    --itts-blue: #025c9a;
+    --itts-teal: #019fa4;
+    --itts-aqua: #49ced5;
+    --itts-ice: #bdf8fe;
+    --itts-gold: #ffc442;
+
+    --paper-light: #f8fcfd;
     --paper-dark: oklch(0.145 0.015 252);
 
     --surface-light: #fff;
     --surface-dark: oklch(0.185 0.019 252);
 
-    --surface-warm-light: #edf5f4;
+    --surface-warm-light: #e5f9fb;
     --surface-warm-dark: oklch(0.22 0.022 252);
 
-    --ink-light: #092a4c;
+    --ink-light: var(--itts-navy);
     --ink-dark: oklch(0.945 0.007 85);
 
     --ink-secondary-light: #3e5367;
@@ -82,13 +90,13 @@
     --ink-muted-light: #586c7f;
     --ink-muted-dark: oklch(0.67 0.01 85);
 
-    --teal-light: #007b79;
-    --teal-light-strong: #006465;
-    --teal-dark: oklch(0.74 0.095 186);
-    --teal-dark-strong: oklch(0.83 0.09 186);
+    --teal-light: #00767e;
+    --teal-light-strong: #005e66;
+    --teal-dark: var(--itts-aqua);
+    --teal-dark-strong: var(--itts-ice);
 
-    --brass-light: #8b5b15;
-    --brass-dark: oklch(0.78 0.1 80);
+    --brass-light: var(--itts-blue);
+    --brass-dark: var(--itts-aqua);
 
     --rule-light: #d8e2e6;
     --rule-dark: oklch(0.295 0.018 250);
@@ -102,13 +110,13 @@
     --success-light: oklch(0.42 0.105 162);
     --success-dark: oklch(0.74 0.11 162);
 
-      --band-navy: #05294c;
+    --band-navy: var(--itts-navy);
     --band-navy-elev: oklch(0.235 0.045 252);
     --band-ivory: oklch(0.96 0.008 82);
     --band-ivory-muted: oklch(0.79 0.012 85);
     --band-rule: color-mix(in oklab, white 16%, transparent);
 
-      --color-paper: var(--paper-light);
+    --color-paper: var(--paper-light);
     --color-surface: var(--surface-light);
     --color-surface-warm: var(--surface-warm-light);
     --color-ink: var(--ink-light);
@@ -333,7 +341,7 @@
   }
 
   .band-ink .index-num, .band-ink .kicker {
-    color: oklch(0.8 0.095 80);
+    color: var(--itts-gold);
   }
 
   .band-ink .lead-muted {
@@ -608,8 +616,8 @@
   }
 
   .band-ink .editorial-link {
-    color: oklch(0.84 0.095 186);
-    border-block-end-color: color-mix(in oklab, oklch(0.84 0.095 186) 45%, transparent);
+    color: var(--itts-ice);
+    border-block-end-color: color-mix(in oklab, var(--itts-ice) 45%, transparent);
   }
 
   .kicker {
@@ -627,8 +635,8 @@
   .kicker::before {
     content: "";
     inline-size: 1.4rem;
-    block-size: 1px;
-    background-color: var(--color-brass);
+    block-size: 2px;
+    background-color: var(--itts-teal);
     flex-shrink: 0;
   }
 
@@ -708,6 +716,22 @@
   .editorial-figure {
     display: grid;
     gap: 0.65rem;
+  }
+
+  /* The bottom right of the 4:5 conference artwork shows the campus entrance. */
+  .campus-front {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.42;
+    background: var(--itts-teal);
+    border-start-start-radius: 43% 67%;
+  }
+
+  .campus-front img {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 325%;
+    max-inline-size: none;
   }
 
   .editorial-photo-wrap {
@@ -1298,7 +1322,7 @@
   .site-footer {
     background-color: var(--band-navy);
     color: var(--band-ivory);
-    border-block-start: 4px solid #00aaa1;
+    border-block-start: 4px solid var(--itts-aqua);
     padding-block: clamp(3rem, 6vw, 4.75rem) 2rem;
   }
 
