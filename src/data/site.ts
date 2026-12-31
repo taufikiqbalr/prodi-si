@@ -530,7 +530,7 @@ export const CAMPUS_FACILITIES = [
     capacity: '40 Workstation + Rak Jaringan',
   },
   {
-    name: 'Ruang Kelas Pintar (Reguler & Eksekutif)',
+    name: 'Ruang Kelas Pintar',
     category: 'Ruang Pembelajaran',
     description:
       'Ruang perkuliahan interaktif untuk kelas reguler dan kelas karyawan/eksekutif dengan dukungan presentasi multimedia, Wi-Fi berkecepatan tinggi, dan integrasi pembelajaran hibrida.',

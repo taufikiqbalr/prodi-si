@@ -62,10 +62,10 @@ export default function ProfilPage() {
   return (
     <>
       <PageBanner
-        crumb="Profil & VMTS"
-        eyebrow="Kriteria 1 & 2 LAM INFOKOM"
-        title="Profil Institusi, VMTS, Tata Pamong & Fasilitas"
-        description="Identitas administratif resmi, landasan keilmuan Sistem Informasi, Visi–Misi–Tujuan–Strategi (VMTS), struktur tata pamong Fakultas Ilmu Komputer, serta sarana pembelajaran Kampus ITTS BSD."
+        crumb="Profil"
+        eyebrow="Fakultas Ilmu Komputer"
+        title="Profil program studi"
+        description="Kenali sejarah S1 Sistem Informasi ITTS, visi dan misi program studi, para pengelola, serta fasilitas belajar di kampus BSD."
         actions={
           <>
             <a
@@ -78,8 +78,9 @@ export default function ProfilPage() {
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <Link href="/akreditasi" className="btn btn-outline btn-sm">
-              Portal Akreditasi
+              Akreditasi
             </Link>
+            <a href="#vmts" className="editorial-link">Visi dan misi</a>
           </>
         }
       />
@@ -89,8 +90,8 @@ export default function ProfilPage() {
         <div className="container editorial-split-wide">
           <div className="stack-md">
             <div className="stack-xs">
-              <span className="kicker">Identitas Resmi · Tabel 1.1</span>
-              <h2>Legalitas &amp; Data Administratif Program Studi</h2>
+              <span className="kicker">S1 Sistem Informasi</span>
+              <h2>Sejarah dan identitas</h2>
               <p className="text-sm text-secondary">
                 Program Studi S1 Sistem Informasi berdiri berdasarkan Keputusan Menteri Riset, Teknologi,
                 dan Pendidikan Tinggi No. <span className="mono">798/KPT/I/2019</span> dan mulai menerima
@@ -130,16 +131,16 @@ export default function ProfilPage() {
             <figure className="editorial-figure">
               <div className="editorial-photo-wrap">
                 <img
-                  src="/images/hero-campus.jpg"
+                  src="/images/hero-campus.webp"
                   alt="Ilustrasi eksterior gedung kampus teknologi modern BSD"
-                  width={1600}
-                  height={900}
+                  width={1100}
+                  height={619}
                   className="editorial-photo"
                   loading="lazy"
                 />
               </div>
               <figcaption className="editorial-caption">
-                <span>KAWASAN BSD SERPONG UTARA</span>
+                <span>ILUSTRASI KAMPUS</span>
                 <span>KODE PT 042015</span>
               </figcaption>
             </figure>
@@ -148,12 +149,12 @@ export default function ProfilPage() {
               <span className="kicker">Unit Pengelola (UPPS)</span>
               <h3>Fakultas Ilmu Komputer ITTS</h3>
               <p className="text-sm text-secondary">
-                Menaungi tiga program studi serumpun komputasi: <strong>Sistem Informasi</strong>,{' '}
+                Fakultas ini menaungi program studi <strong>Sistem Informasi</strong>,{' '}
                 <strong>Informatika</strong>, dan <strong>Teknologi Informasi</strong>, untuk memenuhi
                 kebutuhan sumber daya manusia digital di Tangerang Selatan dan nasional.
               </p>
               <Link href="/dosen" className="editorial-link">
-                <span>Lihat Direktori Dosen &amp; Pimpinan</span>
+                <span>Lihat direktori dosen</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
@@ -174,7 +175,7 @@ export default function ProfilPage() {
 
           <div>
             <span className="kicker">Penjabaran Visi</span>
-            <h2 style={{ marginBlock: '0.5rem 1.5rem' }}>Empat Unsur Pokok Visi dalam Kurikulum</h2>
+            <h2 style={{ marginBlock: '0.5rem 1.5rem' }}>Visi dalam pembelajaran</h2>
             <div className="hairline-grid-4">
               {UNSUR_VISI.map((u, idx) => (
                 <article key={u.unsur} className="stack-xs">
@@ -188,7 +189,7 @@ export default function ProfilPage() {
 
           <div>
             <span className="kicker">Misi Program Studi · Tabel 1.5</span>
-            <h2 style={{ marginBlock: '0.5rem 1.5rem' }}>Lima Misi &amp; Implikasi Kurikulum 2024</h2>
+            <h2 style={{ marginBlock: '0.5rem 1.5rem' }}>Misi dan penerapannya dalam kurikulum</h2>
             <div className="editorial-list">
               {MISI_PRODI.map((m) => (
                 <article key={m.no} className="editorial-row">
@@ -294,7 +295,7 @@ export default function ProfilPage() {
           <div className="editorial-head">
             <div className="stack-xs">
               <span className="kicker">Kriteria 2 · Tata Pamong &amp; Kepemimpinan</span>
-              <h2>Struktur Pengelola &amp; Unit Penunjang Mutu</h2>
+              <h2>Pengelola program studi dan fakultas</h2>
             </div>
             <p className="text-sm text-secondary">
               Menerapkan prinsip kredibel, transparan, akuntabel, bertanggung jawab, dan adil berlandaskan
@@ -326,7 +327,7 @@ export default function ProfilPage() {
           <div className="editorial-head">
             <div className="stack-xs">
               <span className="kicker">Kriteria 5 · Sarana &amp; Prasarana</span>
-              <h2>Laboratorium &amp; Ekosistem Pembelajaran BSD</h2>
+              <h2>Fasilitas belajar di kampus BSD</h2>
             </div>
             <p className="text-sm text-secondary">
               Menunjang 24 SKS praktikum terintegrasi, proyek perangkat lunak, kolaborasi riset, serta
@@ -338,10 +339,10 @@ export default function ProfilPage() {
             <figure className="editorial-figure">
               <div className="editorial-photo-wrap">
                 <img
-                  src="/images/lab-analytics.jpg"
+                  src="/images/lab-analytics.webp"
                   alt="Ilustrasi studio komputasi dan analitik data mahasiswa Sistem Informasi"
-                  width={1408}
-                  height={768}
+                  width={1100}
+                  height={619}
                   className="editorial-photo"
                   loading="lazy"
                 />
@@ -355,10 +356,10 @@ export default function ProfilPage() {
             <figure className="editorial-figure">
               <div className="editorial-photo-wrap">
                 <img
-                  src="/images/campus-commons.jpg"
+                  src="/images/campus-commons.webp"
                   alt="Ilustrasi ruang baca dan area kolaborasi akademik mahasiswa"
-                  width={1408}
-                  height={768}
+                  width={1100}
+                  height={619}
                   className="editorial-photo"
                   loading="lazy"
                 />

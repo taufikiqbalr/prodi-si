@@ -1,75 +1,83 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
 import { LecturerDirectory } from '@/components/LecturerDirectory';
-import { EXPERTISE_GROUPS } from '@/data/lecturers';
+import { COURSES } from '@/data/courses';
+import { EXPERTISE_GROUPS, LECTURERS } from '@/data/lecturers';
+import { RESEARCH_AND_PKM } from '@/data/research';
 
 export const metadata: Metadata = {
   title: 'Direktori Dosen & Kelompok Keahlian',
   description:
-    'Profil dosen tetap Program Studi S1 Sistem Informasi ITTS lengkap dengan NUPTK, 4 Kelompok Keahlian, bidang riset, dan mata kuliah ampu.',
+    'Cari dosen Sistem Informasi ITTS berdasarkan nama, bidang keahlian, atau mata kuliah. Lihat profil pengajar dan temukan riset mereka.',
 };
 
 export default function DosenPage() {
+  const courses = Object.fromEntries(COURSES.map(({ kode, nama }) => [kode, nama]));
+  const researchers = LECTURERS.filter(({ name }) =>
+    RESEARCH_AND_PKM.some(({ authors }) => authors.includes(name)),
+  ).map(({ id }) => id);
+
   return (
     <>
       <PageBanner
-        crumb="Dosen & Kelompok Keahlian"
-        eyebrow="Kriteria 4 LAM INFOKOM · Sumber Daya Manusia"
-        title="Staf Pengajar & Kelompok Keahlian"
-        description="Program Studi S1 Sistem Informasi ITTS didukung dosen tetap berkualifikasi S2/S3 dengan NUPTK terdaftar pada PDDikti, terbagi ke dalam empat Kelompok Keahlian yang terintegrasi dengan Kurikulum OBE 2024 dan peta jalan riset LPPM."
+        crumb="Dosen"
+        eyebrow="Sistem Informasi ITTS"
+        title="Direktori dosen"
+        description="Kenali para pengajar, temukan dosen yang menekuni topik pilihanmu, atau buka rencana perkuliahan dari profil mereka."
         actions={
-          <Link href="/riset-pkm" className="btn btn-primary btn-sm">
-            <span>Portofolio Riset &amp; PkM</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
+          <>
+            <a href="#keahlian" className="btn btn-outline btn-sm">
+              Kelompok keahlian
+              <ArrowDown size={14} aria-hidden="true" />
+            </a>
+            <Link href="/riset-pkm" className="editorial-link">
+              Riset &amp; PkM
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </>
         }
       />
 
-      {/* 4 Kelompok Keahlian */}
-      <section className="section section-paper-alt">
+      <section className="section" id="direktori" aria-label="Dosen dan pimpinan fakultas">
+        <div className="container">
+          <LecturerDirectory courses={courses} researchers={researchers} />
+        </div>
+      </section>
+
+      <section className="section section-paper-alt" id="keahlian">
         <div className="container">
           <div className="editorial-head">
             <div className="stack-xs">
-              <span className="kicker">Klaster Kepakaran</span>
-              <h2>Empat Kelompok Keahlian Sistem Informasi</h2>
+              <span className="kicker">Bidang kajian</span>
+              <h2>Kelompok keahlian</h2>
             </div>
             <p className="text-sm text-secondary">
-              Pengelompokan keilmuan dosen selaras dengan 6 Profil Lulusan dan 20 Bahan Kajian untuk
-              menjamin kualitas pengajaran, penelitian, dan bimbingan Tugas Akhir.
+              Pilih bidang yang menarik perhatianmu untuk melihat dosen yang mengajar atau meneliti topik tersebut.
             </p>
           </div>
 
           <div className="hairline-grid-4">
-            {EXPERTISE_GROUPS.map((g, i) => (
-              <article key={g.id} className="stack-sm">
-                <span className="index-num">KK-0{i + 1}</span>
-                <h3 style={{ fontSize: '1.15rem' }}>{g.title}</h3>
-                <p className="text-sm text-secondary">{g.focus}</p>
-                <p className="mono text-xs text-muted" style={{ marginBlockStart: 'auto' }}>
-                  {g.relatedCourses.join(' · ')}
-                </p>
+            {EXPERTISE_GROUPS.map((group, index) => (
+              <article key={group.id} className="stack-sm">
+                <span className="index-num">0{index + 1}</span>
+                <h3 style={{ fontSize: '1.15rem' }}>{group.title}</h3>
+                <p className="text-sm text-secondary">{group.focus}</p>
+                <p className="mono text-xs text-muted">{group.relatedCourses.join(' · ')}</p>
+                <div style={{ marginBlockStart: 'auto' }}>
+                  <Link
+                    href={`/dosen?kelompok=${index + 1}#direktori`}
+                    className="editorial-link"
+                    aria-label={`Lihat dosen ${group.title}`}
+                  >
+                    Lihat dosen
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Direktori Interaktif */}
-      <section className="section defer-section">
-        <div className="container">
-          <div className="editorial-head">
-            <div className="stack-xs">
-              <span className="kicker">Direktori Publik · PDDikti ITTS</span>
-              <h2>Daftar Dosen Prodi SI &amp; Pimpinan Fakultas</h2>
-            </div>
-            <p className="text-sm text-secondary">
-              Telusuri profil pengajar berdasarkan Kelompok Keahlian, homebase, nomor NUPTK resmi,
-              maupun kode mata kuliah yang diampu.
-            </p>
-          </div>
-          <LecturerDirectory />
         </div>
       </section>
     </>

@@ -1,0 +1,132 @@
+.facts {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: clamp(2.1rem, 3vw, 3.2rem);
+}
+.facts a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 1.5vw, 1.75rem);
+  font-size: .9rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.5;
+  text-decoration: none;
+}
+.facts a + a { border-left: 1px solid var(--color-rule); }
+.facts svg { color: var(--color-teal); }
+.facts strong {
+  display: block;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  color: var(--color-ink);
+  line-height: 1.2;
+  margin-bottom: .4rem;
+}
+.facts a:hover strong { color: var(--color-teal); }
+
+.explore > div { align-items: start; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 8%; }
+.explore h2, .heading h2, .admissions h2 { font-size: clamp(2.15rem, 3.7vw, 3.5rem); line-height: 1.03; }
+.explore p { max-width: 52ch; }
+.explore img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: right;
+  border-radius: 7px;
+}
+.explore details { border-bottom: 1px solid var(--color-rule); }
+.explore details:first-child { border-top: 1px solid var(--color-rule); }
+.explore details[open] { padding-bottom: 1.2rem; }
+.explore summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  padding: 1.05rem 0;
+  font-size: clamp(1rem, 1.3vw, 1.17rem);
+  letter-spacing: -.02em;
+  font-weight: 700;
+}
+.explore summary::-webkit-details-marker { display: none; }
+.explore summary svg { flex-shrink: 0; }
+.explore [open] summary svg { transform: rotate(45deg); }
+.explore [open] summary, .explore summary:hover { color: var(--color-teal); }
+.explore details p {
+  color: var(--color-ink-secondary);
+  font-size: .93rem;
+  margin-bottom: .65rem;
+}
+.explore details a {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding-block: .35rem;
+  font-size: .89rem;
+  font-weight: 600;
+  color: var(--color-teal-strong);
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-rule-strong);
+}
+
+.heading, .admissions > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.heading { margin-bottom: 2.5rem; align-items: end; }
+.stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.stories a { text-decoration: none; }
+.stories img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+  margin-bottom: 1.35rem;
+}
+.stories span { font-size: .8rem; color: var(--color-teal-strong); font-weight: 700; }
+.stories h3 { margin-top: .65rem; display: flex; gap: .8rem; line-height: 1.26; }
+.stories a:hover h3 { color: var(--color-teal); }
+.admissions p { max-width: 52ch; }
+
+@media (max-width: 1020px) {
+  .facts a { font-size: .8rem; gap: .7rem; }
+  .facts svg { width: 31px; }
+  .facts strong { font-size: 1.3rem; }
+  .stories { gap: 1.2rem; }
+}
+@media (max-width: 900px) {
+  .facts > div { grid-template-columns: 1fr 1fr; row-gap: 2rem; padding-block: 1.8rem; }
+  .facts a { justify-content: flex-start; padding-left: 12%; }
+  .facts a:nth-child(3) { border: none; }
+  .explore > div { grid-template-columns: 1fr; gap: 1.8rem; }
+  .explore img { max-height: 300px; }
+}
+@media (max-width: 700px) {
+  .stories { grid-template-columns: 1fr; gap: 2rem; }
+  .heading { gap: .75rem; margin-bottom: 1.65rem; }
+  .stories img { margin-bottom: .8rem; }
+  .facts a { padding-left: 8%; }
+  .facts a:nth-child(odd) { padding-left: 0; }
+}
+@media (max-width: 500px) {
+  .facts svg { width: 25px; height: 29px; }
+  .facts strong { font-size: 1.07rem; margin-bottom: .25rem; }
+  .facts a { align-items: flex-start; font-size: .75rem; gap: .6rem; }
+  .facts > div { row-gap: 1.6rem; }
+}
+@media (max-width: 365px) {
+  .facts svg { width: 19px; }
+  .facts a { gap: .4rem; }
+  .facts strong { font-size: .95rem; }
+}

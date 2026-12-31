@@ -1,0 +1,147 @@
+.explorer,
+.explorer > search {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr) minmax(0, 1.1fr) auto;
+  align-items: end;
+  gap: 1rem;
+}
+
+.filters > *,
+.filters select,
+.filters input[type='search'] {
+  min-inline-size: 0;
+}
+
+.filters label:has(input) {
+  min-block-size: 3rem;
+}
+
+.results {
+  min-block-size: 2.75rem;
+  scroll-margin-block-start: 7rem;
+}
+
+.empty {
+  padding-block: 2rem;
+  text-align: center;
+  color: var(--color-ink-secondary);
+}
+
+.table tbody th {
+  text-align: start;
+  font-weight: 400;
+}
+
+.table tbody th strong {
+  display: block;
+  font-size: 1rem;
+  margin-block: .2rem;
+}
+
+.table tbody th > span:first-child {
+  color: var(--color-teal-strong);
+}
+
+.table tbody td,
+.table tbody th {
+  vertical-align: middle;
+}
+
+.table tbody td:nth-child(4) {
+  width: 31%;
+}
+
+.explorer nav button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.dialog {
+  overflow-wrap: anywhere;
+}
+
+.dialog[open] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.dialog h2 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+}
+
+.dialog h3 {
+  font-size: 1.15rem;
+  border-block-end: 1px solid var(--color-rule);
+  padding-block-end: .5rem;
+}
+
+.dialog section {
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.outcome {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: .5rem 1.25rem;
+  padding-block: .75rem;
+  border-block-end: 1px solid var(--color-rule);
+}
+
+@container (width < 640px) {
+  .table tbody td:nth-child(4) {
+    width: auto;
+  }
+}
+
+@media (max-width: 62rem) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  .filters,
+  .outcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    gap: .7rem;
+  }
+
+  .explorer nav button {
+    padding-inline: .4rem;
+    gap: .25rem;
+  }
+}
+
+/* Let the actions scroll with the syllabus on small or landscape screens. */
+@media (max-width: 48rem), (max-height: 34rem) {
+  .dialog[open] {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .dialog :global(.dialog-head),
+  .dialog :global(.dialog-body),
+  .dialog :global(.dialog-foot) {
+    padding: 1rem;
+    gap: .85rem;
+  }
+
+  .dialog :global(.dialog-head) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+  }
+
+  .dialog :global(.dialog-body) {
+    overflow: visible;
+    gap: 1.5rem;
+  }
+}

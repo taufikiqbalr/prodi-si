@@ -51,7 +51,7 @@ export const LAM_INFOKOM_CRITERIA: AccreditationCriterion[] = [
     title: 'Mahasiswa',
     status: 'Terpublikasi Lengkap',
     summary:
-      'Sistem penerimaan mahasiswa baru yang selektif dan inklusif (kelas Reguler & Eksekutif/Karyawan), peningkatan rasio daya tampung dan pendaftar, serta layanan pembimbingan akademik dan kemahasiswaan HMSI.',
+      'Sistem penerimaan mahasiswa baru yang selektif dan inklusif (kelas Reguler 1 dan Reguler 2), peningkatan rasio daya tampung dan pendaftar, serta layanan pembimbingan akademik dan kemahasiswaan HMSI.',
     keyIndicators: [
       'Transparansi data baseline seleksi & pertumbuhan pendaftar (188 → 200 pendaftar; daya tampung 40 → 80)',
       'Layanan pembimbingan akademik, pembekalan Kerja Praktik & Skripsi, serta dukungan karier',
@@ -102,7 +102,7 @@ export const LAM_INFOKOM_CRITERIA: AccreditationCriterion[] = [
     title: 'Pendidikan (Kurikulum OBE 2024 & 53 RPKPS)',
     status: 'Terpublikasi Lengkap',
     summary:
-      'Kurikulum 2024 Penyesuaian 2026 berbasis OBE/IS2020/CC2020/KKNI Level 6 dengan total 147 SKS (53 mata kuliah) yang telah selaras dengan Permendiktisaintek No. 39 Tahun 2025 (≤ 20 SKS pada tahun pertama), dilengkapi publikasi 100% dokumen RPKPS 16 pekan.',
+      'Kurikulum 2024 Penyesuaian 2026 berbasis OBE/IS2020/CC2020/KKNI Level 6 dengan total 147 SKS (53 mata kuliah) yang telah selaras dengan Permendiktisaintek No. 39 Tahun 2025 (maksimal 20 SKS per semester pada tahun pertama), dilengkapi publikasi 100% dokumen RPKPS 16 pekan.',
     keyIndicators: [
       'Pemenuhan penuh Permendiktisaintek No. 39/2025: Semester 1 = 19 SKS, Semester 2 = 20 SKS',
       'Pemetaan eksplisit 6 Profil Lulusan → 12 CPL → 20 Bahan Kajian → 53 MK → CPMK & Bobot Asesmen 100%',
@@ -144,7 +144,7 @@ export const LAM_INFOKOM_CRITERIA: AccreditationCriterion[] = [
       'Kolaborasi LPPM ITTS dalam webinar publik integrasi AI dan literasi teknologi terbuka',
     ],
     publicEvidence: [
-      { label: 'Portofolio Pengabdian Masyarakat 2026', href: '/riset-pkm#pkm' },
+      { label: 'Portofolio Pengabdian Masyarakat 2026', href: '/riset-pkm?kategori=pkm#pkm' },
     ],
   },
   {
@@ -160,7 +160,7 @@ export const LAM_INFOKOM_CRITERIA: AccreditationCriterion[] = [
       'Evaluasi ketercapaian ambang batas kelulusan MK (≥ 55,00% mahasiswa / ≥ 85,00% kelas)',
     ],
     publicEvidence: [
-      { label: 'Formulir Tracer Study & Survei Kepuasan', href: '/layanan#survei' },
+      { label: 'Kontak tracer study dan survei', href: '/layanan#survei' },
       { label: 'Indikator Tracer Study & Profil Karier', href: '/kemahasiswaan#tracer-study' },
     ],
   },

@@ -182,26 +182,3 @@ export const PARTNERS = [
   { name: 'UMKM & Komunitas Pendidikan Tangerang Selatan', role: 'Mitra Hilirisasi Pengabdian kepada Masyarakat (PkM)' },
   { name: 'Asosiasi Pendidikan Tinggi Informatika & Komputer (APTIKOM)', role: 'Rujukan Kurikulum OBE, IS2020 & Standar Mutu' },
 ];
-
-export const FAQ_ITEMS = [
-  {
-    q: 'Apakah Program Studi S1 Sistem Informasi ITTS sudah terakreditasi?',
-    a: 'Ya. Program Studi S1 Sistem Informasi ITTS (Kode Prodi 57201) terakreditasi oleh Lembaga Akreditasi Mandiri Informatika dan Komputer (LAM INFOKOM) dengan peringkat Baik berdasarkan SK No. 027/SK/LAM-INFOKOM/Ak.B/S/IV/2023 yang berlaku 14 April 2023 hingga 14 April 2028, dan saat ini menjalankan peta jalan peningkatan mutu terstruktur menuju Akreditasi Unggul.',
-  },
-  {
-    q: 'Apa keunggulan Kurikulum 2024 Penyesuaian 2026 di Prodi Sistem Informasi ITTS?',
-    a: 'Kurikulum disusun berbasis Outcome-Based Education (OBE) mengacu pada IS2020, CC2020, KKNI Level 6, dan telah disesuaikan dengan Permendiktisaintek No. 39 Tahun 2025 (maksimal 20 SKS per semester pada tahun pertama: Semester 1 = 19 SKS, Semester 2 = 20 SKS; total 147 SKS / 53 mata kuliah). Seluruh 53 dokumen RPKPS 16 pekan tersedia terbuka di portal ini.',
-  },
-  {
-    q: 'Apakah tersedia kelas untuk karyawan atau mahasiswa yang sudah bekerja?',
-    a: 'Ya. Institut Teknologi Tangerang Selatan menyediakan pilihan Kelas Reguler dan Kelas Eksekutif/Karyawan dengan dukungan ruang kelas hibrida, SIAKAD terintegrasi, dan materi pembelajaran daring di E-Learning ITTS. Informasi jadwal dan skema biaya terbaru dapat dikonsultasikan langsung melalui portal PMB di pmb.itts.ac.id atau WhatsApp resmi 0877-7277-1775.',
-  },
-  {
-    q: 'Apa perbedaan Program Studi Sistem Informasi dengan Informatika di Fakultas Ilmu Komputer ITTS?',
-    a: 'Sistem Informasi memadukan penguasaan teknologi informasi (pemrograman web/mobile, basis data, data science, AI, cloud) dengan proses bisnis, manajemen organisasi, ERP, arsitektur enterprise, tata kelola TI (COBIT/ITIL), audit sistem informasi, dan technopreneurship — menjembatani kebutuhan bisnis organisasi dan solusi teknologi.',
-  },
-  {
-    q: 'Bagaimana mahasiswa dan asesor dapat mengunduh Buku Kurikulum serta 53 RPKPS resmi?',
-    a: 'Seluruh dokumen publik — termasuk Buku Kurikulum 2024 Revisi 2026 (PDF), repositori 53 RPKPS (DOCX & PDF per semester), serta matriks pemetaan CPL–CPMK — tersedia secara terbuka tanpa perlu login pada halaman Kurikulum (/kurikulum) dan Portal Akreditasi (/akreditasi).',
-  },
-];

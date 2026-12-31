@@ -1,30 +1,32 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import '@/styles/globals.css';
+import '@/styles/navigation.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { searchIndex } from '@/data/search';
 import { SITE_INFO } from '@/data/site';
 
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+const newsreader = localFont({
+  src: [
+    { path: './fonts/newsreader-latin-wght-normal.woff2', weight: '200 800', style: 'normal' },
+    { path: './fonts/newsreader-latin-wght-italic.woff2', weight: '200 800', style: 'italic' },
+  ],
   variable: '--font-newsreader',
-  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin-wght-normal.woff2',
+  weight: '200 800',
   variable: '--font-jakarta',
-  display: 'swap',
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const plexMono = localFont({
+  src: './fonts/ibm-plex-mono-latin-500-normal.woff2',
+  weight: '500',
   variable: '--font-plex-mono',
-  display: 'swap',
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -33,12 +35,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://prodi-si-blush.vercel.app'),
   title: {
     default: 'Program Studi S1 Sistem Informasi — Institut Teknologi Tangerang Selatan (ITTS)',
     template: '%s · S1 Sistem Informasi ITTS',
   },
   description:
-    'Portal resmi Program Studi S1 Sistem Informasi, Fakultas Ilmu Komputer, Institut Teknologi Tangerang Selatan (ITTS). Kurikulum OBE 2024 (Penyesuaian 2026 — 53 MK / 147 SKS), Repositori 53 RPKPS, Akreditasi LAM INFOKOM, Dosen, Riset & PkM, serta Layanan Akademik.',
+    'Kenali S1 Sistem Informasi ITTS di Tangerang Selatan. Telusuri mata kuliah, profil dosen, riset, layanan akademik, dan pendaftaran mahasiswa baru.',
   keywords: [
     'Sistem Informasi ITTS',
     'Institut Teknologi Tangerang Selatan',
@@ -51,10 +54,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'id_ID',
+    images: [{ url: '/images/diskusi.webp', width: 1920, height: 819, alt: 'Ilustrasi diskusi mahasiswa Sistem Informasi' }],
     siteName: 'Program Studi S1 Sistem Informasi ITTS',
     title: 'Program Studi S1 Sistem Informasi — ITTS',
     description:
-      'Portal informasi akademik, Kurikulum OBE 2024 (53 MK & RPKPS terbuka), Transparansi 9 Kriteria LAM INFOKOM, Riset & PkM, serta PMB S1 Sistem Informasi ITTS.',
+      'Temukan kurikulum, dosen, riset, dan pilihan kelas S1 Sistem Informasi ITTS.',
   },
 };
 
@@ -106,7 +110,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link visually-hidden">
           Lewati ke konten utama
         </a>
-        <SiteHeader />
+        <SiteHeader index={searchIndex} />
         <main>{children}</main>
         <SiteFooter />
       </body>

@@ -20,19 +20,20 @@ export default function KemahasiswaanPage() {
   return (
     <>
       <PageBanner
-        crumb="Kemahasiswaan & Karier"
-        eyebrow="Kriteria 2, 3 & 9 LAM INFOKOM"
-        title="Kemahasiswaan, MBKM, Karier & Kerja Sama"
-        description="Ekosistem pembinaan karakter, kepemimpinan HMSI, pembelajaran di luar program studi (MBKM), prospek karier global, jejaring mitra industri BSD, serta pelacakan lulusan (Tracer Study)."
+        crumb="Mahasiswa"
+        eyebrow="S1 Sistem Informasi"
+        title="Kehidupan mahasiswa"
+        description="Temukan kelompok belajar, jalur kerja praktik, dan pilihan karier. Alumni juga bisa mengikuti tracer study untuk membantu evaluasi kurikulum."
         actions={
           <>
-            <Link href="/layanan#survei" className="btn btn-primary btn-sm">
-              <span>Isi Tracer Study</span>
+            <Link href="#karier" className="btn btn-primary btn-sm">
+              <span>Pilihan karier</span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
-            <Link href="/kurikulum" className="btn btn-outline btn-sm">
-              Kerja Praktik (SI250)
+            <Link href="/kurikulum?mk=SI250" className="btn btn-outline btn-sm">
+              Kerja praktik (SI250)
             </Link>
+            <a href="#tracer-study" className="editorial-link">Tracer study</a>
           </>
         }
       />
@@ -44,10 +45,10 @@ export default function KemahasiswaanPage() {
             <figure className="editorial-figure">
               <div className="editorial-photo-wrap">
                 <img
-                  src="/images/campus-commons.jpg"
+                  src="/images/campus-commons.webp"
                   alt="Ilustrasi ruang kolaborasi dan perpustakaan akademik mahasiswa"
-                  width={1408}
-                  height={768}
+                  width={1100}
+                  height={619}
                   className="editorial-photo"
                   loading="lazy"
                 />
@@ -59,8 +60,8 @@ export default function KemahasiswaanPage() {
             </figure>
 
             <div className="stack-sm">
-              <span className="kicker">Kehidupan Kampus &amp; Organisasi</span>
-              <h2>HMSI, Kelompok Studi &amp; Inkubator Technopreneur</h2>
+              <span className="kicker">Di luar kelas</span>
+              <h2>Organisasi dan kelompok belajar</h2>
               <p className="text-secondary">
                 Mahasiswa Sistem Informasi ITTS dibina melalui organisasi kemahasiswaan, kelompok studi
                 berbasis proyek, kompetisi ilmiah nasional (seperti GEMASTIK), serta kolaborasi komunitas
@@ -90,7 +91,7 @@ export default function KemahasiswaanPage() {
           <div className="editorial-head">
             <div className="stack-xs">
               <span className="kicker">Bab 11 Buku Kurikulum · Pembelajaran di Luar Prodi</span>
-              <h2>Skema MBKM, Kerja Praktik &amp; Rekognisi SKS OBE</h2>
+              <h2>Kerja praktik dan kegiatan MBKM</h2>
             </div>
             <p className="text-sm lead-muted">
               Seluruh kegiatan pembelajaran luar prodi diekuivalensikan secara transparan terhadap CPL
@@ -116,7 +117,7 @@ export default function KemahasiswaanPage() {
           <div className="editorial-head">
             <div className="stack-xs">
               <span className="kicker">Arah Profesi &amp; Sertifikasi</span>
-              <h2>Prospek Karier Lulusan (S.Kom.) &amp; Micro-Credential</h2>
+              <h2>Pilihan karier setelah lulus</h2>
             </div>
             <p className="text-sm text-secondary">
               Kurikulum 2024 menyiapkan lulusan untuk jalur profesi strategis dan selaras dengan
@@ -129,6 +130,7 @@ export default function KemahasiswaanPage() {
               <article key={pl.code} className="stack-xs">
                 <span className="index-num">{pl.code}</span>
                 <h3 style={{ fontSize: '1.12rem' }}>{pl.title}</h3>
+                <p className="text-sm text-secondary">{pl.description}</p>
                 <p className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
                   {pl.roles.join(' / ')}
                 </p>
@@ -138,7 +140,7 @@ export default function KemahasiswaanPage() {
 
           <div className="dossier-panel dossier-panel-brass">
             <span className="kicker">Penguatan Daya Saing Lulusan</span>
-            <h3>Rekomendasi Sertifikasi Profesional Pendukung</h3>
+            <h3>Sertifikasi sesuai bidang kerja</h3>
             <dl className="ledger-dl">
               {CERTIFICATIONS.map((cert) => (
                 <div key={cert.name} className="ledger-dl-row">
@@ -157,7 +159,7 @@ export default function KemahasiswaanPage() {
           <div className="editorial-head">
             <div className="stack-xs">
               <span className="kicker">Kriteria 2 · Kolaborasi Eksternal</span>
-              <h2>Jejaring Kerja Sama Industri, Komunitas &amp; Asosiasi</h2>
+              <h2>Mitra industri dan komunitas</h2>
             </div>
             <p className="text-sm text-secondary">
               Mendukung pembelajaran berbasis praktik nyata, narasumber industri, penempatan magang, dan
@@ -191,7 +193,7 @@ export default function KemahasiswaanPage() {
               </p>
               <div>
                 <Link href="/layanan#survei" className="editorial-link">
-                  <span>Buka Formulir Tracer Study Daring</span>
+                  <span>Hubungi prodi untuk tracer study</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>

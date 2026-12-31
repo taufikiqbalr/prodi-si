@@ -8,7 +8,7 @@ import {
   PPEPP_CYCLE,
   PUBLIC_DOCUMENTS,
 } from '@/data/accreditation';
-import { BASELINE_MAHASISWA, DRIVE_LINKS, SITE_INFO } from '@/data/site';
+import { BASELINE_MAHASISWA, SITE_INFO } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Akreditasi LAM INFOKOM & Penjaminan Mutu (SPMI)',
@@ -67,24 +67,14 @@ export default function AkreditasiPage() {
   return (
     <>
       <PageBanner
-        crumb="Akreditasi & SPMI"
-        eyebrow="LAM INFOKOM Instrumen v2.1 · Permendiktisaintek 39/2025"
-        title="Portal Akreditasi & Penjaminan Mutu (SPMI)"
-        description="Pusat keterbukaan informasi publik dan tautan bukti asesmen berbasis bukti (LED & LKPS) Program Studi S1 Sistem Informasi ITTS menuju peringkat Akreditasi Unggul."
+        crumb="Akreditasi"
+        eyebrow="LAM INFOKOM"
+        title="Akreditasi dan mutu"
+        description="Periksa peringkat dan masa berlaku akreditasi S1 Sistem Informasi ITTS. Telusuri dokumen kurikulum dan proses evaluasi mutu program studi."
         actions={
           <>
-            <a
-              href={DRIVE_LINKS.finalKurikulumFolder}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary btn-sm"
-            >
-              <span>Arsip Kurikulum Drive</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-            <Link href="/kurikulum" className="btn btn-outline btn-sm">
-              Inspeksi 53 RPKPS
-            </Link>
+            <a href="#kriteria" className="btn btn-primary btn-sm">Lihat 9 kriteria</a>
+            <a href="#dokumen-publik" className="btn btn-outline btn-sm">Dokumen publik</a>
           </>
         }
       />
@@ -94,7 +84,7 @@ export default function AkreditasiPage() {
         <div className="container editorial-split">
           <article className="dossier-panel">
             <span className="kicker">Status Akreditasi Terkini</span>
-            <h2>Terakreditasi {SITE_INFO.akreditasiPeringkat}</h2>
+            <h2>Peringkat {SITE_INFO.akreditasiPeringkat}</h2>
             <dl className="ledger-dl">
               <div className="ledger-dl-row">
                 <dt>Nomor SK Resmi</dt>
@@ -118,13 +108,13 @@ export default function AkreditasiPage() {
           </article>
 
           <article className="dossier-panel dossier-panel-brass">
-            <span className="kicker">Peta Jalan Re-Akreditasi</span>
-            <h2>Akselerasi Menuju Akreditasi Unggul</h2>
+            <span className="kicker">Rencana pengembangan</span>
+            <h2>Prioritas peningkatan mutu</h2>
             <ol className="editorial-list" style={{ listStyle: 'none', padding: 0 }}>
               {[
                 {
-                  t: 'Kepatuhan Kurikulum OBE 100%',
-                  d: 'Penyesuaian Kurikulum 2024 terhadap Permendiktisaintek No. 39/2025 (≤ 20 SKS tahun pertama) serta publikasi penuh 53 RPKPS terverifikasi.',
+                  t: 'Evaluasi kurikulum',
+                  d: 'Meninjau beban belajar tahun pertama dan memperbarui rencana perkuliahan untuk 53 mata kuliah.',
                 },
                 {
                   t: 'Pengukuran CPL & AMI Berkala',
@@ -151,7 +141,7 @@ export default function AkreditasiPage() {
                 >
                   <span className="index-num">0{i + 1}</span>
                   <div className="text-sm text-secondary">
-                    <strong style={{ color: 'var(--color-ink)' }}>{step.t}:</strong> {step.d}
+                    <strong style={{ color: 'var(--color-ink)' }}>{step.t}</strong><br />{step.d}
                   </div>
                 </li>
               ))}
@@ -229,7 +219,7 @@ export default function AkreditasiPage() {
           <div className="editorial-head" style={{ marginBlockEnd: '0.75rem' }}>
             <div className="stack-xs">
               <span className="kicker">Kriteria 3 · Transparansi LKPS (Tabel 2.2)</span>
-              <h2>Data Baseline Seleksi &amp; Pertumbuhan Mahasiswa</h2>
+              <h2>Data seleksi dan jumlah mahasiswa</h2>
             </div>
             <p className="text-sm text-secondary">
               Peningkatan daya tampung (40 → 80) dan jumlah pendaftar (188 → 200) menjadi baseline
@@ -284,7 +274,7 @@ export default function AkreditasiPage() {
           <div className="editorial-head">
             <div className="stack-xs">
               <span className="kicker">Arsip Terbuka Program Studi</span>
-              <h2>Pusat Unduhan Dokumen Resmi &amp; Bukti Mutu</h2>
+              <h2>Dokumen akademik</h2>
             </div>
             <p className="text-sm text-secondary">
               Seluruh dokumen akademik berikut tersedia terbuka untuk sivitas akademika, auditor AMI,
@@ -309,7 +299,7 @@ export default function AkreditasiPage() {
                       rel="noopener noreferrer"
                       className="editorial-link"
                     >
-                      <span>Buka / Unduh Dokumen</span>
+                      <span>Buka di Google Drive</span>
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   </div>

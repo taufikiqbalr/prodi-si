@@ -2,97 +2,66 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { DRIVE_LINKS, SITE_INFO } from '@/data/site';
 
+const columns = [
+  ['Program studi', [
+    ['Profil dan visi', '/profil'],
+    ['Dosen', '/dosen'],
+    ['Laboratorium', '/profil#fasilitas'],
+    ['Akreditasi', '/akreditasi'],
+    ['Penjaminan mutu', '/akreditasi#spmi'],
+  ]],
+  ['Akademik', [
+    ['Katalog mata kuliah', '/kurikulum'],
+    ['Buku kurikulum (PDF)', DRIVE_LINKS.bukuKurikulumPdf],
+    ['Arsip RPKPS', DRIVE_LINKS.rpkpsRootFolder],
+    ['Riset dan pengabdian', '/riset-pkm'],
+    ['Kegiatan mahasiswa', '/kemahasiswaan'],
+  ]],
+  ['Layanan', [
+    ['Pendaftaran mahasiswa', SITE_INFO.pmbUrl],
+    ['Pilihan kelas', '/layanan#pmb'],
+    ['Karier dan sertifikasi', '/kemahasiswaan#karier'],
+    ['Tracer study dan survei', '/layanan#survei'],
+    ['Pertanyaan umum', '/layanan#faq'],
+  ]],
+] as const;
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
           <div className="stack-sm">
-            <div className="flex-wrap-gap" style={{ gap: '0.85rem' }}>
-              <img
-                src="/images/logo-itts.png"
-                alt="Lambang ITTS"
-                width={46}
-                height={46}
-                loading="lazy"
-              />
-              <div>
-                <h2>Program Studi S1 Sistem Informasi</h2>
-                <p className="mono text-xs" style={{ color: 'oklch(0.8 0.095 80)', marginBlockStart: '0.2rem' }}>
-                  FAKULTAS ILMU KOMPUTER · ITTS ({SITE_INFO.kodeProdi})
-                </p>
-              </div>
+            <Link href="/" className="site-brand">
+              <img src="/images/lambang-itts.webp" alt="ITTS" width={46} height={46} loading="lazy" />
+              <span>Sistem Informasi<small>Fakultas Ilmu Komputer</small></span>
+            </Link>
+            <p className="text-sm">{SITE_INFO.alamat}</p>
+            <ul className="footer-list">
+              <li><a href={'mailto:' + SITE_INFO.email}>{SITE_INFO.email}</a></li>
+              <li><a href="tel:+6287772771775">{SITE_INFO.telepon}</a></li>
+              <li><Link href="/layanan#kontak">Peta dan kontak kampus →</Link></li>
+            </ul>
+          </div>
+          {columns.map(([title, links]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ul className="footer-list">
+                {links.map(([label, href]) => (
+                  <li key={href}>
+                    {href.startsWith('/') ? <Link href={href}>{label}</Link> :
+                      <a href={href} target="_blank" rel="noopener noreferrer">
+                        {label} <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="serif text-sm" style={{ fontStyle: 'italic', color: 'var(--band-ivory-muted)', maxInlineSize: '42ch' }}>
-              “{SITE_INFO.visi}”
-            </p>
-            <p className="text-xs" style={{ color: 'var(--band-ivory-muted)', lineHeight: 1.7 }}>
-              {SITE_INFO.alamat}
-              <br />
-              Telp/WA: {SITE_INFO.telepon} · Email: {SITE_INFO.email} / {SITE_INFO.kaprodiEmail}
-            </p>
-          </div>
-
-          <div>
-            <h3>Program Studi</h3>
-            <ul className="footer-list">
-              <li><Link href="/profil">Identitas &amp; VMTS</Link></li>
-              <li><Link href="/profil#tata-pamong">Tata Pamong &amp; Pimpinan</Link></li>
-              <li><Link href="/profil#fasilitas">Laboratorium &amp; Sarana BSD</Link></li>
-              <li><Link href="/dosen">Direktori Dosen &amp; Kelompok Keahlian</Link></li>
-              <li><Link href="/akreditasi">Portal 9 Kriteria LAM INFOKOM</Link></li>
-              <li><Link href="/akreditasi#spmi">Sistem Penjaminan Mutu (PPEPP)</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>Akademik &amp; Riset</h3>
-            <ul className="footer-list">
-              <li><Link href="/kurikulum">Kurikulum OBE 2024 (Rev. 2026)</Link></li>
-              <li><Link href="/kurikulum#katalog-mk">Katalog 53 MK &amp; RPKPS 16 Pekan</Link></li>
-              <li><Link href="/riset-pkm">Peta Jalan Riset &amp; Publikasi</Link></li>
-              <li><Link href="/riset-pkm#pkm">Pengabdian Masyarakat (PkM)</Link></li>
-              <li><Link href="/kemahasiswaan">Kemahasiswaan, HMSI &amp; MBKM</Link></li>
-              <li><Link href="/kemahasiswaan#tracer-study">Prospek Karier &amp; Tracer Study</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>Arsip Publik &amp; PMB</h3>
-            <ul className="footer-list">
-              <li>
-                <a href={DRIVE_LINKS.bukuKurikulumPdf} target="_blank" rel="noopener noreferrer">
-                  Buku Kurikulum SI 2024 (PDF) <ArrowUpRight size={12} aria-hidden="true" style={{ display: 'inline' }} />
-                </a>
-              </li>
-              <li>
-                <a href={DRIVE_LINKS.rpkpsRootFolder} target="_blank" rel="noopener noreferrer">
-                  Repositori 53 RPKPS (DOCX/PDF) <ArrowUpRight size={12} aria-hidden="true" style={{ display: 'inline' }} />
-                </a>
-              </li>
-              <li>
-                <a href={DRIVE_LINKS.templateExcelKurikulum} target="_blank" rel="noopener noreferrer">
-                  Matriks CPL–CPMK (.xlsx) <ArrowUpRight size={12} aria-hidden="true" style={{ display: 'inline' }} />
-                </a>
-              </li>
-              <li><Link href="/layanan">PMB Reguler &amp; Kelas Karyawan</Link></li>
-              <li><Link href="/layanan#survei">Formulir Tracer Study &amp; Survei</Link></li>
-              <li>
-                <a href={SITE_INFO.pmbUrl} target="_blank" rel="noopener noreferrer">
-                  pmb.itts.ac.id <ArrowUpRight size={12} aria-hidden="true" style={{ display: 'inline' }} />
-                </a>
-              </li>
-            </ul>
-          </div>
+          ))}
         </div>
-
         <div className="footer-bottom">
-          <span>
-            © {new Date().getFullYear()} Program Studi S1 Sistem Informasi — Institut Teknologi Tangerang Selatan
-          </span>
-          <span>
-            SK LAM INFOKOM {SITE_INFO.akreditasiSK} · KODE PT {SITE_INFO.kodePT}
-          </span>
+          <span>© {new Date().getFullYear()} {SITE_INFO.universitas}</span>
+          <span>Gambar kegiatan dan ruang kampus merupakan ilustrasi.</span>
         </div>
       </div>
     </footer>

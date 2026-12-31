@@ -1,0 +1,138 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #04203e;
+  color: white;
+  touch-action: pan-y pinch-zoom;
+}
+
+.photo, .shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-fit: cover;
+  object-position: 62% 36%;
+}
+
+.photo[aria-hidden=true] { opacity: 0; }
+
+.shade {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(2, 27, 54, .94), rgba(2, 29, 56, .79) 25%, rgba(2, 27, 52, .56) 40%, transparent 68%),
+    linear-gradient(0deg, rgba(0, 18, 38, .52), transparent 36%);
+}
+
+.frame {
+  min-height: clamp(35rem, 44.5vw, 44rem);
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(3.25rem, 5vw, 5rem) 2rem;
+}
+
+.copy { margin-block: auto; }
+.label {
+  display: flex;
+  align-items: center;
+  gap: .95rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.label::before {
+  content: '';
+  width: 2.8rem;
+  height: 3px;
+  background: #39d6c0;
+}
+
+.hero h1 {
+  margin: clamp(1.75rem, 2.25vw, 2rem) 0 1.1rem;
+  font-size: clamp(5rem, 7.95vw, 8.1rem);
+  line-height: .88;
+  letter-spacing: -.045em;
+  font-weight: 500;
+  color: white;
+}
+
+.hero h1 em {
+  display: block;
+  font-weight: 400;
+  letter-spacing: -.05em;
+}
+
+.copy p {
+  max-width: min(30em, 41vw);
+  font-size: clamp(1rem, 1.22vw, 1.17rem);
+  line-height: 1.7;
+  color: #eef5fa;
+}
+
+.actions { display: flex; align-items: center; gap: .9rem; margin-top: 1.9rem; }
+.actions a { min-height: 50px; gap: 1.1rem; padding-inline: 1.6rem; font-weight: 700; }
+.actions a:first-child { background: #00837f; color: white; }
+.actions a:first-child:hover { background: #006967; }
+.actions a:last-child { border-color: #ffffffa6; color: white; }
+
+.controls, .arrows, .indicator, .controls button { display: flex; align-items: center; }
+.controls { justify-content: space-between; margin-top: 2.2rem; }
+.controls button { cursor: pointer; background: none; border: 0; padding: 0; justify-content: center; }
+.indicator { gap: 4px; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.indicator span:first-child { margin-right: .65rem; }
+.indicator span:last-child { margin-left: .65rem; color: #c9d6e1; }
+.indicator button { width: 2.75rem; height: 44px; }
+.indicator button::before { content: ''; width: 100%; height: 3px; background: #ffffff57; }
+.indicator button[aria-pressed=true]::before { background: #34d9c7; }
+.indicator button:hover::before { background: white; }
+.arrows { gap: .8rem; }
+.arrows button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ffffff99;
+  background: #07203338;
+  border-radius: 50%;
+}
+.arrows button:hover { color: #072033; background: white; }
+.hero :focus-visible { outline-color: white; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo { transition: opacity .5s; }
+  .controls button { transition: background-color .2s, color .2s; }
+}
+
+@media (min-width: 1750px) {
+  .photo { object-position: 62% 28%; }
+}
+@media (max-width: 1050px) {
+  .photo { object-position: 68% 40%; }
+  .shade {
+    background: linear-gradient(90deg, #031c39f7, #031c39b3 40%, #031c3912 73%),
+      linear-gradient(0deg, #00122688, transparent 35%);
+  }
+  .copy p { max-width: 45vw; }
+  .actions a { padding-inline: 1.2rem; }
+}
+@media (max-width: 760px) {
+  .photo { height: clamp(19rem, 68vw, 24rem); object-position: 91% 40%; }
+  .photo:not(:first-child) { object-position: 79% 40%; }
+  .shade { background: linear-gradient(0deg, #04203e 0%, transparent 56%); height: clamp(19.1rem, 68.2vw, 24.1rem); }
+  .frame { min-height: 0; padding-block: clamp(16rem, 58vw, 20rem) 1.2rem; }
+  .label { font-size: .68rem; gap: .7rem; }
+  .label::before { width: 2rem; height: 2px; }
+  .hero h1 { font-size: clamp(3.45rem, 15.6vw, 5.2rem); margin: 1.3rem 0 .85rem; line-height: .92; }
+  .copy p { max-width: 31rem; font-size: .955rem; line-height: 1.65; min-height: 4.95em; }
+  .actions { margin-top: 1.4rem; gap: .6rem; }
+  .actions a { font-size: .82rem; min-height: 46px; padding-inline: 1rem; gap: .7rem; }
+  .controls { margin-top: 1.25rem; }
+  .arrows { gap: .5rem; }
+  .arrows button { width: 42px; height: 42px; }
+  .indicator button { width: 1.8rem; }
+}
+@media (max-width: 365px) {
+  .actions a { padding-inline: .65rem; gap: .4rem; font-size: .76rem; }
+  .indicator button { width: 1.4rem; }
+}

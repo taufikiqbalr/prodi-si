@@ -1,116 +1,86 @@
 'use client';
 
-import { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { RESEARCH_AND_PKM } from '@/data/research';
+import { RESEARCH_AND_PKM, RESEARCH_ROADMAP } from '@/data/research';
+import { DirectoryFilters, matchesQuery, useDirectoryFilters } from './DirectoryFilters';
+import styles from './DirectoryFilters.module.css';
 
-const CATEGORIES = [
-  'ALL',
-  'Penelitian & Publikasi',
-  'Pengabdian Masyarakat (PkM)',
-  'Event & Kolaborasi',
-] as const;
+const categories = [
+  { value: 'penelitian', label: 'Penelitian & Publikasi' },
+  { value: 'pkm', label: 'Pengabdian Masyarakat (PkM)' },
+  { value: 'kegiatan', label: 'Event & Kolaborasi' },
+];
+const clusters = RESEARCH_ROADMAP.map((entry, i) => ({
+  value: String(i + 1),
+  label: entry.cluster.replace(/^Klaster \d+ · /, ''),
+})).filter(({ label }) => RESEARCH_AND_PKM.some((item) => item.cluster === label));
+const selectors = [
+  { key: 'kategori', label: 'Kategori', all: 'Semua kategori', options: categories },
+  { key: 'klaster', label: 'Klaster riset', all: 'Semua klaster', options: clusters },
+];
 
 export function ResearchRepository() {
-  const [category, setCategory] = useState<string>('ALL');
-  const [query, setQuery] = useState<string>('');
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return RESEARCH_AND_PKM.filter((item) => {
-      if (category !== 'ALL' && item.category !== category) return false;
-      if (!q) return true;
-      return (
-        item.title.toLowerCase().includes(q) ||
-        item.authors.toLowerCase().includes(q) ||
-        item.venue.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
-        item.keywords.some((k) => k.toLowerCase().includes(q))
-      );
-    });
-  }, [category, query]);
+  const filters = useDirectoryFilters(selectors);
+  const { q, kategori, klaster } = filters.values;
+  const category = categories.find((entry) => entry.value === kategori)?.label;
+  const cluster = clusters.find((entry) => entry.value === klaster)?.label;
+  const query = RESEARCH_AND_PKM.find(({ id }) => id === q)?.title ?? q;
+  const filtered = RESEARCH_AND_PKM.filter((item) => {
+    if (category && item.category !== category) return false;
+    if (cluster && item.cluster !== cluster) return false;
+    return matchesQuery(query, [
+      item.title, item.authors, item.venue, item.summary, item.category, item.cluster,
+      String(item.year), ...item.keywords,
+    ]);
+  });
 
   return (
-    <div className="stack-lg">
-      <search>
-        <div className="filter-bar">
-          <div className="filter-row">
-            <div className="form-field" style={{ flex: '1 1 20rem' }}>
-              <label htmlFor="research-search" className="form-label">
-                Cari Judul Riset, Publikasi SINTA, Kegiatan PkM, atau Kata Kunci
-              </label>
-              <input
-                id="research-search"
-                type="search"
-                className="form-control"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Contoh: Looker Studio, Tabular, Orange, WordPress, AI..."
-                autoCorrect="off"
-                spellCheck={false}
-              />
-            </div>
-          </div>
+    <div className="stack-md">
+      <h2 className="visually-hidden">Arsip riset dan kegiatan</h2>
+      <DirectoryFilters
+        {...filters}
+        values={{ ...filters.values, q: query }}
+        label="Cari riset dan kegiatan"
+        hint="Judul, penulis, atau tahun"
+        result={`${filtered.length} dari ${RESEARCH_AND_PKM.length} karya dan kegiatan`}
+        empty={filtered.length === 0}
+      />
 
-          <div className="tab-strip" role="group" aria-label="Filter Kategori Tridharma">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className="tab-btn"
-                aria-pressed={category === cat}
-                onClick={() => setCategory(cat)}
-              >
-                {cat === 'ALL' ? `Semua Karya (${RESEARCH_AND_PKM.length})` : cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="mono text-xs text-muted" role="status" aria-live="polite">
-            MENAMPILKAN {filtered.length} DARI {RESEARCH_AND_PKM.length} PUBLIKASI &amp; KEGIATAN TRIDHARMA 2026
-          </div>
+      {filtered.length > 0 && (
+        <div className="editorial-list">
+          {filtered.map((item) => (
+            <article key={item.id} className="editorial-row" id={item.id}>
+              <span className="index-num">{item.year}</span>
+              <div className="stack-xs">
+                <span className={`text-xs ${styles.topic}`}>{item.category}</span>
+                <h3>{item.title}</h3>
+                <p className="text-sm">{item.authors}</p>
+                <p className="text-xs text-muted">{item.venue}</p>
+              </div>
+              <div className="stack-sm">
+                <p className="text-sm text-secondary">{item.summary}</p>
+                <p className="text-xs text-secondary">
+                  <strong>Klaster</strong> · {item.cluster}
+                </p>
+                <p className="text-xs text-muted">{item.keywords.join(' · ')}</p>
+                {item.link && (
+                  <div>
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-link"
+                    >
+                      {item.link.label}
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
-      </search>
-
-      <div className="editorial-list">
-        {filtered.map((item, idx) => (
-          <article key={item.id} className="editorial-row">
-            <div className="stack-xs">
-              <span className="index-num">0{idx + 1}</span>
-              <span className="mono text-xs text-muted">{item.year}</span>
-            </div>
-
-            <div className="stack-xs">
-              <span className="mono text-xs" style={{ color: 'var(--color-teal-strong)' }}>
-                {item.category.toUpperCase()}
-              </span>
-              <h3>{item.title}</h3>
-              <p className="text-sm" style={{ fontWeight: 500 }}>
-                {item.authors}
-              </p>
-              <p className="text-xs text-muted">{item.venue}</p>
-            </div>
-
-            <div className="stack-sm">
-              <p className="text-sm text-secondary">{item.summary}</p>
-              <p className="mono text-xs text-muted">{item.keywords.join(' · ')}</p>
-              {item.link && (
-                <div>
-                  <a
-                    href={item.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="editorial-link text-xs"
-                  >
-                    <span>{item.link.label}</span>
-                    <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                </div>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,99 @@
+.links {
+  list-style: none;
+  padding: 0;
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 0.925rem;
+  text-decoration: none;
+}
+
+.links a:is(:hover, :focus-visible),
+.links svg {
+  color: var(--color-teal-strong);
+}
+
+.links svg {
+  flex-shrink: 0;
+}
+
+.schedule {
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.schedule > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.35fr) 1fr;
+  gap: 0.25rem 1rem;
+  padding-block: 1.4rem;
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.schedule dt {
+  font-weight: 650;
+  color: var(--color-teal-strong);
+}
+
+.schedule dd {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.schedule dd span,
+.contact dt {
+  color: var(--color-ink-secondary);
+  font-size: 0.875rem;
+}
+
+.contact,
+.faq {
+  overflow-wrap: anywhere;
+}
+
+.inquiry form {
+  box-sizing: border-box;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.contact { grid-template-columns: minmax(0, 1fr); }
+
+.contact dl {
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.contact dd a,
+.faq p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 13.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 480px) {
+  .inquiry form {
+    padding: 1.25rem 1rem;
+  }
+
+  .schedule > div {
+    grid-template-columns: 1fr;
+    padding-block: 1rem;
+  }
+}

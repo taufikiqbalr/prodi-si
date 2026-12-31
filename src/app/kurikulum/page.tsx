@@ -11,19 +11,19 @@ import {
 import { SEMESTER_SUMMARY } from '@/data/courses';
 
 export const metadata: Metadata = {
-  title: 'Kurikulum OBE 2024 (Rev. 2026) & 53 RPKPS',
+  title: 'Kurikulum dan mata kuliah',
   description:
-    'Katalog interaktif 53 mata kuliah (147 SKS) lengkap dengan silabus RPKPS 16 pekan, 12 CPL, 20 Bahan Kajian, bobot penilaian OBE, dan unduhan resmi Google Drive Prodi S1 Sistem Informasi ITTS.',
+    'Jelajahi 53 mata kuliah S1 Sistem Informasi ITTS. Temukan prasyarat, jumlah SKS, rencana belajar mingguan, dan bobot penilaian di setiap semester.',
 };
 
 export default function KurikulumPage() {
   return (
     <>
       <PageBanner
-        crumb="Kurikulum & RPKPS"
-        eyebrow="Kriteria 6 LAM INFOKOM · Outcome-Based Education (OBE)"
-        title="Kurikulum 2024 (Penyesuaian 2026) & Katalog 53 RPKPS"
-        description="Struktur 147 SKS (53 mata kuliah: 123 SKS Teori & 24 SKS Praktikum) berbasis IS2020, CC2020, dan KKNI Level 6 yang diselaraskan penuh dengan Permendiktisaintek No. 39 Tahun 2025 (Semester 1 = 19 SKS, Semester 2 = 20 SKS)."
+        crumb="Kurikulum"
+        eyebrow="Kurikulum 2024 · Penyesuaian 2026"
+        title="Kurikulum Sistem Informasi"
+        description="Selama delapan semester, mahasiswa menempuh 53 mata kuliah dengan total 147 SKS. Porsinya terdiri dari 123 SKS teori dan 24 SKS praktikum."
         actions={
           <>
             <a
@@ -32,25 +32,44 @@ export default function KurikulumPage() {
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
             >
-              <span>Buku Kurikulum PDF</span>
+              <span>Buku kurikulum (PDF)</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
-            <a
-              href={DRIVE_LINKS.rpkpsRootFolder}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline btn-sm"
-            >
-              <span>Repositori 53 RPKPS Drive</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+            <a href="#struktur" className="btn btn-outline btn-sm">Tahapan studi</a>
           </>
         }
       />
 
-      {/* Ringkasan 4 Fase & Distribusi SKS */}
-      <section className="section band-ink">
+      <section className="section" id="katalog-mk" aria-labelledby="judul-katalog">
+        <div className="container">
+          <div className="editorial-head">
+            <div className="stack-xs">
+              <span className="kicker">Rencana perkuliahan</span>
+              <h2 id="judul-katalog">Daftar mata kuliah</h2>
+            </div>
+            <p className="text-sm text-secondary">
+              Pilih silabus untuk melihat materi tiap pekan, capaian pembelajaran, bobot penilaian,
+              dan referensi kuliah.
+            </p>
+          </div>
+          <CurriculumExplorer />
+        </div>
+      </section>
+
+      <section className="section band-ink" id="struktur">
         <div className="container stack-lg">
+          <div className="flex-wrap-gap justify-between">
+            <h2>Tahapan studi</h2>
+            <a
+              href={DRIVE_LINKS.rpkpsRootFolder}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline-ivory btn-sm"
+            >
+              <span>Semua dokumen RPKPS</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
           <div className="hairline-grid-4">
             {FASE_KURIKULUM.map((f, i) => (
               <article key={f.fase} className="stack-xs">
@@ -64,8 +83,8 @@ export default function KurikulumPage() {
                 >
                   {f.sks.split(' ')[0]} <span style={{ fontSize: '0.95rem', opacity: 0.72 }}>SKS</span>
                 </p>
-                <h2 style={{ fontSize: '1.15rem' }}>{f.fase}</h2>
-                <p className="text-xs lead-muted">{f.fokus}</p>
+                <h3 style={{ fontSize: '1.15rem' }}>{f.fase}</h3>
+                <p className="text-sm lead-muted">{f.fokus}</p>
               </article>
             ))}
           </div>
@@ -78,9 +97,7 @@ export default function KurikulumPage() {
               gap: '0.85rem',
             }}
           >
-            <span className="mono text-xs" style={{ color: 'oklch(0.8 0.095 80)' }}>
-              UNDUHAN LANGSUNG FOLDER RPKPS PDF PER SEMESTER (GOOGLE DRIVE RESMI · 53 DOCX + 53 PDF TERVERIFIKASI)
-            </span>
+            <h3>Folder RPKPS per semester (PDF)</h3>
             <div className="flex-wrap-gap">
               {SEMESTER_SUMMARY.map((s) => (
                 <a
@@ -91,7 +108,7 @@ export default function KurikulumPage() {
                   className="btn btn-outline-ivory btn-sm"
                 >
                   <span>
-                    Smt {s.semester} ({s.count} MK · {s.sksTotal} SKS)
+                    Semester {s.semester} · {s.sksTotal} SKS
                   </span>
                   <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
@@ -101,34 +118,17 @@ export default function KurikulumPage() {
         </div>
       </section>
 
-      {/* Katalog Interaktif 53 MK + Modal RPKPS */}
-      <section className="section" id="katalog-mk">
-        <div className="container">
-          <div className="editorial-head">
-            <div className="stack-xs">
-              <span className="kicker">Registrar Katalog · 53 Mata Kuliah</span>
-              <h2>Sebaran Mata Kuliah &amp; Inspektor RPKPS 16 Pekan</h2>
-            </div>
-            <p className="text-sm text-secondary">
-              Saring berdasarkan semester, capaian pembelajaran (CPL), praktikum, atau topik materi. Klik{' '}
-              <strong>Detail RPKPS</strong> untuk membuka lembar silabus 16 pekan lengkap.
-            </p>
-          </div>
-          <CurriculumExplorer />
-        </div>
-      </section>
-
       {/* 12 CPL */}
       <section className="section section-paper-alt defer-section" id="cpl">
         <div className="container">
           <div className="editorial-head">
             <div className="stack-xs">
-              <span className="kicker">Capaian Pembelajaran Lulusan · Tabel 5.7</span>
-              <h2>Dua Belas Capaian Pembelajaran Lulusan (CPL)</h2>
+              <span className="kicker">Kurikulum berbasis capaian (OBE)</span>
+              <h2>Capaian pembelajaran lulusan</h2>
             </div>
             <p className="text-sm text-secondary">
-              Mencakup dimensi Sikap, Pengetahuan, Keterampilan Umum, dan Keterampilan Khusus berbasis
-              SN-Dikti, IS2020, CC2020, COBIT/ITIL, serta University Value PRIMA.
+              Gunakan kode CPL pada filter mata kuliah untuk menemukan kelas yang melatih
+              kemampuan tertentu.
             </p>
           </div>
 
@@ -154,11 +154,11 @@ export default function KurikulumPage() {
         <div className="container stack-md">
           <div className="editorial-head" style={{ marginBlockEnd: '0.75rem' }}>
             <div className="stack-xs">
-              <span className="kicker">Body of Knowledge · Tabel 6.1</span>
-              <h2>Dua Puluh Bahan Kajian Sistem Informasi</h2>
+              <span className="kicker">Bidang keilmuan</span>
+              <h2>Bahan kajian</h2>
             </div>
             <p className="text-sm text-secondary">
-              Fondasi keilmuan utama dan pendukung yang dipetakan merata pada seluruh 53 mata kuliah.
+              Dua puluh bahan kajian ini menjadi dasar penyusunan mata kuliah Sistem Informasi.
             </p>
           </div>
 
