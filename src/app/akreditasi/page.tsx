@@ -16,6 +16,16 @@ export const metadata: Metadata = {
     'Portal transparansi 9 Kriteria LAM INFOKOM Instrumen 2.1, SK Akreditasi, SPMI siklus PPEPP, data baseline LKPS, dan pusat unduhan dokumen publik Prodi S1 Sistem Informasi ITTS.',
 };
 
+const indicators = [
+  ['dayaTampung', 'Daya tampung'],
+  ['pendaftar', 'Pendaftar'],
+  ['lulusSeleksi', 'Lulus seleksi'],
+  ['mabaReguler', 'Mahasiswa baru reguler'],
+  ['mabaTransfer', 'Mahasiswa baru transfer'],
+  ['aktifReguler', 'Mahasiswa aktif reguler'],
+  ['aktifTransfer', 'Mahasiswa aktif transfer'],
+] as const;
+
 export default function AkreditasiPage() {
   const criteriaAccordion: AccordionEntry[] = LAM_INFOKOM_CRITERIA.map((c, index) => ({
     id: `kriteria-${c.number}`,
@@ -213,53 +223,38 @@ export default function AkreditasiPage() {
         </div>
       </section>
 
-      {/* Baseline Mahasiswa LKPS */}
       <section className="section section-paper-alt defer-section" id="baseline-mahasiswa">
-        <div className="container stack-md">
-          <div className="editorial-head" style={{ marginBlockEnd: '0.75rem' }}>
-            <div className="stack-xs">
-              <span className="kicker">Kriteria 3 · Transparansi LKPS (Tabel 2.2)</span>
-              <h2>Data seleksi dan jumlah mahasiswa</h2>
-            </div>
-            <p className="text-sm text-secondary">
-              Peningkatan daya tampung (40 → 80) dan jumlah pendaftar (188 → 200) menjadi baseline
-              perencanaan sumber daya pembelajaran dan pembimbingan akademik.
+        <div className="container editorial-split">
+          <div className="stack-sm">
+            <span className="kicker">Kriteria 3 · LKPS Tabel 2.2</span>
+            <h2>Seleksi dan jumlah mahasiswa</h2>
+            <p className="text-secondary">
+              Daya tampung naik dari 40 menjadi 80 kursi. Pada periode yang sama,
+              jumlah pendaftar naik dari 188 menjadi 200 orang.
+            </p>
+            <p className="text-sm text-secondary" id="periode-lkps">
+              TS adalah tahun pelaporan, TS-1 adalah satu tahun sebelumnya.
+              Kolom total menjumlahkan kedua periode sesuai data LKPS.
             </p>
           </div>
-
-          <div
-            tabIndex={0}
-            role="region"
-            aria-labelledby="baseline-mhs-caption"
-            className="table-wrapper"
-          >
-            <table className="data-table stack-mobile">
-              <caption id="baseline-mhs-caption">
-                Baseline Seleksi &amp; Mahasiswa Aktif Program Studi S1 Sistem Informasi ITTS
+          <div className="table-wrapper">
+            <table className="data-table enrolment-table" aria-describedby="periode-lkps">
+              <caption className="visually-hidden" id="baseline-mhs-caption">
+                Seleksi dan mahasiswa aktif S1 Sistem Informasi ITTS per periode
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">Periode</th>
-                  <th scope="col">Daya Tampung</th>
-                  <th scope="col">Pendaftar</th>
-                  <th scope="col">Lulus Seleksi</th>
-                  <th scope="col">Maba Reguler</th>
-                  <th scope="col">Maba Transfer</th>
-                  <th scope="col">Aktif Reguler</th>
-                  <th scope="col">Aktif Transfer</th>
+                  <th scope="col">Indikator</th>
+                  {BASELINE_MAHASISWA.map(({ tahun }) => (
+                    <th scope="col" key={tahun} title={tahun}>{tahun.split(' ')[0]}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {BASELINE_MAHASISWA.map((row) => (
-                  <tr key={row.tahun}>
-                    <th scope="row">{row.tahun}</th>
-                    <td data-label="Daya Tampung" className="mono">{row.dayaTampung}</td>
-                    <td data-label="Pendaftar" className="mono">{row.pendaftar}</td>
-                    <td data-label="Lulus Seleksi" className="mono">{row.lulusSeleksi}</td>
-                    <td data-label="Maba Reguler" className="mono">{row.mabaReguler}</td>
-                    <td data-label="Maba Transfer" className="mono">{row.mabaTransfer}</td>
-                    <td data-label="Aktif Reguler" className="mono">{row.aktifReguler}</td>
-                    <td data-label="Aktif Transfer" className="mono">{row.aktifTransfer}</td>
+                {indicators.map(([field, name]) => (
+                  <tr key={field}>
+                    <th scope="row">{name}</th>
+                    {BASELINE_MAHASISWA.map(row => <td key={row.tahun}>{row[field]}</td>)}
                   </tr>
                 ))}
               </tbody>

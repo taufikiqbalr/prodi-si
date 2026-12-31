@@ -23,7 +23,6 @@ export default function DosenPage() {
     <>
       <PageBanner
         crumb="Dosen"
-        eyebrow="Sistem Informasi ITTS"
         title="Direktori dosen"
         description="Kenali para pengajar, temukan dosen yang menekuni topik pilihanmu, atau buka rencana perkuliahan dari profil mereka."
         actions={

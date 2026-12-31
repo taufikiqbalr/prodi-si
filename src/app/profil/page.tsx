@@ -65,7 +65,7 @@ export default function ProfilPage() {
         crumb="Profil"
         eyebrow="Fakultas Ilmu Komputer"
         title="Profil program studi"
-        description="Kenali sejarah S1 Sistem Informasi ITTS, visi dan misi program studi, para pengelola, serta fasilitas belajar di kampus BSD."
+        description="Program S1 Sistem Informasi di kampus BSD memadukan teknologi, analisis data, dan proses bisnis."
         actions={
           <>
             <a
@@ -90,7 +90,6 @@ export default function ProfilPage() {
         <div className="container editorial-split-wide">
           <div className="stack-md">
             <div className="stack-xs">
-              <span className="kicker">S1 Sistem Informasi</span>
               <h2>Sejarah dan identitas</h2>
               <p className="text-sm text-secondary">
                 Program Studi S1 Sistem Informasi berdiri berdasarkan Keputusan Menteri Riset, Teknologi,
@@ -105,14 +104,14 @@ export default function ProfilPage() {
               aria-labelledby="identitas-table-caption"
               className="table-wrapper"
             >
-              <table className="data-table stack-mobile">
-                <caption id="identitas-table-caption">
+              <table className="data-table stack-mobile identity-table">
+                <caption id="identitas-table-caption" className="visually-hidden">
                   Identitas Resmi Program Studi S1 Sistem Informasi ITTS
                 </caption>
                 <thead>
                   <tr>
-                    <th scope="col" style={{ inlineSize: '36%' }}>Komponen</th>
-                    <th scope="col">Uraian Resmi</th>
+                    <th scope="col">Identitas program studi</th>
+                    <th scope="col">Keterangan</th>
                   </tr>
                 </thead>
                 <tbody>

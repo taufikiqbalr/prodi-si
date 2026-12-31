@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Mail } from 'lucide-react';
-import { EXPERTISE_GROUPS, LECTURERS } from '@/data/lecturers';
+import { ArrowRight, ChevronDown, Mail } from 'lucide-react';
+import { EXPERTISE_GROUPS, LECTURERS, type Lecturer } from '@/data/lecturers';
 import { DirectoryFilters, matchesQuery, useDirectoryFilters } from './DirectoryFilters';
 import styles from './DirectoryFilters.module.css';
 
@@ -16,14 +16,89 @@ const selectors = [
   { key: 'kelompok', label: 'Keahlian', all: 'Semua kelompok', options: groups },
 ];
 
-function initials(name: string) {
-  const parts = name.replace(/^(?:(?:Dr|Ir|Prof)\.\s*)+/i, '').split(',')[0].trim().split(/\s+/);
-  return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? parts[0]?.[1] ?? '')).toUpperCase();
-}
-
 interface DirectoryProps {
   courses: Record<string, string>;
   researchers: string[];
+}
+
+interface ProfileProps {
+  lecturer: Lecturer;
+  courses: DirectoryProps['courses'];
+  hasResearch: boolean;
+  onlyResult: boolean;
+}
+
+function Profile({ lecturer, courses, hasResearch, onlyResult }: ProfileProps) {
+  const [name, ...degrees] = lecturer.name.split(', ');
+
+  return (
+    <article id={lecturer.id} className={styles.profile}>
+      <details open={onlyResult}>
+        <summary
+          className={styles.person}
+          aria-labelledby={`${lecturer.id}-name`}
+          aria-describedby={`${lecturer.id}-role ${lecturer.id}-field`}
+        >
+          <h3 id={`${lecturer.id}-name`}>
+            {name}{degrees.length > 0 && <span>, {degrees.join(', ')}</span>}
+          </h3>
+          <span id={`${lecturer.id}-role`} className={styles.role}>{lecturer.role}</span>
+          <span id={`${lecturer.id}-field`} className={styles.field}>{lecturer.expertiseGroup}</span>
+          <span className={styles.toggle} aria-hidden="true">
+            <span>Profil</span>
+            <ChevronDown size={20} />
+          </span>
+        </summary>
+        <div className={styles.profileBody}>
+          <div>
+            <h4>Identitas dosen</h4>
+            <p className={styles.identifier}>
+              {/^[0-9]+$/.test(lecturer.nuptk) ? `NUPTK ${lecturer.nuptk}` : lecturer.nuptk}
+            </p>
+            {lecturer.nidn && <p className={styles.identifier}>NIDN {lecturer.nidn}</p>}
+            {lecturer.email && (
+              <a href={`mailto:${lecturer.email}`} className="editorial-link">
+                <Mail size={16} aria-hidden="true" />
+                {lecturer.email}
+              </a>
+            )}
+          </div>
+          <div>
+            <h4>Bidang keahlian</h4>
+            <ul className={styles.specialties}>
+              {lecturer.specialties.map((topic) => <li key={topic}>{topic}</li>)}
+            </ul>
+            {hasResearch && (
+              <Link
+                href={`/riset-pkm?q=${encodeURIComponent(name)}#pkm`}
+                className="editorial-link"
+                aria-label={`Riset dan kegiatan ${lecturer.name}`}
+              >
+                Riset dan kegiatan
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+          <div>
+            <h4>Mata kuliah &amp; kegiatan ({lecturer.coursesTaught.length})</h4>
+            <ul className={styles.courses}>
+              {lecturer.coursesTaught.map((code) => (
+                <li key={code}>
+                  {courses[code] ? (
+                    <Link href={`/kurikulum?mk=${code}`} prefetch={false}>
+                      <span className="mono">{code}</span>
+                      <span>{courses[code]}</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  ) : code}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </details>
+    </article>
+  );
 }
 
 export function LecturerDirectory({ courses, researchers }: DirectoryProps) {
@@ -43,78 +118,36 @@ export function LecturerDirectory({ courses, researchers }: DirectoryProps) {
   });
 
   return (
-    <div className="stack-md">
+    <div>
       <h2 className="visually-hidden">Dosen dan pimpinan fakultas</h2>
       <DirectoryFilters
         {...filters}
         values={{ ...filters.values, q: query }}
         label="Cari dosen"
         hint="Nama, bidang, atau kode MK"
-        result={`${filtered.length} dari ${LECTURERS.length} profil`}
-        empty={filtered.length === 0}
+        count={filtered.length}
+        total={LECTURERS.length}
+        noun="dosen"
       />
 
-      {filtered.length > 0 && (
-        <div className="editorial-list">
-          {filtered.map((lecturer) => (
-            <div key={lecturer.id} className="cq-card-wrap">
-              <article className="faculty-entry" id={lecturer.id}>
-                <div className="monogram-seal" aria-hidden="true">
-                  {initials(lecturer.name)}
-                </div>
-                <div className="stack-xs">
-                  <span className={`text-xs ${styles.topic}`}>{lecturer.homebase}</span>
-                  <h3>{lecturer.name}</h3>
-                  <p className="text-sm text-secondary">{lecturer.role}</p>
-                  <p className="mono text-xs text-muted">
-                    {/^[0-9]+$/.test(lecturer.nuptk) ? `NUPTK ${lecturer.nuptk}` : lecturer.nuptk}
-                    {lecturer.nidn && ` · NIDN ${lecturer.nidn}`}
-                  </p>
-                  {lecturer.email && (
-                    <div>
-                      <a href={`mailto:${lecturer.email}`} className="editorial-link">
-                        <Mail size={14} aria-hidden="true" />
-                        {lecturer.email}
-                      </a>
-                    </div>
-                  )}
-                </div>
-                <div className="stack-xs">
-                  <strong className="text-sm">{lecturer.expertiseGroup}</strong>
-                  <p className="text-sm text-secondary">{lecturer.specialties.join(' · ')}</p>
-                  <details className={`text-sm ${styles.courses}`}>
-                    <summary>Mata kuliah &amp; kegiatan ({lecturer.coursesTaught.length})</summary>
-                    <ul>
-                      {lecturer.coursesTaught.map((code) => (
-                        <li key={code}>
-                          {courses[code] ? (
-                            <Link href={`/kurikulum?mk=${code}`} prefetch={false}>
-                              <span className="mono text-xs">{code}</span>
-                              <span>{courses[code]} <ArrowRight size={12} aria-hidden="true" /></span>
-                            </Link>
-                          ) : code}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                  {researchers.includes(lecturer.id) && (
-                    <div>
-                      <Link
-                        href={`/riset-pkm?q=${encodeURIComponent(lecturer.name.split(',')[0])}#pkm`}
-                        className="editorial-link"
-                        aria-label={`Riset dan kegiatan ${lecturer.name}`}
-                      >
-                        Riset dan kegiatan
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              </article>
-            </div>
-          ))}
-        </div>
-      )}
+      {units.map(({ value, label }) => {
+        const members = filtered.filter((lecturer) => lecturer.homebase === label);
+        if (!members.length) return null;
+        return (
+          <section key={value} className={styles.group} aria-label={label}>
+            <h2 className={styles.unit}>{label}</h2>
+            {members.map((lecturer) => (
+              <Profile
+                key={lecturer.id}
+                lecturer={lecturer}
+                courses={courses}
+                hasResearch={researchers.includes(lecturer.id)}
+                onlyResult={filtered.length === 1}
+              />
+            ))}
+          </section>
+        );
+      })}
     </div>
   );
 }

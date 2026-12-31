@@ -7,12 +7,19 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { searchIndex } from '@/data/search';
 import { SITE_INFO } from '@/data/site';
 
+const sourceSans = localFont({
+  src: './fonts/source-sans-3-latin-wght-normal.woff2',
+  weight: '200 900',
+  variable: '--font-source-sans',
+});
+
 const newsreader = localFont({
   src: [
     { path: './fonts/newsreader-latin-wght-normal.woff2', weight: '200 800', style: 'normal' },
     { path: './fonts/newsreader-latin-wght-italic.woff2', weight: '200 800', style: 'italic' },
   ],
   variable: '--font-newsreader',
+  preload: false,
   adjustFontFallback: 'Times New Roman',
 });
 
@@ -95,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${newsreader.variable} ${jakarta.variable} ${plexMono.variable}`}
+      className={`${sourceSans.variable} ${newsreader.variable} ${jakarta.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

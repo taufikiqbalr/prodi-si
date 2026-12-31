@@ -54,41 +54,39 @@
 
 .copy { margin-block: auto; }
 .label {
-  display: flex;
-  align-items: center;
-  gap: .95rem;
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .17em;
-  text-transform: uppercase;
-}
-.label::before {
-  content: '';
-  width: 2.8rem;
-  height: 3px;
-  background: var(--itts-aqua);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--itts-ice);
 }
 
 .hero h1 {
-  margin: clamp(1.75rem, 2.25vw, 2rem) 0 1.1rem;
-  font-size: clamp(5rem, 7.95vw, 8.1rem);
-  line-height: .88;
-  letter-spacing: -.045em;
-  font-weight: 500;
+  margin: 1rem 0 1.4rem -.04em;
+  font-size: min(7vw, 6.9rem);
+  line-height: 1.04;
+  letter-spacing: -.052em;
+  font-weight: 800;
   color: white;
 }
-
+.hero h1 span { position: relative; }
+.hero h1 svg {
+  position: absolute;
+  width: .6em;
+  top: -.08em;
+  left: calc(100% + .09em);
+  color: var(--itts-gold);
+}
 .hero h1 em {
   display: block;
+  font-style: normal;
   color: var(--itts-ice);
-  font-weight: 400;
-  letter-spacing: -.045em;
+  font-weight: 700;
+  letter-spacing: -.052em;
 }
 
 .copy p {
   max-width: min(28rem, 35vw);
-  font-size: clamp(1rem, 1.22vw, 1.17rem);
-  line-height: 1.7;
+  font-size: clamp(1.06rem, 1.4vw, 1.27rem);
+  line-height: 1.53;
   color: #eef5fa;
 }
 
@@ -147,8 +145,8 @@
   .poster { width: 162%; left: 52%; }
   .copy p { max-width: 38vw; }
   .actions { gap: .6rem; }
-  .actions a { padding-inline: .9rem; font-size: .82rem; gap: .65rem; }
-  .hero h1 { font-size: 7.9vw; }
+  .actions a { padding-inline: .9rem; font-size: .935rem; gap: .65rem; }
+  .hero h1 { font-size: 7vw; }
 }
 @media (min-width: 761px) and (max-width: 910px) {
   .frame { min-height: 30rem; padding-block: 2.5rem 1.4rem; }
@@ -165,18 +163,17 @@
   }
   .poster { width: 108%; left: 52%; }
   .frame { min-height: 0; padding-block: 2.6rem 1.2rem; }
-  .label { font-size: .68rem; gap: .7rem; }
-  .label::before { width: 2rem; height: 2px; }
-  .hero h1 { font-size: clamp(3.2rem, 15.6vw, 5.2rem); margin: 1.3rem 0 .85rem; line-height: .92; }
-  .copy p { max-width: 31rem; font-size: .955rem; line-height: 1.65; min-height: 4.95em; }
+  .label { font-size: .97rem; }
+  .hero h1 { font-size: clamp(2.95rem, 14.8vw, 5.2rem); margin: .5rem 0 1rem; line-height: 1.04; }
+  .copy p { max-width: 31rem; font-size: 1.075rem; line-height: 1.48; min-height: 4.44em; }
   .actions { margin-top: 1.4rem; gap: .6rem; }
-  .actions a { font-size: .82rem; min-height: 46px; padding-inline: 1rem; gap: .7rem; }
+  .actions a { font-size: .955rem; min-height: 46px; padding-inline: 1rem; gap: .7rem; }
   .controls { margin-top: 1.25rem; }
   .arrows { gap: .5rem; }
   .arrows button { width: 42px; height: 42px; }
   .indicator button { width: 1.8rem; }
 }
 @media (max-width: 365px) {
-  .actions a { padding-inline: .65rem; gap: .4rem; font-size: .76rem; }
+  .actions a { padding-inline: .65rem; gap: .4rem; font-size: .89rem; }
   .indicator button { width: 1.4rem; }
 }

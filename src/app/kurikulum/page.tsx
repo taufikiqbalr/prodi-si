@@ -23,7 +23,7 @@ export default function KurikulumPage() {
         crumb="Kurikulum"
         eyebrow="Kurikulum 2024 · Penyesuaian 2026"
         title="Kurikulum Sistem Informasi"
-        description="Selama delapan semester, mahasiswa menempuh 53 mata kuliah dengan total 147 SKS. Porsinya terdiri dari 123 SKS teori dan 24 SKS praktikum."
+        description="Dalam 8 semester, kamu akan menempuh 53 mata kuliah dengan total 147 SKS, terdiri dari 123 SKS teori dan 24 SKS praktikum."
         actions={
           <>
             <a
@@ -44,12 +44,10 @@ export default function KurikulumPage() {
         <div className="container">
           <div className="editorial-head">
             <div className="stack-xs">
-              <span className="kicker">Rencana perkuliahan</span>
               <h2 id="judul-katalog">Daftar mata kuliah</h2>
             </div>
             <p className="text-sm text-secondary">
-              Pilih silabus untuk melihat materi tiap pekan, capaian pembelajaran, bobot penilaian,
-              dan referensi kuliah.
+              Buka silabus untuk melihat materi mingguan dan bobot penilaian.
             </p>
           </div>
           <CurriculumExplorer />
@@ -74,11 +72,11 @@ export default function KurikulumPage() {
             {FASE_KURIKULUM.map((f, i) => (
               <article key={f.fase} className="stack-xs">
                 <div className="flex-wrap-gap justify-between">
-                  <span className="index-num">FASE 0{i + 1}</span>
+                  <span className="index-num">Tahap {i + 1}</span>
                   <span className="mono text-xs lead-muted">{f.semester}</span>
                 </div>
                 <p
-                  className="serif"
+                  className="semester-credits"
                   style={{ fontSize: 'clamp(1.6rem, 1.25rem + 0.9vw, 2.2rem)', color: 'var(--band-ivory)', lineHeight: 1.15 }}
                 >
                   {f.sks.split(' ')[0]} <span style={{ fontSize: '0.95rem', opacity: 0.72 }}>SKS</span>
@@ -97,8 +95,8 @@ export default function KurikulumPage() {
               gap: '0.85rem',
             }}
           >
-            <h3>Folder RPKPS per semester (PDF)</h3>
-            <div className="flex-wrap-gap">
+            <h3>Silabus per semester (PDF)</h3>
+            <div className="semester-links">
               {SEMESTER_SUMMARY.map((s) => (
                 <a
                   key={s.semester}
@@ -168,14 +166,14 @@ export default function KurikulumPage() {
             aria-labelledby="bk-table-caption"
             className="table-wrapper"
           >
-            <table className="data-table stack-mobile">
-              <caption id="bk-table-caption">
+            <table className="data-table subjects-table">
+              <caption id="bk-table-caption" className="visually-hidden">
                 Daftar 20 Bahan Kajian Kurikulum 2024 S1 Sistem Informasi ITTS
               </caption>
               <thead>
                 <tr>
                   <th scope="col">Kode</th>
-                  <th scope="col">Bahan Kajian</th>
+                  <th scope="col">Bahan kajian</th>
                   <th scope="col">Kategori</th>
                   <th scope="col">Deskripsi</th>
                   <th scope="col">Acuan</th>
@@ -184,19 +182,19 @@ export default function KurikulumPage() {
               <tbody>
                 {BAHAN_KAJIAN.map((bk) => (
                   <tr key={bk.code}>
-                    <th scope="row" className="mono" style={{ color: 'var(--color-teal-strong)' }}>
+                    <th scope="row">
                       {bk.code}
                     </th>
                     <td data-label="Bahan Kajian">
-                      <strong className="serif" style={{ fontSize: '1rem' }}>{bk.name}</strong>
+                      <strong>{bk.name}</strong>
                     </td>
-                    <td data-label="Kategori" className="mono text-xs">
+                    <td data-label="Kategori">
                       {bk.kategori}
                     </td>
                     <td data-label="Deskripsi" className="text-sm text-secondary">
                       {bk.description}
                     </td>
-                    <td data-label="Acuan" className="mono text-xs text-muted">
+                    <td data-label="Acuan">
                       {bk.acuan}
                     </td>
                   </tr>

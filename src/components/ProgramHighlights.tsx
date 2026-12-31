@@ -11,9 +11,9 @@ const highlights = [
     alt: 'Dua mahasiswa berjaket biru toska dengan lengan putih di depan gedung ITTS, dari poster PMB @ittstangsel',
     label: 'Program Sarjana (S1)',
     title: 'Sistem', emphasis: 'Informasi',
-    summary: 'Pelajari cara merancang aplikasi, mengolah data, dan memahami proses bisnis di Institut Teknologi Tangerang Selatan.',
-    primary: ['Lihat Kurikulum', '/kurikulum'],
-    secondary: ['Profil Prodi', '/profil'],
+    summary: 'Di S1 Sistem Informasi ITTS, kamu belajar bikin aplikasi, membaca pola dari data, dan merancang bisnis digital.',
+    primary: ['Cari minatmu', '#karier'],
+    secondary: ['Lihat kurikulum', '/kurikulum'],
   },
   {
     photo: 'itts-laboratorium',
@@ -64,7 +64,16 @@ export function ProgramHighlights() {
       <div className={'container ' + styles.frame}>
         <div className={styles.copy} aria-live="polite" aria-atomic="true">
           <span className={styles.label}>{current.label}</span>
-          <h1 id="main-content" tabIndex={-1}>{current.title} <em>{current.emphasis}</em></h1>
+          <h1 id="main-content" tabIndex={-1}>
+              <span>{current.title}
+                {slide === 0 && (
+                  <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round">
+                    <path d="M7 36 13 9M24 42Q34 29 50 17M32 56 58 52" />
+                  </svg>
+                )}
+              </span>{' '}
+              <em>{current.emphasis}</em>
+            </h1>
           <p>{current.summary}</p>
           <div className={styles.actions}>
             <Link href={current.primary[1]} className="btn">

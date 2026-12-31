@@ -29,10 +29,10 @@ Perintah `lint` menjalankan pemeriksaan tipe TypeScript. Periksa situs di [local
 - `src/data/courses.json` memuat perincian 53 mata kuliah. Gunakan kode unik dan pastikan jumlah SKS serta pemetaan semester konsisten dengan dokumen prodi.
 - `src/data/lecturers.ts`, `research.ts`, dan `accreditation.ts` memuat data dosen, kegiatan dan akreditasi. Pertahankan ID ketika menyunting judul atau nama agar tautan lama tetap berlaku.
 - `src/data/navigation.ts` dan `src/data/search.ts` mengatur navigasi serta indeks pencarian. Data pencarian disusun saat build. Tekan **Ctrl K** atau **⌘ K** untuk membuka pencarian.
-- `src/app/page.tsx` mengatur daftar bidang dan pilihan kegiatan. Sesuaikan kode mata kuliah dan ID riset di sana jika data sumber berganti.
+- `src/app/page.tsx` memetakan aktivitas ke contoh proyek, kode mata kuliah, dan profil lulusan. `ProjectPicker` membuka pilihan dari tautan seperti `/?proyek=data#karier`. Sesuaikan kode mata kuliah, profil, dan ID riset di sana jika sumbernya berganti.
 - `src/app/layanan/page.tsx` berisi jadwal kelas, lokasi, tautan pendaftaran, dan FAQ. Cocokkan jadwal dengan [informasi ITTS](https://itts.ac.id/faq) sebelum publikasi.
 - `src/components/StakeholderForm.tsx` menyiapkan draf lewat `mailto:` atau salin pesan. Draf berada di memori halaman hingga dimuat ulang. Pengguna mengirim pesan dari aplikasi emailnya. Situs tidak menyimpan tanggapan, mengirim email dari server, ataupun merekam hasil survei.
-- [Panduan gambar](docs/gambar.md) mencatat sumber Instagram, dokumentasi kampus, dan palet warna. Font lokal Newsreader, Plus Jakarta Sans, dan IBM Plex Mono dari Fontsource beserta lisensinya ada di `src/app/fonts`.
+- [Panduan gambar](docs/gambar.md) mencatat sumber Instagram, dokumentasi kampus, dan palet warna. Teks dan tabel memakai Source Sans 3 dari `@fontsource-variable/source-sans-3` versi 6.0.2. Plus Jakarta Sans dipakai untuk judul dan navigasi, Newsreader untuk kutipan, dan IBM Plex Mono untuk kode. Semua font dan lisensinya tersedia di `src/app/fonts`.
 
 ## Pemeriksaan sebelum publikasi
 

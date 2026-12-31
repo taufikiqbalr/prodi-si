@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 280" fill="none">
+  <title>Sketsa fasad Institut Teknologi Tangerang Selatan</title>
+  <defs>
+    <linearGradient id="pane" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#8ad5d5"/><stop offset="1" stop-color="#d3fbff"/>
+    </linearGradient>
+    <pattern id="columns" width="23" height="56" patternUnits="userSpaceOnUse">
+      <path fill="#78c4d5" d="M0 0h23v56H0z"/><path d="M1 56V0" stroke="#146490" stroke-width="2"/>
+    </pattern>
+    <clipPath id="windows"><path d="M53 143 575 14v139L53 222Z"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M4 197h15v-21h42v-9h22v120H4" stroke="#66aebc"/>
+    <path d="M32 151 53 143v146H32z" fill="#4ca2bb" stroke="#146490"/>
+    <path d="m40 149 5 131m-10-91 17-4m-18 42 18-3" stroke="#17668b"/>
+    <path d="M53 143 575 14v139L53 222Z" fill="url(#pane)" stroke="#12618f" stroke-width="2"/>
+    <g clip-path="url(#windows)" stroke="#177697">
+      <path d="M0 165 580 28M0 177 580 46M0 188 580 64M0 199 580 82M0 209 580 100M0 219 580 118M0 229 580 136" stroke-width="1.2"/>
+      <path d="M67 125v110m14-114v114m15-114v114m15-120v120m15-125v125m16-130v130m17-136v136m17-145v145m18-145v145m18-152v152m20-161v161m20-161v161m21-168v168m22-180v180m22-185v185m24-200v200m25-205v205m26-215v215m27-218v218m28-222v222M476 0v220M507 0v220M539 0v220"/>
+      <path d="M118 227 268 73l47-4-150 153zm191-40L509-5l32 4-172 181zm-97 22L374 53l25-12-156 165z" fill="white" opacity=".5" stroke="none"/>
+      <path d="m55 152 524-128M25 223l555-78" stroke-width="3"/>
+      <path d="M91 208v-18h17v-5h24v-35h10v20h18v-11h9v46m111-23v-24h8v-14h20v23h12v-37h16v-7h8v52m46-11v-38h19V95h30v21h38v30h23v10" stroke="none" fill="#117c96" opacity=".3"/>
+    </g>
+    <g stroke="#125982" stroke-width="1.5">
+      <path d="m14 151 559-142 13 4L29 157z" fill="#5eb7ca"/>
+      <path d="M29 157 586 13v7L29 161z" fill="#165779"/>
+      <path d="M83 191 575 96M83 195 575 101" opacity=".45"/>
+      <path d="M53 222 575 153v145H53z" fill="url(#columns)"/>
+      <path d="M53 222 575 153v44L53 246z" fill="#fbfdfc"/>
+      <path d="M53 221 575 151v4L53 225z" fill="#fd994e" stroke="#d07a45"/>
+      <path d="M52 244 575 196v6L52 247z" fill="#329bb0"/>
+      <path d="M123 216 210 204l-29 28-56 5z" fill="#f19b58" stroke="#cb7435"/>
+      <path d="M123 237v60h13v-62m65-7v61h12v-60m180-17v90h16v-91m121-13v100h18V198" fill="#e4f6f6"/>
+      <path d="m138 239 163-16 123 18-185 15z" fill="#ccedf0"/>
+      <path d="m138 239 101 17v9l-101-19z" fill="#6bb6c8"/>
+      <path d="m239 256 185-15v10l-185 14z" fill="#fff"/>
+      <path d="M166 251v37h8v-35m62 11v31h12v-31m142-10v32h13v-33" fill="#ecfeff"/>
+      <path d="M102 225h-3m80-15v20m32-26v26m28-30v28m35-33v29m45-33v30m47-37v34m53-41v36m63-44v38m58-46v40" opacity=".4"/>
+    </g>
+    <path d="M9 287v-41m-4 16 4 7 9-19m5 37v-35l5-9m22 44-7-31 17-26m-16 31-11-22m33 48-2-22 24-20" stroke="#0c7f88" stroke-width="2"/>
+    <path d="M3 258Q-3 212 49 222q22 3 20 20 9-6 22 6t-12 16l-8 12-23 4q-8-22-24-9Z" fill="#52bbbb" opacity=".7"/>
+  </g>
+</svg>

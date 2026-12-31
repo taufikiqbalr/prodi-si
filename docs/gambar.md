@@ -28,6 +28,10 @@ Sampel diambil dari dua poster tersebut serta [materi webinar @ittstangsel](http
 | `#FFC442` | Kuning hangat untuk tombol utama beranda |
 | `#00767E` | Varian toska lebih gelap untuk kontras teks putih pada tombol |
 
+## Sketsa gedung
+
+`fasad-itts.svg` adalah ilustrasi vektor untuk kepala halaman dalam. Pola jendela, garis jingga, dan kanopinya mengacu pada gedung di poster ICAICST.
+
 ## Ilustrasi editorial
 
 Ilustrasi analitik, literasi, dan komunitas dibuat dengan ImageGen bawaan untuk pengantar artikel. Gambar ini bersifat ilustratif, terpisah dari dokumentasi kampus.

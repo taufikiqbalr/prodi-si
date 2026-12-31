@@ -16,7 +16,6 @@ export default function RisetPkmPage() {
     <>
       <PageBanner
         crumb="Riset & PkM"
-        eyebrow="Sistem Informasi ITTS"
         title="Riset & pengabdian masyarakat"
         description="Dari prediksi risiko akademik hingga pelatihan literasi data, telusuri karya dosen dan mahasiswa bersama mitra dan komunitas."
         actions={

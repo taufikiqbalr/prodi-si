@@ -110,7 +110,6 @@ export default function LayananPage() {
     <>
       <PageBanner
         crumb="Layanan"
-        eyebrow="S1 Sistem Informasi"
         title="Pendaftaran dan layanan akademik"
         description="Pilih jadwal kuliah, cari dokumen untuk semester ini, atau hubungi program studi."
         actions={

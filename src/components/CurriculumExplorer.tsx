@@ -2,19 +2,10 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Copy, X } from 'lucide-react';
+import { ArrowDownWideNarrow, ArrowUpRight, ChevronLeft, ChevronRight, Copy, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { COURSES, SEMESTER_SUMMARY } from '@/data/courses';
 import { CPL_LIST, DRIVE_LINKS } from '@/data/site';
 import styles from './CurriculumExplorer.module.css';
-
-const WEIGHT_COLORS = [
-  'oklch(0.41 0.082 186)',
-  'oklch(0.28 0.055 252)',
-  'oklch(0.58 0.095 76)',
-  'oklch(0.48 0.08 158)',
-  'oklch(0.54 0.05 235)',
-  'oklch(0.58 0.10 32)',
-];
 
 function normalize(text: string) {
   return text.toLowerCase()
@@ -35,11 +26,43 @@ const catalog = COURSES.map((course) => ({
 
 const PAGE_SIZE = 10;
 
+function openCourse(code: string) {
+  const url = new URL(location.href);
+  url.searchParams.set('mk', code);
+  history.pushState({ fromCatalog: true }, '', url);
+}
+
+// Keep non-course conditions (e.g. the minimum number of credits) verbatim.
+const courseNames = new Map(COURSES.map(({ kode, nama }) => [kode, nama]));
+function Prerequisites({ text }: { text: string }) {
+  return text.split(/(\bSI\d+\b)/).map((part, i) => {
+    const title = courseNames.get(part);
+    if (!title) return part;
+    return (
+      <a
+        key={i}
+        href={`/kurikulum?mk=${part}`}
+        aria-label={`Silabus prasyarat ${part} ${title}`}
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          openCourse(part);
+        }}
+      >
+        {part}
+      </a>
+    );
+  });
+}
+
 export function CurriculumExplorer() {
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [semester, setSemester] = useState('');
   const [cpl, setCpl] = useState('');
   const [onlyPrak, setOnlyPrak] = useState(false);
   const [query, setQuery] = useState('');
+  const [order, setOrder] = useState('');
   const [page, setPage] = useState(0);
   const results = useRef<HTMLDivElement>(null);
   const activeCpl = CPL_LIST.find((item) => item.code === cpl);
@@ -56,13 +79,18 @@ export function CurriculumExplorer() {
       // Match word starts so "ERP" does not pick up "terpadu" or "enterprise".
       return searchText.includes(' ' + q) || terms.every((term) => (' ' + title).includes(' ' + term));
     });
-    if (q) {
+    if (order === 'name') {
+      matches.sort((a, b) => a.title.localeCompare(b.title, 'id'));
+    } else if (order === 'credits') {
+      matches.sort((a, b) => b.course.sksTotal - a.course.sksTotal);
+    } else if (q) {
       const rank = (title: string) => title === q ? 0 : title.includes(q) ? 1 : 2;
       matches.sort((a, b) => rank(a.title) - rank(b.title));
     }
     return matches.map(({ course }) => course);
-  }, [semester, cpl, onlyPrak, query]);
+  }, [semester, cpl, onlyPrak, query, order]);
 
+  const filterCount = [semester, cpl, onlyPrak].filter(Boolean).length;
   const totalSks = filtered.reduce((sum, c) => sum + c.sksTotal, 0);
   const start = page * PAGE_SIZE;
   const visible = filtered.slice(start, start + PAGE_SIZE);
@@ -73,6 +101,7 @@ export function CurriculumExplorer() {
     setCpl('');
     setOnlyPrak(false);
     setQuery('');
+    setOrder('');
     setPage(0);
     document.getElementById('course-search')?.focus();
   }
@@ -89,53 +118,68 @@ export function CurriculumExplorer() {
         <div className={styles.filters}>
           <div className="form-field">
             <label htmlFor="course-search" className="form-label">Kode, nama, atau topik</label>
-            <input
-              id="course-search"
-              type="search"
-              className="form-control"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="SI210, basis data, ERP…"
-              autoCorrect="off"
-              spellCheck={false}
-            />
+            <div className={styles.search}>
+              <Search size={18} aria-hidden="true" />
+              <input
+                id="course-search"
+                type="search"
+                className="form-control"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Cari mata kuliah"
+                autoCorrect="off"
+                spellCheck={false}
+              />
+            </div>
           </div>
-          <div className="form-field">
-            <label htmlFor="semester-filter" className="form-label">Semester</label>
-            <select
-              id="semester-filter"
-              className="form-control"
-              value={semester}
-              onChange={(e) => setSemester(e.target.value)}
-            >
-              <option value="">Semua semester</option>
-              {SEMESTER_SUMMARY.map((s) => (
-                <option key={s.semester} value={s.semester}>Semester {s.semester} · {s.sksTotal} SKS</option>
-              ))}
-            </select>
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-expanded={filtersOpen}
+            aria-controls="course-filters"
+            onClick={() => setFiltersOpen(value => !value)}
+          >
+            <SlidersHorizontal aria-hidden="true" size={17} />
+            Filter{filterCount > 0 ? ' (' + filterCount + ')' : ''}
+          </button>
+          <div className={styles.additional} id="course-filters" data-expanded={filtersOpen}>
+            <div className="form-field">
+              <label htmlFor="semester-filter" className="form-label">Semester</label>
+              <select
+                id="semester-filter"
+                className="form-control"
+                value={semester}
+                onChange={(e) => setSemester(e.target.value)}
+              >
+                <option value="">Semua semester</option>
+                {SEMESTER_SUMMARY.map((s) => (
+                  <option key={s.semester} value={s.semester}>Semester {s.semester} · {s.sksTotal} SKS</option>
+                ))}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="cpl-filter" className="form-label">Capaian lulusan (CPL)</label>
+              <select
+                id="cpl-filter"
+                className="form-control"
+                value={cpl}
+                onChange={(e) => setCpl(e.target.value)}
+              >
+                <option value="">Semua CPL</option>
+                {CPL_LIST.map((item) => (
+                  <option key={item.code} value={item.code}>{item.code} — {item.aspek}</option>
+                ))}
+              </select>
+            </div>
+            <label className="radio-option text-sm">
+              <input
+                type="checkbox"
+                checked={onlyPrak}
+                onChange={(e) => setOnlyPrak(e.target.checked)}
+              />
+              Ada praktikum
+            </label>
           </div>
-          <div className="form-field">
-            <label htmlFor="cpl-filter" className="form-label">Capaian lulusan (CPL)</label>
-            <select
-              id="cpl-filter"
-              className="form-control"
-              value={cpl}
-              onChange={(e) => setCpl(e.target.value)}
-            >
-              <option value="">Semua CPL</option>
-              {CPL_LIST.map((item) => (
-                <option key={item.code} value={item.code}>{item.code} — {item.aspek}</option>
-              ))}
-            </select>
-          </div>
-          <label className="radio-option text-sm">
-            <input
-              type="checkbox"
-              checked={onlyPrak}
-              onChange={(e) => setOnlyPrak(e.target.checked)}
-            />
-            Ada praktikum
-          </label>
         </div>
         {activeCpl && (
           <p className="text-sm text-secondary">
@@ -144,14 +188,25 @@ export function CurriculumExplorer() {
         )}
       </search>
 
-      <div ref={results} tabIndex={-1} className={`flex-wrap-gap justify-between ${styles.results}`}>
-        <p className="text-sm text-secondary" role="status" aria-atomic="true">
+      <div ref={results} tabIndex={-1} className={styles.results}>
+        <p role="status" aria-atomic="true">
+          {pageCount > 1 && `${start + 1}–${start + visible.length} dari `}
           <strong>{filtered.length} mata kuliah</strong> · {totalSks} SKS
-          {pageCount > 1 && ` · Menampilkan ${start + 1}–${start + visible.length}`}
         </p>
-        {(semester || cpl || onlyPrak || query) && (
-          <button type="button" className="btn btn-outline btn-sm" onClick={reset}>Hapus filter</button>
+        {(semester || cpl || onlyPrak || query || order) && (
+          <button type="button" onClick={reset}>
+            <RotateCcw size={15} aria-hidden="true" /> Hapus filter
+          </button>
         )}
+        <label className={styles.sort}>
+          <ArrowDownWideNarrow size={17} aria-hidden="true" />
+          <span className="visually-hidden">Urutkan mata kuliah</span>
+          <select value={order} onChange={(e) => { setOrder(e.target.value); setPage(0); }}>
+            <option value="">{query.trim() ? 'Relevansi' : 'Urutan studi'}</option>
+            <option value="name">Nama A–Z</option>
+            <option value="credits">SKS terbanyak</option>
+          </select>
+        </label>
       </div>
 
       {/* Keep the catalog statically rendered while the dialog reads the URL. */}
@@ -165,7 +220,7 @@ export function CurriculumExplorer() {
         </p>
       ) : (
         <div className={`table-wrapper ${styles.table}`}>
-          <table className="data-table stack-mobile" aria-label="Mata kuliah dan prasyarat">
+          <table className="data-table course-catalog" aria-label="Mata kuliah dan prasyarat">
             <thead>
               <tr>
                 <th scope="col">Mata kuliah</th>
@@ -179,34 +234,32 @@ export function CurriculumExplorer() {
               {visible.map((c) => (
                 <tr key={c.kode}>
                   <th scope="row">
-                    <span className="mono text-xs">{c.kode}</span>
                     <strong>{c.nama}</strong>
-                    <span className="text-xs text-muted">{c.cpls.join(', ')}</span>
-                  </th>
-                  <td data-label="Semester">{c.semester}</td>
-                  <td data-label="SKS">
-                    <span>
-                      {c.sksTotal}
-                      {c.sksPraktikum > 0 && (
-                        <span className="text-xs text-secondary"> ({c.sksPraktikum} praktikum)</span>
-                      )}
+                    <span className={styles.details}>
+                      <span className="mono">{c.kode}</span> · {c.cpls.join(', ')}
                     </span>
+                  </th>
+                  <td className={styles.semester}>{c.semester}</td>
+                  <td className={styles.credits}>
+                    <strong>{c.sksTotal}</strong>
+                    {c.sksPraktikum > 0 && <span>{c.sksPraktikum} praktikum</span>}
                   </td>
-                  <td data-label="Prasyarat" className="text-sm text-secondary">
-                    {c.prasyarat === '-' ? 'Tidak ada' : c.prasyarat}
+                  <td className={styles.requirements}>
+                    {c.prasyarat === '-' ? (
+                      <span className={styles.none}>
+                        <span aria-hidden="true">—</span>
+                        <span className="visually-hidden">Tidak ada prasyarat</span>
+                      </span>
+                    ) : <Prerequisites text={c.prasyarat} />}
                   </td>
-                  <td data-label="RPKPS">
+                  <td className={styles.action}>
                     <button
                       type="button"
-                      className="btn btn-outline btn-sm"
                       aria-haspopup="dialog"
-                      onClick={() => {
-                        const url = new URL(location.href);
-                        url.searchParams.set('mk', c.kode);
-                        history.pushState({ fromCatalog: true }, '', url);
-                      }}
+                      onClick={() => openCourse(c.kode)}
                     >
                       Silabus<span className="visually-hidden"> {c.kode} {c.nama}</span>
+                      <ChevronRight size={16} aria-hidden="true" />
                     </button>
                   </td>
                 </tr>
@@ -217,23 +270,35 @@ export function CurriculumExplorer() {
       )}
 
       {pageCount > 1 && (
-        <nav className="flex-wrap-gap justify-between" aria-label="Halaman daftar mata kuliah">
+        <nav className={styles.pagination} aria-label="Halaman daftar mata kuliah">
           <button
             type="button"
-            className="btn btn-outline btn-sm"
             disabled={page === 0}
+            aria-label="Sebelumnya"
             onClick={() => turnPage(page - 1)}
           >
-            <ChevronLeft size={16} aria-hidden="true" /> Sebelumnya
+            <ChevronLeft size={18} aria-hidden="true" /> <span>Sebelumnya</span>
           </button>
-          <span className="text-sm">{page + 1} / {pageCount}</span>
+          <div>
+            {Array.from({ length: pageCount }, (_, index) => (
+              <button
+                type="button"
+                key={index}
+                aria-label={`Halaman ${index + 1}`}
+                aria-current={index === page ? 'page' : undefined}
+                onClick={() => turnPage(index)}
+              >
+                {index + 1}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
-            className="btn btn-outline btn-sm"
             disabled={page + 1 === pageCount}
+            aria-label="Berikutnya"
             onClick={() => turnPage(page + 1)}
           >
-            Berikutnya <ChevronRight size={16} aria-hidden="true" />
+            <span>Berikutnya</span> <ChevronRight size={18} aria-hidden="true" />
           </button>
         </nav>
       )}
@@ -303,6 +368,12 @@ function CourseDialog() {
 
   const driveSem = selectedCourse ? DRIVE_LINKS.semesterFolders[selectedCourse.semester] : null;
 
+  function jumpTo(id: string) {
+    const heading = document.getElementById(id);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start' });
+  }
+
   return (
     <>
       {code && !selectedCourse && (
@@ -324,7 +395,7 @@ function CourseDialog() {
           <>
             <div className="dialog-head">
               <div className="stack-xs">
-                <span className="mono text-xs">
+                <span className={styles.courseInfo}>
                   {selectedCourse.kode} · Semester {selectedCourse.semester} · {selectedCourse.sksTotal} SKS
                 </span>
                 <h2 id="rpkps-dialog-title">{selectedCourse.nama}</h2>
@@ -343,13 +414,19 @@ function CourseDialog() {
             </div>
 
             <div key={selectedCourse.kode} className="dialog-body" tabIndex={0} role="region" aria-label="Isi silabus">
-              <div className="stack-xs text-sm text-secondary">
-                <p>
-                  <strong>Beban studi</strong> · {selectedCourse.sksTeori} SKS teori dan {selectedCourse.sksPraktikum} SKS praktikum
-                </p>
-                <p><strong>CPL</strong> · {selectedCourse.cpls.join(', ')}</p>
-                <p><strong>Prasyarat</strong> · {selectedCourse.prasyarat === '-' ? 'Tidak ada' : selectedCourse.prasyarat}</p>
-              </div>
+              <dl className={styles.summary}>
+                <dt>Beban studi</dt>
+                <dd>{selectedCourse.sksTeori} SKS teori dan {selectedCourse.sksPraktikum} SKS praktikum</dd>
+                <dt>CPL</dt>
+                <dd>{selectedCourse.cpls.join(', ')}</dd>
+                <dt>Prasyarat</dt>
+                <dd>{selectedCourse.prasyarat === '-' ? 'Tidak ada' : selectedCourse.prasyarat}</dd>
+              </dl>
+              <nav className={styles.jump} aria-label="Langsung ke bagian silabus">
+                <button type="button" onClick={() => jumpTo('silabus-penilaian')}>Penilaian</button>
+                <button type="button" onClick={() => jumpTo('silabus-materi')}>Materi mingguan</button>
+                <button type="button" onClick={() => jumpTo('silabus-referensi')}>Referensi</button>
+              </nav>
               <section className="stack-xs">
                 <h3>Deskripsi mata kuliah</h3>
                 {selectedCourse.deskripsi.map((para, idx) => (
@@ -374,40 +451,22 @@ function CourseDialog() {
               </section>
 
               <section className="stack-sm">
-                <h3>Bobot penilaian</h3>
-                <div className="weight-bar" aria-hidden="true">
-                  {selectedCourse.bobot.map((w, i) => (
-                    <div
-                      key={w.key}
-                      className="weight-seg"
-                      style={{
-                        inlineSize: `${w.bobot}%`,
-                        backgroundColor: WEIGHT_COLORS[i % WEIGHT_COLORS.length],
-                      }}
-                    />
+                <h3 id="silabus-penilaian" tabIndex={-1}>Bobot penilaian</h3>
+                <dl className={styles.weights}>
+                  {selectedCourse.bobot.map((w) => (
+                    <div key={w.key}>
+                      <dt>{w.label}</dt>
+                      <dd>
+                        <span aria-hidden="true"><span style={{ inlineSize: `${w.bobot}%` }} /></span>
+                        {w.bobot}%
+                      </dd>
+                    </div>
                   ))}
-                </div>
-                <div className="flex-wrap-gap">
-                  {selectedCourse.bobot.map((w, i) => (
-                    <span key={w.key} className="meta-tag">
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          display: 'inline-block',
-                          inlineSize: '0.5rem',
-                          blockSize: '0.5rem',
-                          marginInlineEnd: '0.4rem',
-                          backgroundColor: WEIGHT_COLORS[i % WEIGHT_COLORS.length],
-                        }}
-                      />
-                      {w.label}: <strong>{w.bobot}%</strong>
-                    </span>
-                  ))}
-                </div>
+                </dl>
               </section>
 
               <section className="stack-sm">
-                <h3>Materi per pekan</h3>
+                <h3 id="silabus-materi" tabIndex={-1}>Materi per pekan</h3>
                 <div
                   tabIndex={0}
                   role="region"
@@ -418,7 +477,7 @@ function CourseDialog() {
                     <thead>
                       <tr>
                         <th scope="col">Pekan</th>
-                        <th scope="col">Bahan Kajian &amp; Sub-CPMK</th>
+                        <th scope="col">Materi dan sub-CPMK</th>
                         <th scope="col">Metode</th>
                         <th scope="col">Bobot</th>
                       </tr>
@@ -426,15 +485,17 @@ function CourseDialog() {
                     <tbody>
                       {selectedCourse.mingguan.map((wk) => (
                         <tr key={wk.minggu}>
-                          <th scope="row" className="mono" style={{ whiteSpace: 'nowrap' }}>
+                          <th scope="row" className={styles.week}>
                             Pekan {wk.minggu}
                           </th>
                           <td data-label="Materi">
-                            <strong style={{ display: 'block', fontSize: '0.86rem' }}>{wk.topik}</strong>
-                            {wk.subCpmk && <span className="text-xs text-muted">{wk.subCpmk}</span>}
+                            <div>
+                              <strong>{wk.topik}</strong>
+                              {wk.subCpmk && <p className="text-sm text-secondary">{wk.subCpmk}</p>}
+                            </div>
                           </td>
-                          <td data-label="Metode" className="text-xs text-secondary">{wk.metode}</td>
-                          <td data-label="Bobot" className="mono text-xs" style={{ whiteSpace: 'nowrap' }}>
+                          <td data-label="Metode" className="text-sm text-secondary">{wk.metode}</td>
+                          <td data-label="Bobot">
                             {wk.bobot > 0 ? `${wk.bobot}%` : 'Formatif'}
                           </td>
                         </tr>
@@ -445,7 +506,7 @@ function CourseDialog() {
               </section>
 
               <section className="stack-xs">
-                <h3>Referensi utama dan pendukung</h3>
+                <h3 id="silabus-referensi" tabIndex={-1}>Referensi utama dan pendukung</h3>
                 <ul className="stack-xs text-sm text-secondary" style={{ paddingInlineStart: '1.15rem' }}>
                   {selectedCourse.referensiUtama.map((r) => (
                     <li key={r}>{r}</li>

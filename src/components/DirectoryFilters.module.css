@@ -1,10 +1,18 @@
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .45rem;
+  margin-block-end: .5rem;
+}
+
 .fields {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: 1.35fr 1fr 1.2fr;
   gap: 1rem;
 }
 
-.fields label {
+.fields label,
+.fields select {
   min-inline-size: 0;
 }
 
@@ -25,59 +33,324 @@
   padding-inline-start: 2.75rem;
 }
 
-.status {
-  min-block-size: 2.5rem;
+.status,
+.status button,
+.toggle,
+.category {
+  display: flex;
+  align-items: center;
 }
 
-.courses summary {
-  width: fit-content;
+.status {
+  min-block-size: 2.75rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  color: var(--color-ink-secondary);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.status strong {
+  color: var(--color-ink);
+}
+
+.status button {
+  min-block-size: 2.75rem;
+  gap: .4rem;
+  padding: 0;
+  background: none;
+  border: 0;
   color: var(--color-teal-strong);
   cursor: pointer;
   font-weight: 600;
-  padding-block: 0.35rem;
 }
 
-.courses li {
+.status button:hover,
+.courses a:hover span:nth-child(2) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Group profiles by unit to keep names and fields aligned across rows. */
+.group {
+  --gutter: clamp(.9rem, 2vw, 1.5rem);
+}
+
+.group + .group {
+  margin-block-start: 2.5rem;
+}
+
+.unit {
+  padding: .8rem var(--gutter);
+  font: 700 1rem/1.45 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--color-ink);
+  background: var(--color-surface-warm);
+  border-inline-start: 4px solid var(--color-teal);
+}
+
+.profile, .research {
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name field toggle"
+    "role field toggle";
+  align-items: center;
+  gap: .35rem var(--gutter);
+  padding: 1.2rem var(--gutter);
   list-style: none;
-  padding-block: 0.35rem;
+  cursor: pointer;
 }
 
-.courses ul {
+.person::-webkit-details-marker {
+  display: none;
+}
+
+.person:hover,
+.profile details[open] {
+  background-color: var(--color-surface);
+}
+
+.person h3 {
+  grid-area: name;
+  font-size: clamp(1.08rem, .95rem + .4vw, 1.28rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.person h3 span {
+  color: var(--color-ink-secondary);
+  font: 500 .92rem/1.45 var(--font-sans);
+  letter-spacing: normal;
+}
+
+.role {
+  grid-area: role;
+  font-size: .98rem;
+  color: var(--color-ink-secondary);
+}
+
+.field {
+  grid-area: field;
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.toggle {
+  grid-area: toggle;
+  gap: .55rem;
+  color: var(--color-teal-strong);
+  font-size: .98rem;
+  font-weight: 650;
+}
+
+.person:hover h3 {
+  color: var(--color-teal-strong);
+}
+
+.profile details[open] .toggle svg {
+  transform: rotate(180deg);
+}
+
+.profileBody {
+  display: grid;
+  grid-template-columns: .8fr 1.15fr 1.25fr;
+  gap: 1.25rem 2rem;
+  padding: .4rem var(--gutter) 1.5rem;
+  color: var(--color-ink-secondary);
+  font-size: .98rem;
+  line-height: 1.55;
+}
+
+.profileBody h4 {
+  margin-block-end: .65rem;
+  font-size: .95rem;
+}
+
+.profileBody div > a,
+.citation a {
+  margin-block-start: .65rem;
+  min-block-size: 2rem;
+}
+
+.identifier {
+  font-variant-numeric: tabular-nums;
+  margin-block: .35rem;
+}
+
+.specialties, .courses {
+  margin: 0;
   padding: 0;
 }
 
-.courses a {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  color: var(--color-teal-strong);
+.specialties {
+  padding-inline-start: 1.1rem;
 }
 
-.courses a:hover {
-  text-decoration: underline;
+.specialties li + li {
+  margin-block-start: .4rem;
+}
+
+.specialties li::marker {
+  color: var(--color-teal);
+}
+
+.courses {
+  list-style: none;
+}
+
+.courses li + li {
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.courses a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .7rem;
+  min-block-size: 2.5rem;
+  padding-block: .4rem;
+  color: var(--color-teal-strong);
+  font-weight: 550;
+  text-decoration: none;
 }
 
 .courses a span:first-child {
-  flex: none;
+  font-size: .82rem;
 }
 
-.topic {
+.research {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: 1.03rem;
+  line-height: 1.65;
+}
+
+.category {
+  flex-wrap: wrap;
+  gap: .25rem .85rem;
   color: var(--color-teal-strong);
-  font-weight: 600;
+  font-size: .95rem;
+  font-weight: 650;
 }
 
-@media (max-width: 58rem) {
+.category time {
+  color: var(--color-ink-muted);
+  font-weight: 500;
+  border-inline-start: 1px solid var(--color-rule-strong);
+  padding-inline-start: .85rem;
+  line-height: 1.2;
+}
+
+.citation h3 {
+  margin-block: .65rem .9rem;
+  font-size: clamp(1.2rem, .97rem + .65vw, 1.55rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.venue {
+  margin-block-start: .5rem;
+  color: var(--color-ink-muted);
+  font-size: .95rem;
+}
+
+.abstract {
+  color: var(--color-ink-secondary);
+}
+
+.abstract dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .4rem 1rem;
+  margin-block-start: 1rem;
+  font-size: .95rem;
+}
+
+.abstract dt {
+  color: var(--color-ink);
+  font-weight: 650;
+}
+
+@media (max-width: 62rem) {
   .fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
   }
 
   .fields label:first-child {
     grid-column: 1 / -1;
   }
+
+  .profileBody {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .profileBody div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 50rem) {
+  .person {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name toggle"
+      "role role"
+      "field field";
+    align-items: start;
+  }
+
+  .field {
+    color: var(--color-teal-strong);
+    font-size: .95rem;
+  }
+
+  .toggle span {
+    display: none;
+  }
+
+  .research {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 38rem) {
-  .fields {
+  .fields:has(option:not([value='']):checked) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profileBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .courses a, .profileBody div > a, .citation a {
+    min-block-size: 2.75rem;
+  }
+
+  .person h3 span {
+    font-size: .85rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .abstract dl {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+  }
+
+  .abstract dd + dt {
+    margin-block-start: .65rem;
   }
 }

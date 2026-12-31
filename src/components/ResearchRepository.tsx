@@ -35,47 +35,50 @@ export function ResearchRepository() {
   });
 
   return (
-    <div className="stack-md">
+    <div>
       <h2 className="visually-hidden">Arsip riset dan kegiatan</h2>
       <DirectoryFilters
         {...filters}
         values={{ ...filters.values, q: query }}
         label="Cari riset dan kegiatan"
         hint="Judul, penulis, atau tahun"
-        result={`${filtered.length} dari ${RESEARCH_AND_PKM.length} karya dan kegiatan`}
-        empty={filtered.length === 0}
+        count={filtered.length}
+        total={RESEARCH_AND_PKM.length}
+        noun="karya dan kegiatan"
       />
 
       {filtered.length > 0 && (
         <div className="editorial-list">
           {filtered.map((item) => (
-            <article key={item.id} className="editorial-row" id={item.id}>
-              <span className="index-num">{item.year}</span>
-              <div className="stack-xs">
-                <span className={`text-xs ${styles.topic}`}>{item.category}</span>
-                <h3>{item.title}</h3>
-                <p className="text-sm">{item.authors}</p>
-                <p className="text-xs text-muted">{item.venue}</p>
-              </div>
-              <div className="stack-sm">
-                <p className="text-sm text-secondary">{item.summary}</p>
-                <p className="text-xs text-secondary">
-                  <strong>Klaster</strong> · {item.cluster}
+            <article key={item.id} className={styles.research} id={item.id}>
+              <div className={styles.citation}>
+                <p className={styles.category}>
+                  <span>{item.category}</span>
+                  <time dateTime={String(item.year)}>{item.year}</time>
                 </p>
-                <p className="text-xs text-muted">{item.keywords.join(' · ')}</p>
+                <h3>{item.title}</h3>
+                <p>{item.authors}</p>
+                <p className={styles.venue}>{item.venue}</p>
                 {item.link && (
-                  <div>
-                    <a
-                      href={item.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="editorial-link"
-                    >
-                      {item.link.label}
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  </div>
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-link"
+                  >
+                    {item.link.label}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
                 )}
+              </div>
+              <div className={styles.abstract}>
+                <p>{item.summary}</p>
+                <dl>
+                  <dt>Klaster</dt>
+                  <dd>{item.cluster}</dd>
+                  <dt>Kata kunci</dt>
+                  <dd>{item.keywords.join(', ')}</dd>
+                </dl>
               </div>
             </article>
           ))}

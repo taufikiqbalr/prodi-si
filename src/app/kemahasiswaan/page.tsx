@@ -21,7 +21,6 @@ export default function KemahasiswaanPage() {
     <>
       <PageBanner
         crumb="Mahasiswa"
-        eyebrow="S1 Sistem Informasi"
         title="Kehidupan mahasiswa"
         description="Temukan kelompok belajar, jalur kerja praktik, dan pilihan karier. Alumni juga bisa mengikuti tracer study untuk membantu evaluasi kurikulum."
         actions={
@@ -127,7 +126,7 @@ export default function KemahasiswaanPage() {
 
           <div className="hairline-grid-3">
             {PROFIL_LULUSAN.map((pl) => (
-              <article key={pl.code} className="stack-xs">
+              <article id={pl.code} key={pl.code} className="stack-xs">
                 <span className="index-num">{pl.code}</span>
                 <h3 style={{ fontSize: '1.12rem' }}>{pl.title}</h3>
                 <p className="text-sm text-secondary">{pl.description}</p>

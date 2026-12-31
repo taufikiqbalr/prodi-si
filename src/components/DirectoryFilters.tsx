@@ -66,18 +66,19 @@ export function useDirectoryFilters(selectors: Selector[]) {
 type FilterProps = ReturnType<typeof useDirectoryFilters> & {
   label: string;
   hint: string;
-  result: string;
-  empty: boolean;
+  count: number;
+  total: number;
+  noun: string;
 };
 
 export function DirectoryFilters({
-  values, selectors, update, restore, label, hint, result, empty,
+  values, selectors, update, restore, label, hint, count, total, noun,
 }: FilterProps) {
   const input = useRef<HTMLInputElement>(null);
   const active = Object.values(values).some(Boolean);
 
   return (
-    <search aria-label={label} className="filter-bar">
+    <search aria-label={label} className={styles.controls}>
       <Suspense fallback={null}>
         <ReadFilters restore={restore} />
       </Suspense>
@@ -104,6 +105,7 @@ export function DirectoryFilters({
             <select
               className="form-control"
               value={values[key]}
+              title={options.find(({ value }) => value === values[key])?.label}
               onChange={(event) => update({ ...values, [key]: event.target.value })}
             >
               <option value="">{all}</option>
@@ -114,18 +116,21 @@ export function DirectoryFilters({
           </label>
         ))}
       </div>
-      <div className={`flex-wrap-gap justify-between text-sm text-secondary ${styles.status}`}>
-        <span role="status">{empty ? 'Tidak ada hasil. Coba kata kunci lain atau hapus filter.' : result}</span>
+      <div className={styles.status}>
+        <span role="status">
+          {count === 0 ? 'Tidak ada hasil. Coba kata kunci lain atau hapus filter.' : (
+            <><strong>{count}</strong>{count < total && ` dari ${total}`} {noun}</>
+          )}
+        </span>
         {active && (
           <button
             type="button"
-            className="btn btn-outline btn-sm"
             onClick={() => {
               update({});
               input.current?.focus();
             }}
           >
-            <RotateCcw size={14} aria-hidden="true" />
+            <RotateCcw size={15} aria-hidden="true" />
             Hapus filter
           </button>
         )}

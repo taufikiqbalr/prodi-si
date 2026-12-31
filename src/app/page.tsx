@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Award, BookOpen, CalendarDays, GraduationCap, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, BookOpen, CalendarDays, GraduationCap } from 'lucide-react';
 import { ProgramHighlights } from '@/components/ProgramHighlights';
-import { SITE_INFO } from '@/data/site';
+import { ProjectPicker, type Project } from '@/components/ProjectPicker';
+import { PROFIL_LULUSAN, SITE_INFO } from '@/data/site';
 import { COURSES, SEMESTER_SUMMARY } from '@/data/courses';
 import { RESEARCH_AND_PKM } from '@/data/research';
 import styles from './home.module.css';
@@ -16,41 +17,56 @@ const facts = [
 
 const interests = [
   {
-    title: 'Analisis sistem dan bisnis',
-    task: 'Cari tahu mengapa proses pemesanan sering terhambat. Petakan langkahnya, wawancarai pengguna, lalu rancang alur yang lebih sederhana.',
-    codes: ['SI207', 'SI212'],
-  },
-  {
-    title: 'Pengembangan aplikasi',
-    task: 'Ubah sketsa antarmuka menjadi aplikasi web atau ponsel. Uji apakah pengguna bisa menyelesaikan tugasnya tanpa kebingungan.',
+    id: 'aplikasi', label: 'Bikin aplikasi', profile: 'PL-02', image: 'itts-kelas',
+    title: 'Pesan makan sebelum kelas selesai',
+    brief: 'Jam istirahat singkat, antrean kantin panjang. Rancang aplikasi untuk memilih menu, memesan, dan menentukan jam pengambilan. Coba prototipenya bersama teman sekelas.',
     codes: ['SI211', 'SI224', 'SI223'],
   },
   {
-    title: 'Analisis data',
-    task: 'Gunakan riwayat penjualan untuk menemukan pola musiman dan sajikan perkiraan kebutuhan stok kepada tim gudang.',
+    id: 'data', label: 'Olah data', profile: 'PL-03', image: 'analitik',
+    title: 'Kapan kopi susu paling laris?',
+    brief: 'Baca riwayat transaksi kedai kopi. Bandingkan penjualan per jam dan hari, lalu buat grafik untuk membantu barista menyiapkan stok besok.',
     codes: ['SI213', 'SI226'],
   },
   {
-    title: 'Sistem perusahaan dan ERP',
-    task: 'Hubungkan data pembelian, persediaan, dan keuangan agar beberapa divisi bisa bekerja dengan catatan yang sama.',
+    id: 'bisnis', label: 'Rintis bisnis', profile: 'PL-06', image: 'itts-komunitas',
+    title: 'Bikin pasar buku bekas antarkampus',
+    brief: 'Temukan mahasiswa yang ingin menjual buku semester lalu. Buat etalase daring, tentukan cara pembayaran, dan uji promosi yang mendatangkan pembeli.',
+    codes: ['SI235', 'SI252'],
+  },
+  {
+    id: 'proses', label: 'Urai masalah', profile: 'PL-01', image: 'literasi',
+    title: 'Pangkas antrean masuk konser',
+    brief: 'Telusuri perjalanan penonton dari pembelian tiket sampai masuk ke lokasi. Cari bagian yang paling lama, lalu coba alur baru bersama panitia.',
+    codes: ['SI207', 'SI212'],
+  },
+  {
+    id: 'sistem', label: 'Kelola stok', profile: 'PL-04', image: 'itts-laboratorium',
+    title: 'Satu stok untuk toko dan marketplace',
+    brief: 'Pembeli sudah bayar, tapi barangnya habis di toko. Hubungkan catatan penjualan, gudang, dan pengadaan agar stok berubah saat pesanan masuk.',
     codes: ['SI221', 'SI242'],
   },
   {
-    title: 'Tata kelola dan audit TI',
-    task: 'Tinjau siapa saja yang dapat mengakses data pelanggan. Susun rekomendasi bagi pengelola sistem berdasarkan hasil audit.',
+    id: 'audit', label: 'Jaga privasi', profile: 'PL-05', image: 'komunitas',
+    title: 'Siapa yang bisa lihat data peserta?',
+    brief: 'Gunakan data contoh sebuah acara kampus. Petakan akses setiap panitia dan tentukan siapa saja yang perlu melihat nomor telepon atau bukti pembayaran peserta.',
     codes: ['SI219', 'SI241'],
   },
-  {
-    title: 'Bisnis digital',
-    task: 'Rancang layanan untuk pelanggan usaha lokal, uji minat mereka, dan tentukan cara memasarkan produk tersebut.',
-    codes: ['SI235', 'SI252'],
-  },
-];
+] as const;
+
+const projects: Project[] = interests.map(({ codes, ...project }) => ({
+  ...project,
+  roles: PROFIL_LULUSAN.find(item => item.code === project.profile)!.roles,
+  courses: codes.map(code => {
+    const { kode, nama, semester } = COURSES.find(item => item.kode === code)!;
+    return { kode, nama, semester };
+  }),
+}));
 
 const stories = [
-  { id: 'xews-looker-metik-2026', image: 'analitik', category: 'Penelitian', title: 'Mengenali risiko akademik mahasiswa sejak dini lewat data perkuliahan' },
-  { id: 'pkm-orange-2026', image: 'literasi', category: 'Pengabdian masyarakat', title: 'Belajar mengolah data tanpa menulis kode dengan Orange Data Mining' },
-  { id: 'wpcc-itts-2026', image: 'komunitas', category: 'Komunitas', title: 'Belajar membangun situs bersama komunitas WordPress Campus Connect' },
+  { id: 'xews-looker-metik-2026', image: 'analitik', category: 'Penelitian', title: 'Bisakah data kuliah membantu dosen mengenali mahasiswa yang perlu dukungan?' },
+  { id: 'pkm-orange-2026', image: 'literasi', category: 'Pengabdian masyarakat', title: 'Mengolah data tanpa menulis kode dengan Orange Data Mining' },
+  { id: 'wpcc-itts-2026', image: 'komunitas', category: 'Komunitas', title: 'Kelas membuat situs bersama WordPress Campus Connect' },
 ];
 
 export default function HomePage() {
@@ -68,44 +84,13 @@ export default function HomePage() {
         </div>
       </nav>
 
-      <section className={'section ' + styles.explore} id="karier">
-        <div className="container editorial-split">
-          <div className="stack-md">
-            <span className="kicker">Bidang studi dan karier</span>
-            <h2>Apa yang ingin kamu pelajari?</h2>
-            <p className="text-secondary">
-              Lihat contoh pekerjaan di enam bidang Sistem Informasi. Pilih mata kuliahnya
-              untuk membaca materi dan rencana belajar setiap pekan.
-            </p>
-            <img src="/images/itts-kelas.webp" width="1280" height="960" loading="lazy"
-              alt="Mahasiswa ITTS belajar menggunakan laptop di ruang kuliah" />
-          </div>
-          <div>
-            {interests.map(({ title, task, codes }, i) => (
-              <details name="bidang" key={title} open={i === 0}>
-                <summary>{title} <Plus size={21} aria-hidden="true" /></summary>
-                <p>{task}</p>
-                {codes.map(code => (
-                  <Link href={'/kurikulum?mk=' + code} prefetch={false} key={code}>
-                    {COURSES.find(c => c.kode === code)?.nama}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </Link>
-                ))}
-              </details>
-            ))}
-            <Link href="/kemahasiswaan#karier" className="editorial-link mt-lg">
-              Lihat prospek karier dan sertifikasi <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ProjectPicker projects={projects} />
 
       <section className="section section-paper-alt">
         <div className="container">
           <div className={styles.heading}>
             <div className="stack-sm">
-              <span className="kicker">Riset dan pengabdian</span>
-              <h2>Kegiatan program studi</h2>
+              <h2>Cerita dari kampus</h2>
             </div>
             <Link href="/riset-pkm" className="editorial-link">
               Semua kegiatan <ArrowRight size={17} aria-hidden="true" />

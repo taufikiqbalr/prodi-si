@@ -52,3 +52,15 @@ test('Semua halaman, bagian, dan gambar lokal dapat dijangkau', async () => {
     assert.match(response.headers.get('content-type') ?? '', /^image\//, src);
   }
 });
+
+test('Beranda menghubungkan enam pilihan proyek dengan profil lulusan', async () => {
+  const get = async route => (await fetch(new URL(route, base))).text();
+  const [home, students] = await Promise.all([get('/'), get('/kemahasiswaan')]);
+  assert.equal(home.match(/aria-controls="contoh-proyek"/g)?.length, 6);
+  for (let i = 1; i <= 6; i++) assert.ok(students.includes('id="PL-0' + i + '"'));
+  assert.match(home, /href="\/kemahasiswaan#PL-02"/);
+  assert.match(home, /href="\/kurikulum\?mk=SI211"/);
+  const facade = await fetch(new URL('/images/fasad-itts.svg', base));
+  assert.equal(facade.status, 200);
+  assert.match(facade.headers.get('content-type') ?? '', /^image\/svg\+xml/);
+});
